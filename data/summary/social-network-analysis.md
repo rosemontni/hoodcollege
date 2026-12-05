@@ -1,4 +1,4 @@
-# Hood College Social Network Analysis for 2026-12-04
+# Hood College Social Network Analysis for 2026-12-05
 
 This report analyzes public co-mentions, not private relationships. A connection means two people appeared in the same stored Hood College source item. The measures are useful for discovering public visibility, repeated co-appearance, and possible brokerage patterns, but they should not be read as friendship, endorsement, authority, or institutional reporting lines.
 
@@ -281,18 +281,18 @@ Emerging people are ranked by recent mentions and recent degree over the last 30
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank | Recent Mentions | Recent Degree |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02143 | 0.028365 | 4 | 3 |
+| 1 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02143 | 0.028365 | 3 | 2 |
 | 2 | Paige Eager | Administrators | 6 | 8 | 5 | 1 | 0.00273 | 0.008447 | 1 | 1 |
 | 3 | Amy Montgomery-Snoke | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
-| 4 | Associate Dean | Students | 1 | 1 | 1 | 1 | 0.00000 | 0.001606 | 1 | 1 |
-| 5 | Dominic Bechtel | Alumni | 1 | 1 | 2 | 2 | 0.00000 | 0.004964 | 1 | 1 |
-| 6 | Elizabeth Kiester | Faculty | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
-| 7 | Eva Attota | Alumni | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
-| 8 | Logan Bennett | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.001606 | 1 | 1 |
-| 9 | Luisa Sieverding | Students | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
-| 10 | Restorative Practices | Students | 1 | 1 | 2 | 1 | 0.00000 | 0.004964 | 1 | 1 |
-| 11 | Strengthen Support | Students | 1 | 1 | 2 | 1 | 0.00000 | 0.004964 | 1 | 0 |
-| 12 | Carin Robinson | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 4 | Dominic Bechtel | Alumni | 1 | 1 | 2 | 2 | 0.00000 | 0.004964 | 1 | 1 |
+| 5 | Elizabeth Kiester | Faculty | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
+| 6 | Eva Attota | Alumni | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
+| 7 | Logan Bennett | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.001606 | 1 | 1 |
+| 8 | Strengthen Support | Students | 1 | 1 | 2 | 1 | 0.00000 | 0.004964 | 1 | 0 |
+| 9 | Carin Robinson | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 10 | Faith Harrison | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 11 | Jack Patterson | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 12 | Megan Martin | Students | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
 
 ## Connected Communities
 
