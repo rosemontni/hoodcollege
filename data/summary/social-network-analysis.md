@@ -1,4 +1,4 @@
-# Hood College Social Network Analysis for 2026-12-06
+# Hood College Social Network Analysis for 2026-12-08
 
 This report analyzes public co-mentions, not private relationships. A connection means two people appeared in the same stored Hood College source item. The measures are useful for discovering public visibility, repeated co-appearance, and possible brokerage patterns, but they should not be read as friendship, endorsement, authority, or institutional reporting lines.
 
@@ -289,10 +289,10 @@ Emerging people are ranked by recent mentions and recent degree over the last 30
 | 6 | Eva Attota | Alumni | 1 | 1 | 1 | 1 | 0.00000 | 0.004964 | 1 | 1 |
 | 7 | Logan Bennett | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.001606 | 1 | 1 |
 | 8 | Strengthen Support | Students | 1 | 1 | 2 | 1 | 0.00000 | 0.004964 | 1 | 0 |
-| 9 | Carin Robinson | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
-| 10 | Faith Harrison | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
-| 11 | Jack Patterson | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
-| 12 | Megan Martin | Students | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 9 | Faith Harrison | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 10 | Jack Patterson | Unclassified People | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 11 | Megan Martin | Students | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
+| 12 | Organizational Leadership | Students | 0 | 0 | 1 | 1 | 0.00000 | 0.000745 | 1 | 0 |
 
 ## Connected Communities
 

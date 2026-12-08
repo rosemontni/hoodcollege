@@ -833,24 +833,6 @@
       "degree": 0,
       "faculty_admin_bridge_score": 0,
       "faculty_neighbor_count": 0,
-      "first_seen": "2026-11-06",
-      "last_seen": "2026-11-06",
-      "mention_count": 1,
-      "name": "Carin Robinson",
-      "pagerank": 0.000745,
-      "recent_degree": 0,
-      "recent_mentions": 1,
-      "role": "person",
-      "role_label": "Unclassified People",
-      "source_count": 1,
-      "weighted_degree": 0
-    },
-    {
-      "administrator_neighbor_count": 0,
-      "betweenness": 0.0,
-      "degree": 0,
-      "faculty_admin_bridge_score": 0,
-      "faculty_neighbor_count": 0,
       "first_seen": "2026-11-24",
       "last_seen": "2026-11-24",
       "mention_count": 1,
@@ -891,6 +873,24 @@
       "last_seen": "2026-12-03",
       "mention_count": 1,
       "name": "Megan Martin",
+      "pagerank": 0.000745,
+      "recent_degree": 0,
+      "recent_mentions": 1,
+      "role": "student",
+      "role_label": "Students",
+      "source_count": 1,
+      "weighted_degree": 0
+    },
+    {
+      "administrator_neighbor_count": 0,
+      "betweenness": 0.0,
+      "degree": 0,
+      "faculty_admin_bridge_score": 0,
+      "faculty_neighbor_count": 0,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "mention_count": 1,
+      "name": "Organizational Leadership",
       "pagerank": 0.000745,
       "recent_degree": 0,
       "recent_mentions": 1,
@@ -2800,7 +2800,7 @@
       "weighted_count": 8
     }
   ],
-  "run_date": "2026-12-06",
+  "run_date": "2026-12-08",
   "strongest_bonds": [
     {
       "jaccard": 0.1111,
