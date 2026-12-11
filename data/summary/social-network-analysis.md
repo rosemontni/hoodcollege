@@ -1,4 +1,4 @@
-# Hood College Social Network Analysis for 2026-12-10
+# Hood College Social Network Analysis for 2026-12-11
 
 This report analyzes public co-mentions, not private relationships. A connection means two people appeared in the same stored Hood College source item. The measures are useful for discovering public visibility, repeated co-appearance, and possible brokerage patterns, but they should not be read as friendship, endorsement, authority, or institutional reporting lines.
 
@@ -283,7 +283,7 @@ Emerging people are ranked by recent mentions and recent degree over the last 30
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank | Recent Mentions | Recent Degree |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01345 | 0.014255 | 3 | 8 |
-| 2 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.02741 | 0.028272 | 3 | 3 |
+| 2 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.02741 | 0.028272 | 2 | 2 |
 | 3 | Jack Patterson | Unclassified People | 1 | 1 | 2 | 1 | 0.00000 | 0.001539 | 2 | 1 |
 | 4 | Dan Cozart | Faculty | 5 | 5 | 1 | 1 | 0.00000 | 0.004743 | 1 | 5 |
 | 5 | Heather Taylor | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004743 | 1 | 5 |
