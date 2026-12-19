@@ -1,4 +1,4 @@
-# Hood College Social Network Analysis for 2026-12-18
+# Hood College Social Network Analysis for 2026-12-19
 
 This report analyzes public co-mentions, not private relationships. A connection means two people appeared in the same stored Hood College source item. The measures are useful for discovering public visibility, repeated co-appearance, and possible brokerage patterns, but they should not be read as friendship, endorsement, authority, or institutional reporting lines.
 
@@ -7,12 +7,12 @@ This report analyzes public co-mentions, not private relationships. A connection
 The overview gives the size and shape of the evidence graph. Density and connected groups help show whether coverage is still fragmented or beginning to form a single interpretable campus network.
 
 - People in graph: 284
-- Co-mention connections: 453
+- Co-mention connections: 452
 - Source articles/items: 200
 - Source families represented: 4
-- Density: 0.0113
-- Connected groups: 117
-- Largest connected group: 84 people
+- Density: 0.0112
+- Connected groups: 118
+- Largest connected group: 66 people
 - Faculty: 41
 - Administrators: 14
 - Students: 101
@@ -53,40 +53,40 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.02185 | 0.010016 |
-| 2 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.01363 | 0.008868 |
-| 3 | Craig Laufer | Faculty | 8 | 8 | 1 | 1 | 0.00000 | 0.005124 |
-| 4 | Drew Ferrier | Faculty | 8 | 8 | 1 | 1 | 0.00000 | 0.005124 |
-| 5 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00406 | 0.006469 |
-| 6 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00497 | 0.006263 |
+| 1 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.00200 | 0.010087 |
+| 2 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.00867 | 0.008909 |
+| 3 | Craig Laufer | Faculty | 8 | 8 | 1 | 1 | 0.00000 | 0.005139 |
+| 4 | Drew Ferrier | Faculty | 8 | 8 | 1 | 1 | 0.00000 | 0.005139 |
+| 5 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00316 | 0.006501 |
+| 6 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00430 | 0.006295 |
 | 7 | Elizabeth Atwood | Faculty | 7 | 7 | 1 | 1 | 0.00000 | 0.004945 |
-| 8 | Nisha Manikoth | Faculty | 5 | 5 | 3 | 2 | 0.02812 | 0.004324 |
+| 8 | Carol Jim | Faculty | 5 | 5 | 2 | 2 | 0.00000 | 0.004350 |
 
 ### Administrators
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.05452 | 0.026891 |
-| 2 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01285 | 0.015228 |
-| 3 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01722 | 0.013883 |
+| 1 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02520 | 0.026315 |
+| 2 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01060 | 0.015315 |
+| 3 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01293 | 0.013947 |
 | 4 | Sue Kolb | Administrators | 4 | 4 | 1 | 1 | 0.00000 | 0.004666 |
 | 5 | Andrea Chapdelaine | Administrators | 3 | 3 | 1 | 1 | 0.00000 | 0.004666 |
-| 6 | Shannon Kundey | Administrators | 2 | 2 | 2 | 1 | 0.00205 | 0.003261 |
-| 7 | Rana Khan | Administrators | 1 | 1 | 2 | 1 | 0.00000 | 0.001461 |
-| 8 | Mark Reinhardt | Administrators | 1 | 1 | 1 | 1 | 0.00000 | 0.001488 |
+| 6 | Shannon Kundey | Administrators | 2 | 2 | 2 | 1 | 0.00160 | 0.003278 |
+| 7 | Rana Khan | Administrators | 1 | 1 | 2 | 1 | 0.00000 | 0.001466 |
+| 8 | Mark Reinhardt | Administrators | 1 | 1 | 1 | 1 | 0.00000 | 0.001499 |
 
 ### Students
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Garrett Hitchens | Students | 12 | 12 | 2 | 1 | 0.01965 | 0.008163 |
-| 2 | Morgan Hackett | Students | 12 | 12 | 2 | 2 | 0.01669 | 0.008224 |
-| 3 | Alicia Bishop | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005243 |
-| 4 | Calleigh Hoffman | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005243 |
-| 5 | Cass Byers | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005243 |
-| 6 | Eyob Jigsa | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005243 |
-| 7 | Julia Leclair | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005243 |
-| 8 | Justin Hilty | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005243 |
+| 1 | Garrett Hitchens | Students | 12 | 12 | 2 | 1 | 0.01469 | 0.008200 |
+| 2 | Morgan Hackett | Students | 12 | 12 | 2 | 2 | 0.01263 | 0.008225 |
+| 3 | Alicia Bishop | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005259 |
+| 4 | Calleigh Hoffman | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005259 |
+| 5 | Cass Byers | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005259 |
+| 6 | Eyob Jigsa | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005259 |
+| 7 | Julia Leclair | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005259 |
+| 8 | Justin Hilty | Students | 10 | 10 | 1 | 1 | 0.00000 | 0.005259 |
 
 ### Student-Athletes
 
@@ -99,7 +99,7 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 | 5 | Nino Rizzolino | Student-Athletes | 9 | 9 | 1 | 1 | 0.00000 | 0.004666 |
 | 6 | Jude Huseby | Student-Athletes | 7 | 9 | 2 | 1 | 0.00011 | 0.005389 |
 | 7 | Kullen Robinson | Student-Athletes | 7 | 9 | 2 | 1 | 0.00011 | 0.005389 |
-| 8 | Sidney Brinkman | Student-Athletes | 6 | 6 | 2 | 2 | 0.02421 | 0.004489 |
+| 8 | Sidney Brinkman | Student-Athletes | 6 | 6 | 2 | 2 | 0.01789 | 0.004491 |
 
 ### Staff
 
@@ -115,13 +115,13 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hannah Poole | Alumni | 9 | 9 | 2 | 1 | 0.00406 | 0.006853 |
+| 1 | Hannah Poole | Alumni | 9 | 9 | 2 | 1 | 0.00316 | 0.006853 |
 | 2 | Josh Gall | Alumni | 9 | 9 | 1 | 1 | 0.00000 | 0.004666 |
 | 3 | Brandon Green | Alumni | 8 | 8 | 2 | 1 | 0.00018 | 0.006044 |
 | 4 | Katie Misuraca | Alumni | 7 | 7 | 1 | 1 | 0.00000 | 0.004945 |
 | 5 | Rona Mensah | Alumni | 7 | 7 | 1 | 1 | 0.00000 | 0.004945 |
-| 6 | Derrick Harrigan | Alumni | 5 | 6 | 2 | 1 | 0.00000 | 0.005280 |
-| 7 | Nilah Magruder | Alumni | 5 | 6 | 2 | 1 | 0.00000 | 0.005280 |
+| 6 | Derrick Harrigan | Alumni | 5 | 6 | 2 | 1 | 0.00000 | 0.005315 |
+| 7 | Nilah Magruder | Alumni | 5 | 6 | 2 | 1 | 0.00000 | 0.005315 |
 | 8 | Betsy Moore | Alumni | 5 | 5 | 1 | 1 | 0.00000 | 0.004666 |
 
 ### Coaches
@@ -141,7 +141,7 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 | 3 | Torsten Heggman | Guests / External Partners | 3 | 3 | 1 | 1 | 0.00000 | 0.004666 |
 | 4 | Mary Carrington | Guests / External Partners | 2 | 2 | 2 | 1 | 0.00003 | 0.006810 |
 | 5 | Robin Fleming | Guests / External Partners | 2 | 2 | 2 | 1 | 0.00003 | 0.006810 |
-| 6 | Michele Corr | Guests / External Partners | 2 | 2 | 1 | 1 | 0.00000 | 0.002588 |
+| 6 | Michele Corr | Guests / External Partners | 2 | 2 | 1 | 1 | 0.00000 | 0.002607 |
 | 7 | Ethan Dmitrovsky | Guests / External Partners | 1 | 1 | 2 | 1 | 0.00000 | 0.003594 |
 | 8 | Karen Cannon | Guests / External Partners | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 |
 
@@ -154,9 +154,9 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 | 3 | Madison Knight | Unclassified People | 7 | 7 | 1 | 1 | 0.00000 | 0.004912 |
 | 4 | Maggie Miller | Unclassified People | 7 | 7 | 1 | 1 | 0.00000 | 0.004912 |
 | 5 | Sierra Ortega | Unclassified People | 7 | 7 | 1 | 1 | 0.00000 | 0.004912 |
-| 6 | Heather Taylor | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 |
-| 7 | Jennifer Ross | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 |
-| 8 | Jocelyn Dunnavant | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 |
+| 6 | Heather Taylor | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 |
+| 7 | Jennifer Ross | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 |
+| 8 | Jocelyn Dunnavant | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 |
 
 ## Faculty Public Visibility
 
@@ -164,18 +164,18 @@ Faculty public visibility combines mention count, source diversity, connection s
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00406 | 0.006469 |
-| 2 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.02185 | 0.010016 |
-| 3 | Nisha Manikoth | Faculty | 5 | 5 | 3 | 2 | 0.02812 | 0.004324 |
-| 4 | Carol Jim | Faculty | 5 | 5 | 2 | 2 | 0.00000 | 0.004323 |
+| 1 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00316 | 0.006501 |
+| 2 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.00200 | 0.010087 |
+| 3 | Carol Jim | Faculty | 5 | 5 | 2 | 2 | 0.00000 | 0.004350 |
+| 4 | Nisha Manikoth | Faculty | 4 | 4 | 2 | 2 | 0.00000 | 0.003568 |
 | 5 | Marc Dupont | Faculty | 1 | 1 | 2 | 2 | 0.00000 | 0.004666 |
-| 6 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.01363 | 0.008868 |
-| 7 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00497 | 0.006263 |
-| 8 | Evelyn Nieves | Faculty | 5 | 5 | 2 | 1 | 0.00205 | 0.004745 |
-| 9 | Janak Joshi | Faculty | 5 | 5 | 2 | 1 | 0.00000 | 0.004323 |
-| 10 | Marisel Torres-Crespo | Faculty | 4 | 4 | 2 | 1 | 0.00205 | 0.004583 |
-| 11 | Kristine Calo | Faculty | 2 | 2 | 2 | 1 | 0.00000 | 0.002588 |
-| 12 | David Gurzick | Faculty | 2 | 2 | 2 | 1 | 0.00000 | 0.002377 |
+| 6 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.00867 | 0.008909 |
+| 7 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00430 | 0.006295 |
+| 8 | Evelyn Nieves | Faculty | 5 | 5 | 2 | 1 | 0.00040 | 0.004799 |
+| 9 | Janak Joshi | Faculty | 5 | 5 | 2 | 1 | 0.00000 | 0.004350 |
+| 10 | Marisel Torres-Crespo | Faculty | 4 | 4 | 2 | 1 | 0.00160 | 0.004595 |
+| 11 | Kristine Calo | Faculty | 2 | 2 | 2 | 1 | 0.00000 | 0.002607 |
+| 12 | David Gurzick | Faculty | 2 | 2 | 2 | 1 | 0.00000 | 0.002385 |
 
 ## Faculty-Administration Connectors
 
@@ -183,18 +183,18 @@ Faculty-administration connectors are people adjacent to both faculty and admini
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank | Faculty Neighbors | Administrator Neighbors | Bridge Score |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.05452 | 0.026891 | 8 | 4 | 40 |
-| 2 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01722 | 0.013883 | 6 | 2 | 18 |
-| 3 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00497 | 0.006263 | 2 | 3 | 9 |
-| 4 | Garrett Hitchens | Students | 12 | 12 | 2 | 1 | 0.01965 | 0.008163 | 4 | 2 | 8 |
-| 5 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01285 | 0.015228 | 2 | 3 | 8 |
-| 6 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.01363 | 0.008868 | 6 | 1 | 7 |
-| 7 | Nisha Manikoth | Faculty | 5 | 5 | 3 | 2 | 0.02812 | 0.004324 | 4 | 1 | 5 |
-| 8 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00406 | 0.006469 | 4 | 1 | 5 |
-| 9 | Carol Jim | Faculty | 5 | 5 | 2 | 2 | 0.00000 | 0.004323 | 4 | 1 | 5 |
-| 10 | Janak Joshi | Faculty | 5 | 5 | 2 | 1 | 0.00000 | 0.004323 | 4 | 1 | 5 |
-| 11 | Molly Moreland | Faculty | 5 | 5 | 1 | 1 | 0.00000 | 0.004323 | 4 | 1 | 5 |
-| 12 | Marisel Torres-Crespo | Faculty | 4 | 4 | 2 | 1 | 0.00205 | 0.004583 | 3 | 1 | 4 |
+| 1 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02520 | 0.026315 | 7 | 4 | 35 |
+| 2 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01293 | 0.013947 | 6 | 2 | 18 |
+| 3 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00430 | 0.006295 | 2 | 3 | 9 |
+| 4 | Garrett Hitchens | Students | 12 | 12 | 2 | 1 | 0.01469 | 0.008200 | 4 | 2 | 8 |
+| 5 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01060 | 0.015315 | 2 | 3 | 8 |
+| 6 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.00867 | 0.008909 | 6 | 1 | 7 |
+| 7 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00316 | 0.006501 | 4 | 1 | 5 |
+| 8 | Carol Jim | Faculty | 5 | 5 | 2 | 2 | 0.00000 | 0.004350 | 4 | 1 | 5 |
+| 9 | Janak Joshi | Faculty | 5 | 5 | 2 | 1 | 0.00000 | 0.004350 | 4 | 1 | 5 |
+| 10 | Molly Moreland | Faculty | 5 | 5 | 1 | 1 | 0.00000 | 0.004350 | 4 | 1 | 5 |
+| 11 | Marisel Torres-Crespo | Faculty | 4 | 4 | 2 | 1 | 0.00160 | 0.004595 | 3 | 1 | 4 |
+| 12 | Andrew Campbell | Faculty | 4 | 4 | 1 | 1 | 0.00000 | 0.004666 | 2 | 1 | 3 |
 
 ## Brokerage And Critical Persons
 
@@ -202,18 +202,18 @@ Brokerage uses betweenness centrality, which rewards people who lie on many shor
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.05452 | 0.026891 |
-| 2 | Nisha Manikoth | Faculty | 5 | 5 | 3 | 2 | 0.02812 | 0.004324 |
-| 3 | Riana Caldwell | Students | 9 | 9 | 3 | 2 | 0.02556 | 0.005761 |
-| 4 | Sidney Brinkman | Student-Athletes | 6 | 6 | 2 | 2 | 0.02421 | 0.004489 |
-| 5 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.02185 | 0.010016 |
-| 6 | Garrett Hitchens | Students | 12 | 12 | 2 | 1 | 0.01965 | 0.008163 |
-| 7 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01722 | 0.013883 |
-| 8 | Morgan Hackett | Students | 12 | 12 | 2 | 2 | 0.01669 | 0.008224 |
-| 9 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.01363 | 0.008868 |
-| 10 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01285 | 0.015228 |
-| 11 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00497 | 0.006263 |
-| 12 | Hannah Poole | Alumni | 9 | 9 | 2 | 1 | 0.00406 | 0.006853 |
+| 1 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02520 | 0.026315 |
+| 2 | Riana Caldwell | Students | 9 | 9 | 3 | 2 | 0.01880 | 0.005775 |
+| 3 | Sidney Brinkman | Student-Athletes | 6 | 6 | 2 | 2 | 0.01789 | 0.004491 |
+| 4 | Garrett Hitchens | Students | 12 | 12 | 2 | 1 | 0.01469 | 0.008200 |
+| 5 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01293 | 0.013947 |
+| 6 | Morgan Hackett | Students | 12 | 12 | 2 | 2 | 0.01263 | 0.008225 |
+| 7 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01060 | 0.015315 |
+| 8 | Daehwan Kim | Faculty | 13 | 13 | 2 | 1 | 0.00867 | 0.008909 |
+| 9 | Tamelyn Tucker-Worgs | Faculty | 7 | 7 | 2 | 1 | 0.00430 | 0.006295 |
+| 10 | Hannah Poole | Alumni | 9 | 9 | 2 | 1 | 0.00316 | 0.006853 |
+| 11 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00316 | 0.006501 |
+| 12 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.00200 | 0.010087 |
 
 ## Articulation People
 
@@ -221,18 +221,18 @@ Articulation people are cut points: removing them would split at least one conne
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.05452 | 0.026891 |
-| 2 | Nisha Manikoth | Faculty | 5 | 5 | 3 | 2 | 0.02812 | 0.004324 |
-| 3 | Riana Caldwell | Students | 9 | 9 | 3 | 2 | 0.02556 | 0.005761 |
-| 4 | Sidney Brinkman | Student-Athletes | 6 | 6 | 2 | 2 | 0.02421 | 0.004489 |
-| 5 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.02185 | 0.010016 |
-| 6 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01722 | 0.013883 |
-| 7 | Morgan Hackett | Students | 12 | 12 | 2 | 2 | 0.01669 | 0.008224 |
-| 8 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01285 | 0.015228 |
-| 9 | Hannah Poole | Alumni | 9 | 9 | 2 | 1 | 0.00406 | 0.006853 |
-| 10 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00406 | 0.006469 |
-| 11 | Evelyn Nieves | Faculty | 5 | 5 | 2 | 1 | 0.00205 | 0.004745 |
-| 12 | Marisel Torres-Crespo | Faculty | 4 | 4 | 2 | 1 | 0.00205 | 0.004583 |
+| 1 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02520 | 0.026315 |
+| 2 | Riana Caldwell | Students | 9 | 9 | 3 | 2 | 0.01880 | 0.005775 |
+| 3 | Sidney Brinkman | Student-Athletes | 6 | 6 | 2 | 2 | 0.01789 | 0.004491 |
+| 4 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01293 | 0.013947 |
+| 5 | Morgan Hackett | Students | 12 | 12 | 2 | 2 | 0.01263 | 0.008225 |
+| 6 | April Boulton | Administrators | 14 | 17 | 8 | 2 | 0.01060 | 0.015315 |
+| 7 | Hannah Poole | Alumni | 9 | 9 | 2 | 1 | 0.00316 | 0.006853 |
+| 8 | Elizabeth Knapp | Faculty | 7 | 7 | 5 | 2 | 0.00316 | 0.006501 |
+| 9 | Aaron Angello | Faculty | 16 | 16 | 4 | 2 | 0.00200 | 0.010087 |
+| 10 | Marisel Torres-Crespo | Faculty | 4 | 4 | 2 | 1 | 0.00160 | 0.004595 |
+| 11 | Shannon Kundey | Administrators | 2 | 2 | 2 | 1 | 0.00160 | 0.003278 |
+| 12 | Jevon Yarbrough | Student-Athletes | 15 | 15 | 2 | 1 | 0.00158 | 0.007775 |
 
 ## Local Bridge Bonds
 
@@ -240,18 +240,18 @@ Local bridges are co-mention edges whose endpoints do not share any other neighb
 
 | Rank | People | Roles | Shared Articles | Endpoint Degrees |
 | --- | --- | --- | --- | --- |
-| 1 | Debbie Ricker and Nisha Manikoth | Administrators / Faculty | 1 | 25 / 5 |
-| 2 | Debbie Ricker and Shannon Kundey | Administrators / Administrators | 1 | 25 / 2 |
-| 3 | Associate Dean and Debbie Ricker | Students / Administrators | 1 | 1 / 25 |
-| 4 | Debbie Ricker and Kelly Schulz | Administrators / Alumni | 1 | 25 / 1 |
-| 5 | Debbie Ricker and Logan Bennett | Administrators / Unclassified People | 1 | 25 / 1 |
-| 6 | Debbie Ricker and Mark Reinhardt | Administrators / Administrators | 1 | 25 / 1 |
-| 7 | Debbie Ricker and Melissa Muntz | Administrators / Alumni | 1 | 25 / 1 |
-| 8 | April Boulton and Rana Khan | Administrators / Administrators | 1 | 14 / 1 |
-| 9 | Riana Caldwell and Sidney Brinkman | Students / Student-Athletes | 1 | 9 / 6 |
-| 10 | Paige Eager and Robert Putnam | Administrators / Guests / External Partners | 1 | 13 / 1 |
-| 11 | Alan Goldenbach and Brandon Green | Faculty / Alumni | 1 | 1 / 8 |
-| 12 | Evelyn Nieves and Hollis Caswell | Faculty / Faculty | 1 | 5 / 1 |
+| 1 | Debbie Ricker and Shannon Kundey | Administrators / Administrators | 1 | 24 / 2 |
+| 2 | Associate Dean and Debbie Ricker | Students / Administrators | 1 | 1 / 24 |
+| 3 | Debbie Ricker and Kelly Schulz | Administrators / Alumni | 1 | 24 / 1 |
+| 4 | Debbie Ricker and Logan Bennett | Administrators / Unclassified People | 1 | 24 / 1 |
+| 5 | Debbie Ricker and Mark Reinhardt | Administrators / Administrators | 1 | 24 / 1 |
+| 6 | Debbie Ricker and Melissa Muntz | Administrators / Alumni | 1 | 24 / 1 |
+| 7 | April Boulton and Rana Khan | Administrators / Administrators | 1 | 14 / 1 |
+| 8 | Riana Caldwell and Sidney Brinkman | Students / Student-Athletes | 1 | 9 / 6 |
+| 9 | Paige Eager and Robert Putnam | Administrators / Guests / External Partners | 1 | 13 / 1 |
+| 10 | Alan Goldenbach and Brandon Green | Faculty / Alumni | 1 | 1 / 8 |
+| 11 | Evelyn Nieves and Hollis Caswell | Faculty / Faculty | 1 | 5 / 1 |
+| 12 | Jennifer Cuddapah and Marisel Torres-Crespo | Faculty / Faculty | 1 | 1 / 4 |
 
 ## Role Mixing
 
@@ -267,7 +267,7 @@ Role mixing counts which categories connect most often, such as faculty-student 
 | 6 | Student-Athletes / Student-Athletes | 29 | 30 |
 | 7 | Alumni / Students | 26 | 26 |
 | 8 | Unclassified People / Unclassified People | 21 | 21 |
-| 9 | Administrators / Faculty | 19 | 19 |
+| 9 | Administrators / Faculty | 18 | 18 |
 | 10 | Administrators / Students | 16 | 16 |
 | 11 | Unclassified People / Students | 16 | 16 |
 | 12 | Guests / External Partners / Students | 12 | 12 |
@@ -282,18 +282,18 @@ Emerging people are ranked by recent mentions and recent degree over the last 30
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank | Recent Mentions | Recent Degree |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01722 | 0.013883 | 3 | 8 |
-| 2 | Debbie Ricker | Administrators | 25 | 29 | 25 | 2 | 0.05452 | 0.026891 | 2 | 2 |
-| 3 | Nisha Manikoth | Faculty | 5 | 5 | 3 | 2 | 0.02812 | 0.004324 | 2 | 1 |
-| 4 | Dan Cozart | Faculty | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 | 1 | 5 |
-| 5 | Heather Taylor | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 | 1 | 5 |
-| 6 | Jake Wynn | Students | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 | 1 | 5 |
-| 7 | Jennifer Ross | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 | 1 | 5 |
-| 8 | Jocelyn Dunnavant | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004646 | 1 | 5 |
-| 9 | Robert Kambic | Faculty | 2 | 2 | 1 | 1 | 0.00000 | 0.002586 | 1 | 2 |
-| 10 | Susan Pace | Faculty | 2 | 2 | 1 | 1 | 0.00000 | 0.002586 | 1 | 2 |
-| 11 | Amy Montgomery-Snoke | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
-| 12 | Dominic Bechtel | Alumni | 1 | 1 | 2 | 2 | 0.00000 | 0.004666 | 1 | 1 |
+| 1 | Paige Eager | Administrators | 13 | 15 | 7 | 2 | 0.01293 | 0.013947 | 3 | 8 |
+| 2 | Debbie Ricker | Administrators | 24 | 28 | 25 | 2 | 0.02520 | 0.026315 | 2 | 1 |
+| 3 | Dan Cozart | Faculty | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 | 1 | 5 |
+| 4 | Heather Taylor | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 | 1 | 5 |
+| 5 | Jake Wynn | Students | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 | 1 | 5 |
+| 6 | Jennifer Ross | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 | 1 | 5 |
+| 7 | Jocelyn Dunnavant | Unclassified People | 5 | 5 | 1 | 1 | 0.00000 | 0.004657 | 1 | 5 |
+| 8 | Robert Kambic | Faculty | 2 | 2 | 1 | 1 | 0.00000 | 0.002592 | 1 | 2 |
+| 9 | Susan Pace | Faculty | 2 | 2 | 1 | 1 | 0.00000 | 0.002592 | 1 | 2 |
+| 10 | Amy Montgomery-Snoke | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
+| 11 | Dominic Bechtel | Alumni | 1 | 1 | 2 | 2 | 0.00000 | 0.004666 | 1 | 1 |
+| 12 | Elizabeth Kiester | Faculty | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
 
 ## Connected Communities
 
@@ -301,14 +301,14 @@ Communities are reported here as connected groups in the current evidence graph.
 
 | Group | Size | Dominant Roles | Top People |
 | --- | --- | --- | --- |
-| 1 | 84 | Students (32), Faculty (22), Unclassified People (11), Alumni (8) | Debbie Ricker, April Boulton, Aaron Angello, Paige Eager, Daehwan Kim, Garrett Hitchens, Morgan Hackett, Alicia Bishop |
-| 2 | 17 | Student-Athletes (9), Students (4), Coaches (2), Alumni (1) | Jevon Yarbrough, Joel White, Jude Huseby, Kullen Robinson, Aaron Heller, Adam Labows, Aylene Noy, Catie Roberts |
-| 3 | 9 | Students (4), Alumni (3), Faculty (2) | Brandon Green, Sofia Montoya-Deck, Amrit Brown, Elizabeth Atwood, Ellie Cooper, Katie Misuraca, Rachel Kucharski, Rona Mensah |
-| 4 | 7 | Students (5), Guests / External Partners (2) | Jenny Schlossberg, Gayon Sampson, Isabel Malaga, Mimi Bafor, Robin Draetta, Sabella Barron, Yemi Fagbohun |
-| 5 | 6 | Alumni (6) | Betsy Moore, Brooke Dawson, Kathryn Hale, Lori Warren-Ream, Meagan Cooley, Suzanna Diaz |
-| 6 | 6 | Alumni (6) | Diane Gallagher, Janet Fox, Jennifer Wenner, Katie Cheng, Patrick Morgan, Susan Pickett |
-| 7 | 5 | Faculty (3), Administrators (1), Students (1) | Andrew Campbell, Charlotte Fahlbush, Chris Stromberg, Mallory Huard, Sue Kolb |
-| 8 | 4 | Students (2), Faculty (1), Guests / External Partners (1) | Alisa Gorham, Ella Hamilton, Susan Ensel, Torsten Heggman |
+| 1 | 66 | Students (22), Faculty (16), Unclassified People (9), Alumni (8) | Debbie Ricker, April Boulton, Paige Eager, Daehwan Kim, Garrett Hitchens, Morgan Hackett, Riana Caldwell, Hannah Poole |
+| 2 | 18 | Students (10), Faculty (6), Unclassified People (2) | Aaron Angello, Alicia Bishop, Calleigh Hoffman, Cass Byers, Eyob Jigsa, Julia Leclair, Justin Hilty, Kadem Hodge |
+| 3 | 17 | Student-Athletes (9), Students (4), Coaches (2), Alumni (1) | Jevon Yarbrough, Joel White, Jude Huseby, Kullen Robinson, Aaron Heller, Adam Labows, Aylene Noy, Catie Roberts |
+| 4 | 9 | Students (4), Alumni (3), Faculty (2) | Brandon Green, Sofia Montoya-Deck, Amrit Brown, Elizabeth Atwood, Ellie Cooper, Katie Misuraca, Rachel Kucharski, Rona Mensah |
+| 5 | 7 | Students (5), Guests / External Partners (2) | Jenny Schlossberg, Gayon Sampson, Isabel Malaga, Mimi Bafor, Robin Draetta, Sabella Barron, Yemi Fagbohun |
+| 6 | 6 | Alumni (6) | Betsy Moore, Brooke Dawson, Kathryn Hale, Lori Warren-Ream, Meagan Cooley, Suzanna Diaz |
+| 7 | 6 | Alumni (6) | Diane Gallagher, Janet Fox, Jennifer Wenner, Katie Cheng, Patrick Morgan, Susan Pickett |
+| 8 | 5 | Faculty (3), Administrators (1), Students (1) | Andrew Campbell, Charlotte Fahlbush, Chris Stromberg, Mallory Huard, Sue Kolb |
 
 ## Data Notes
 
