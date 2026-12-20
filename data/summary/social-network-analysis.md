@@ -1,4 +1,4 @@
-# Hood College Social Network Analysis for 2026-12-19
+# Hood College Social Network Analysis for 2026-12-20
 
 This report analyzes public co-mentions, not private relationships. A connection means two people appeared in the same stored Hood College source item. The measures are useful for discovering public visibility, repeated co-appearance, and possible brokerage patterns, but they should not be read as friendship, endorsement, authority, or institutional reporting lines.
 
@@ -292,8 +292,8 @@ Emerging people are ranked by recent mentions and recent degree over the last 30
 | 8 | Robert Kambic | Faculty | 2 | 2 | 1 | 1 | 0.00000 | 0.002592 | 1 | 2 |
 | 9 | Susan Pace | Faculty | 2 | 2 | 1 | 1 | 0.00000 | 0.002592 | 1 | 2 |
 | 10 | Amy Montgomery-Snoke | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
-| 11 | Dominic Bechtel | Alumni | 1 | 1 | 2 | 2 | 0.00000 | 0.004666 | 1 | 1 |
-| 12 | Elizabeth Kiester | Faculty | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
+| 11 | Elizabeth Kiester | Faculty | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
+| 12 | In November | Students | 1 | 1 | 1 | 1 | 0.00000 | 0.004666 | 1 | 1 |
 
 ## Connected Communities
 
