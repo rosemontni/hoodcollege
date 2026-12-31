@@ -54,6 +54,11 @@ class ArticleDateInferer:
         if inferred_from_url is not None:
             return inferred_from_url, "url"
 
+        # Undated profiles often describe a past event or graduation in their prose.
+        parts = urlparse(url)
+        if parts.hostname == "www.hood.edu" and parts.path.startswith("/discover/stories/"):
+            return None, "unknown"
+
         inferred_from_text = self._from_visible_text(soup)
         if inferred_from_text is not None:
             return inferred_from_text, "visible_text"

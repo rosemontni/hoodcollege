@@ -35,6 +35,13 @@ class _FakeSession:
 
 
 class RequestsArticleFetcherTest(unittest.TestCase):
+    def test_profile_event_date_is_not_a_publication_date(self) -> None:
+        result = RequestsArticleFetcher("test", 5).date_inferer.infer(
+            "https://www.hood.edu/discover/stories/profile",
+            "<main>Her mother graduated on May 20, 1995.</main>",
+        )
+        self.assertEqual(result, (None, "unknown"))
+
     def test_athletics_prefers_recap_over_scoreboard(self) -> None:
         html = '<aside>Winter Sports</aside><div class="sidearm-story-template-text">Game recap</div>'
         fetcher = RequestsArticleFetcher("test", 5)

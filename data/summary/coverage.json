@@ -1,0 +1,233 @@
+{
+  "archive_only": false,
+  "failed_sources": [],
+  "historical_import": true,
+  "labels": {
+    "blue_grey": "The Blue and Grey",
+    "dcnews_frederick": "DC News Now \u00b7 Frederick County",
+    "facebook_hood_college_public_page": "Hood College Facebook page",
+    "frederick_chamber": "Frederick Chamber Insights",
+    "frederick_city": "City of Frederick announcements",
+    "frederick_county": "Frederick County announcements",
+    "frederick_news_post_search": "Frederick News-Post search for Hood College",
+    "frederick_pulse": "Frederick Pulse",
+    "hood_athletics_baseball": "Hood Athletics \u00b7 Baseball",
+    "hood_athletics_fhockey": "Hood Athletics \u00b7 Field Hockey",
+    "hood_athletics_general": "Hood Athletics General RSS",
+    "hood_athletics_mbball": "Hood Athletics \u00b7 Men's Basketball",
+    "hood_athletics_mcross": "Hood Athletics \u00b7 Men's Cross Country",
+    "hood_athletics_mgolf": "Hood Athletics \u00b7 Men's Golf",
+    "hood_athletics_mlax": "Hood Athletics \u00b7 Men's Lacrosse",
+    "hood_athletics_msoc": "Hood Athletics \u00b7 Men's Soccer",
+    "hood_athletics_mswim": "Hood Athletics \u00b7 Men's Swimming",
+    "hood_athletics_mten": "Hood Athletics \u00b7 Men's Tennis",
+    "hood_athletics_mtrack": "Hood Athletics \u00b7 Men's Track and Field",
+    "hood_athletics_softball": "Hood Athletics \u00b7 Softball",
+    "hood_athletics_wbball": "Hood Athletics \u00b7 Women's Basketball",
+    "hood_athletics_wcross": "Hood Athletics \u00b7 Women's Cross Country",
+    "hood_athletics_wgolf": "Hood Athletics \u00b7 Women's Golf",
+    "hood_athletics_wlax": "Hood Athletics \u00b7 Women's Lacrosse",
+    "hood_athletics_wsoc": "Hood Athletics \u00b7 Women's Soccer",
+    "hood_athletics_wswim": "Hood Athletics \u00b7 Women's Swimming",
+    "hood_athletics_wten": "Hood Athletics \u00b7 Women's Tennis",
+    "hood_athletics_wtrack": "Hood Athletics \u00b7 Women's Track and Field",
+    "hood_athletics_wvball": "Hood Athletics \u00b7 Women's Volleyball",
+    "hood_news": "Hood College News",
+    "hood_stories": "Hood College Stories",
+    "instagram_hood_college_public_page": "Hood College Instagram page",
+    "radio_free_hub_city": "Radio Free Hub City",
+    "reddit_search_hood_blazers_frederick": "Reddit search for Hood Blazers Frederick",
+    "reddit_search_hood_college_frederick": "Reddit search for Hood College Frederick Maryland",
+    "wafy_main_feed": "Key 103 / WAFY main RSS feed",
+    "wfmd_main_feed": "WFMD main RSS feed",
+    "wfre_main_feed": "WFRE main RSS feed"
+  },
+  "next_pages": {
+    "hood_news": 12,
+    "hood_stories": 12
+  },
+  "retries": {},
+  "run_date": "2026-12-31",
+  "sources": [
+    {
+      "collected": 972,
+      "relevant": 972,
+      "source_id": "hood_stories",
+      "with_people": 420
+    },
+    {
+      "collected": 785,
+      "relevant": 785,
+      "source_id": "hood_news",
+      "with_people": 281
+    },
+    {
+      "collected": 52,
+      "relevant": 52,
+      "source_id": "blue_grey",
+      "with_people": 23
+    },
+    {
+      "collected": 20,
+      "relevant": 18,
+      "source_id": "hood_athletics_general",
+      "with_people": 13
+    },
+    {
+      "collected": 13,
+      "relevant": 3,
+      "source_id": "reddit_search_hood_college_frederick",
+      "with_people": 0
+    },
+    {
+      "collected": 10,
+      "relevant": 5,
+      "source_id": "frederick_news_post_search",
+      "with_people": 1
+    },
+    {
+      "collected": 10,
+      "relevant": 10,
+      "source_id": "hood_athletics_fhockey",
+      "with_people": 9
+    },
+    {
+      "collected": 10,
+      "relevant": 10,
+      "source_id": "hood_athletics_mbball",
+      "with_people": 8
+    },
+    {
+      "collected": 10,
+      "relevant": 10,
+      "source_id": "hood_athletics_wbball",
+      "with_people": 10
+    },
+    {
+      "collected": 10,
+      "relevant": 10,
+      "source_id": "hood_athletics_wvball",
+      "with_people": 10
+    },
+    {
+      "collected": 9,
+      "relevant": 9,
+      "source_id": "hood_athletics_msoc",
+      "with_people": 9
+    },
+    {
+      "collected": 9,
+      "relevant": 9,
+      "source_id": "hood_athletics_mten",
+      "with_people": 7
+    },
+    {
+      "collected": 9,
+      "relevant": 9,
+      "source_id": "hood_athletics_wsoc",
+      "with_people": 9
+    },
+    {
+      "collected": 8,
+      "relevant": 8,
+      "source_id": "frederick_pulse",
+      "with_people": 0
+    },
+    {
+      "collected": 8,
+      "relevant": 8,
+      "source_id": "hood_athletics_mcross",
+      "with_people": 6
+    },
+    {
+      "collected": 8,
+      "relevant": 8,
+      "source_id": "hood_athletics_wgolf",
+      "with_people": 7
+    },
+    {
+      "collected": 8,
+      "relevant": 8,
+      "source_id": "hood_athletics_wlax",
+      "with_people": 8
+    },
+    {
+      "collected": 8,
+      "relevant": 8,
+      "source_id": "hood_athletics_wten",
+      "with_people": 8
+    },
+    {
+      "collected": 7,
+      "relevant": 7,
+      "source_id": "hood_athletics_baseball",
+      "with_people": 4
+    },
+    {
+      "collected": 7,
+      "relevant": 7,
+      "source_id": "hood_athletics_mgolf",
+      "with_people": 7
+    },
+    {
+      "collected": 7,
+      "relevant": 7,
+      "source_id": "hood_athletics_mswim",
+      "with_people": 6
+    },
+    {
+      "collected": 7,
+      "relevant": 7,
+      "source_id": "hood_athletics_softball",
+      "with_people": 7
+    },
+    {
+      "collected": 6,
+      "relevant": 6,
+      "source_id": "frederick_chamber",
+      "with_people": 0
+    },
+    {
+      "collected": 6,
+      "relevant": 6,
+      "source_id": "hood_athletics_mlax",
+      "with_people": 6
+    },
+    {
+      "collected": 6,
+      "relevant": 6,
+      "source_id": "hood_athletics_wcross",
+      "with_people": 6
+    },
+    {
+      "collected": 6,
+      "relevant": 6,
+      "source_id": "hood_athletics_wswim",
+      "with_people": 5
+    },
+    {
+      "collected": 5,
+      "relevant": 5,
+      "source_id": "hood_athletics_mtrack",
+      "with_people": 5
+    },
+    {
+      "collected": 5,
+      "relevant": 5,
+      "source_id": "hood_athletics_wtrack",
+      "with_people": 5
+    },
+    {
+      "collected": 2,
+      "relevant": 2,
+      "source_id": "radio_free_hub_city",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "frederick_county",
+      "with_people": 0
+    }
+  ]
+}
