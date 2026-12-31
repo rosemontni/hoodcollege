@@ -33,6 +33,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -e .
 
+      - name: Prepare optional monthly sentence selector
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          if [[ "$(date -u +%d)" != 01 ]]; then exit 0; fi
+          model="$RUNNER_TEMP/hood-smollm2.gguf"
+          curl --fail --silent --show-error --location --retry 1 --max-time 60 \
+            'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q4_K_M.gguf' \
+            --output "$model"
+          echo "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d  $model" | sha256sum --check
+          python -m pip install --only-binary=:all: \
+            'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.19/llama_cpp_python-0.3.19-cp312-cp312-linux_x86_64.whl#sha256=ca1b372a3f5b30dcd0a73179a33b0f675adbb805bc64f6f656f208a71ff631d4'
+          echo "HOOD_MONTHLY_MODEL=$model" >> "$GITHUB_ENV"
+
       - name: Run daily pipeline
         run: |
           python -m hood_pipeline daily-run
