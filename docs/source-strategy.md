@@ -16,7 +16,7 @@ A Frederick dateline or the word “Blazers” alone is insufficient. A link or 
 
 ## Collection and verification
 
-Hood News and Stories each have a current listing window and an archive cursor. The weekly sitemap audit independently checks both sections against [Hood’s sitemap](https://www.hood.edu/sitemap.xml). It reports missing URLs in `data/summary/sitemap-audit.json`. The sitemap can include stale pages or omit old articles, so its totals differ from the historical database. Check gaps before treating them as missed articles.
+Hood News and Stories each have a current listing window and an archive cursor. The manual sitemap audit independently checks both sections against [Hood’s sitemap](https://www.hood.edu/sitemap.xml). It reports missing URLs in `data/summary/sitemap-audit.json`. The sitemap can include stale pages or omit old articles, so its totals differ from the historical database. Check gaps before treating them as missed articles.
 
 The [Hood Athletics RSS directory](https://hoodathletics.com/rss_feeds.aspx) lists the general feed and 20 team feeds. An article can appear in several. Store one article per URL, using the last matching feed in configuration order for attribution. Team counts describe this attribution, not the complete publication record of each team. Recaps favor the article text over statistics and navigation. Reprocess older sports stories to apply the improved name and school matching.
 

@@ -67,7 +67,7 @@ Each daily run checks the first 12 listing pages of Hood News and Stories, plus 
 
 Use `python -m hood_pipeline daily-run --archive-only` to process one additional batch without refreshing current feeds. This updates the database and reports. Keep `data/summary/coverage.json` with its database to retain progress. The file records cumulative source counts and failed readers for the latest run. Daily discoveries include relevant articles even if no person was extracted. The optional SQLite `articles.collection_date` column records the run date for this purpose. Older rows fall back to mention or fetch dates.
 
-Run `python -m hood_pipeline sitemap-audit` to compare stored URLs with the official news and stories in the Hood sitemap. The audit writes `data/summary/sitemap-audit.json`. It makes no article changes. The weekly job runs it alongside the connection report.
+Run `python -m hood_pipeline sitemap-audit` to compare stored URLs with the official news and stories in the Hood sitemap. The audit writes `data/summary/sitemap-audit.json`. It makes no article changes.
 
 ## Quick Start
 
