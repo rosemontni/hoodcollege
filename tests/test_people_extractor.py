@@ -9,6 +9,74 @@ class HeuristicPeopleExtractorTest(unittest.TestCase):
     def setUp(self) -> None:
         self.extractor = HeuristicPeopleExtractor()
 
+    def test_reviewed_dean_title_preserves_evidence_and_counts_once(self) -> None:
+        for text in (
+            "Dean Boulton",
+            "April Boulton, Ph.D., offered advice. Dean Boulton is a student mentor.",
+            "Dean\nBoulton recommended a student. Dean Boulton spoke again.",
+        ):
+            with self.subTest(text=text):
+                article = FetchedArticle(
+                    "hood_stories", "https://www.hood.edu/discover/stories/test", "News", None, "unknown",
+                    datetime.now(), text, "hash", True, "accepted",
+                )
+                people = self.extractor.extract(article)
+                self.assertEqual([(m.name, m.role_category) for m in people], [("April Boulton", "administrator")])
+                self.assertIn("Dean Boulton", " ".join(people[0].context.split()))
+
+    def test_dean_alias_does_not_match_other_sites_or_longer_names(self) -> None:
+        for source, text in (("local", "Dean Boulton"), ("hood_news", "Dean Boulton-Smith")):
+            article = FetchedArticle(source, "https://example.com", "Test", None, "unknown",
+                                     datetime.now(), text, "hash", True, "accepted")
+            self.assertNotIn("April Boulton", [m.name for m in self.extractor.extract(article)])
+
+    def test_reviewed_non_people_even_with_strong_attribution(self) -> None:
+        examples = (
+            "Mount St", "All-Sportsmanship Teams", "Associate Dean", "Blazer Ambassador",
+            "Chamber Singers", "Communication Arts", "Foreign Study", "Undergraduate Teaching",
+            "Student Veterans", "South Korean", "Vibefounding Sprints", "On Friday",
+            "Active Duty", "Blazer Club", "Graduate Admission", "Veterans Club",
+        )
+        for phrase in examples:
+            with self.subTest(phrase=phrase):
+                article = FetchedArticle(
+                    "hood_news", "https://www.hood.edu/news/example", "News", None, "unknown",
+                    datetime.now(), f"The news was confirmed, said {phrase}.", "hash", True, "accepted",
+                )
+                self.assertEqual(self.extractor.extract(article), [])
+
+    def test_other_dates_titles_and_groups_do_not_become_people(self) -> None:
+        for phrase in ("In November", "On Tuesday", "Assistant Provost", "Alumni Choir",
+                       "Visiting Professor", "North American", "Honors Club", "Publishes Book"):
+            with self.subTest(phrase=phrase):
+                self.assertIsNotNone(self.extractor.non_person_reason(phrase))
+
+    def test_keep_real_names_with_ambiguous_words(self) -> None:
+        article = FetchedArticle(
+            "hood_news", "https://www.hood.edu/news/alumni", "Alumni", None, "unknown",
+            datetime.now(), "April Boulton, Ph.D., spoke at the reunion. "
+            "Kim Hall ’83 spoke with Lew Dean ’16. Dean Martin ’18 attended as well. "
+            "The recipient was announced, said Pierre Saint-Louis.",
+            "hash", True, "accepted",
+        )
+        self.assertEqual(
+            {item.name for item in self.extractor.extract(article)},
+            {"April Boulton", "Kim Hall", "Lew Dean", "Dean Martin", "Pierre Saint-Louis"},
+        )
+
+    def test_weak_student_context_does_not_override_a_non_person(self) -> None:
+        article = FetchedArticle(
+            "hood_stories", "https://www.hood.edu/discover/stories/example", "Profile",
+            None, "unknown", datetime.now(),
+            "Performers include Chamber Singers, student soloists and guests. "
+            "She was paired with a South Korean student. "
+            "What is it like being an Active Duty graduate student? "
+            "Blazer Ambassador, Student-Athlete Advisory Committee. "
+            "Autumn Smith is a graduate student.",
+            "hash", True, "accepted",
+        )
+        self.assertEqual([m.name for m in self.extractor.extract(article)], ["Autumn Smith"])
+
     def test_location_before_student_context_is_not_a_person(self) -> None:
         article = FetchedArticle(
             "hood_stories", "https://www.hood.edu/discover/stories/interview", "Interview",

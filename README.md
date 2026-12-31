@@ -45,7 +45,7 @@ It must explicitly avoid false matches from similarly named institutions, places
 - daily markdown discovery stories
 - weekly markdown cumulative connection reports
 - narrated social network analysis markdown and JSON, including strongest bonds, role leaders, faculty visibility, bridge people, role mixing, emerging people, and connected communities
-- monthly markdown reports for the prior calendar month, including a newspaper-style essay about what happened at Hood
+- monthly reports with linked features or selected news excerpts and a dated timeline
 - cumulative summary table, discovery-growth graph, top-25 connection network graph, and a draggable HTML network view
 - a local SQLite database that preserves article-level evidence
 
@@ -102,7 +102,9 @@ Supported commands:
 - `daily-run`: fetch sources, ingest articles, extract people, and write the daily discovery
 - `weekly-run`: build a cumulative co-mention network snapshot and write the weekly report
 - `social-network-run`: build the cumulative social network analysis report from stored evidence
-- `monthly-run`: publish a newspaper-style monthly story for the month that just ended, keyed to article story dates instead of fetch dates
+- `monthly-run` builds the previous calendar month from story dates. An edited feature in `src/hood_pipeline/infrastructure/writing/editions/YYYY-MM.md` is used only if all its source URLs occur in that month. Otherwise the report selects up to six stories and quotes source sentences.
+  The optional 100.6 MiB SmolLM2-135M-Instruct Q4_K_M model uses two CPU threads to select supporting sentences by letter. Without the model, the strongest matching sentence or a linked headline still appears. To enable local selection, install `llama-cpp-python==0.3.19` and set `HOOD_MONTHLY_MODEL` to the GGUF path.
+
 - `import-faculty-staff`: import the official paginated Hood faculty directory into SQLite, mark current entries active, retain prior entries, and write a markdown directory report
 - `build-pages`: build a static GitHub Pages site from the generated summary artifacts
 

@@ -9,7 +9,7 @@ from datetime import date
 from string import Template
 from bs4 import BeautifulSoup
 
-from .network import asset, graph_html, model_json, standalone
+from .network import ROLE_COLORS, asset, graph_html, model_json, standalone
 
 
 @dataclass(frozen=True)
@@ -90,7 +90,17 @@ class GitHubPagesSiteWriter:
         coverage = json.loads(coverage_file.read_text(encoding="utf-8")) if coverage_file else {}
         articles = optional_source_paths.get("articles.json")
         if articles:
-            archive = self._render_articles(json.loads(articles.read_text(encoding="utf-8")), coverage.get("labels", {}))
+            rows = json.loads(articles.read_text(encoding="utf-8"))
+            archive = self._render_articles(rows, coverage.get("labels", {}))
+            safe = [a for a in rows if a["url"].startswith(("https://", "http://"))]
+            coverage["events_html"] = self._events(safe, coverage.get("labels", {}), model["run_date"])
+            if any(a.get("people") for a in safe):
+                lab = Template(asset("lab.html")).substitute(
+                    styles=asset("atlas.css") + asset("lab.css"), script=asset("lab.js"),
+                    data=model_json({"rows": safe, "colors": ROLE_COLORS, "date": model["run_date"]}),
+                )
+                (output_dir / "lab.html").write_text(lab, encoding="utf-8")
+                coverage["lab"] = True
             (output_dir / "articles.html").write_text(archive, encoding="utf-8")
             coverage["has_archive"] = True
         index_html = self._render_index(table, monthly_reports, model, overview, bool(social_network_text), coverage)
@@ -121,14 +131,14 @@ class GitHubPagesSiteWriter:
         metrics = [
             ("People discovered", latest[-1], "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 .01 0M17 4a4 4 0 0 1 0 7.5M22 21v-2a4 4 0 0 0-3-4"),
             ("Connections", overview.get("connections"), "M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0M8 11l7-5M8 13l7 5"),
-            ("Articles collected" if coverage else "Articles with people",
-             sum(row["collected"] for row in coverage["sources"]) if coverage else overview.get("articles"), "M5 3h10l5 5v13H5zM14 3v6h6M9 13h7M9 17h7"),
-            ("Sources collected" if coverage else "Source families",
-             len(coverage["sources"]) if coverage else overview.get("sources"), "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"),
+            ("Articles collected" if coverage.get("sources") else "Articles with people",
+             sum(row["collected"] for row in coverage["sources"]) if coverage.get("sources") else overview.get("articles"), "M5 3h10l5 5v13H5zM14 3v6h6M9 13h7M9 17h7"),
+            ("Sources collected" if coverage.get("sources") else "Source families",
+             len(coverage["sources"]) if coverage.get("sources") else overview.get("sources"), "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"),
         ]
         cards = "".join(
             f'<div class="metric"><i><svg viewBox="0 0 24 24"><path d="{path}"/></svg></i>'
-            f'<div><b>{escape(str(value))}</b>{label}</div></div>'
+            f'<div><b>{escape(f"{int(value):,}" if str(value).isdigit() else str(value))}</b>{label}</div></div>'
             for label, value, path in metrics if value is not None
         )
         analysis = "<h3>Social network analysis</h3>"
@@ -145,7 +155,10 @@ class GitHubPagesSiteWriter:
         return Template(asset("atlas.html")).substitute(
             coverage=self._render_coverage(coverage),
             articles_link='<a href="articles.html">Articles</a>' if coverage.get("has_archive") else "",
-            styles=asset("atlas.css"), script=asset("atlas.js"), repo=escape(self.repo_name),
+            lab='<a href="lab.html">Network Lab <span>↗</span></a>' if coverage.get("lab") else "",
+            events=coverage.get("events_html", ""),
+            event_link='<a href="#events">Events</a>' if coverage.get("events_html") else "",
+            styles=asset("atlas.css") + asset("lab.css"), script=asset("atlas.js"), repo=escape(self.repo_name),
             graph=graph_html(model), model=model_json(model), metrics=cards,
             date=date.fromisoformat(model["run_date"]).strftime("%B %d, %Y").replace(" 0", " "),
             latest=escape(latest[0]), table=self._render_table(table),
@@ -153,6 +166,27 @@ class GitHubPagesSiteWriter:
             monthly=self._render_latest_monthly(monthly_reports[0]) if monthly_reports else self._render_empty_monthly(),
             archive=self._render_monthly_archive(monthly_reports[1:]), analysis=analysis,
         )
+
+    @staticmethod
+    def _events(rows, labels, snapshot):
+        items = []
+        for row in rows:
+            for event in row.get("events", []):
+                when = date.fromisoformat(event["date"])
+                if event["date"] < snapshot:
+                    continue
+                label = labels.get(row["source_id"], row["source_id"])
+                items.append((when, (
+                    f'<div class="eventrow"><time datetime="{when}">{when:%b %d}<small>{when:%a · %Y}</small></time>'
+                    f'<div><b>{escape(label)}</b><p>{escape(event["excerpt"])}</p>'
+                    f'<small><a href="{escape(row["url"])}">Announcement ↗</a> · {escape(row["published"])}</small></div></div>'
+                )))
+        if not items:
+            return ""
+        return ('<section id="events" class="panel"><div class="heading"><div><h2>On the horizon</h2>'
+                f'<p>Upcoming mentions as of {snapshot}. Check the source for schedule changes. '
+                'Dates without a year are inferred from the story date.</p></div></div>'
+                + "".join(html for _, html in sorted(items)) + '</section>')
 
     def _render_articles(self, articles, labels):
         sources = set()
@@ -182,7 +216,7 @@ class GitHubPagesSiteWriter:
         )
 
     def _render_coverage(self, coverage):
-        if not coverage:
+        if not coverage.get("sources"):
             return ""
         labels = coverage.get("labels", {})
         rows = []
@@ -329,11 +363,16 @@ class GitHubPagesSiteWriter:
         return "".join(items)
 
     def _render_markdown_page(self, title, markdown_text, home="../index.html"):
+        story, separator, timeline = markdown_text.partition("\n## Story Timeline\n")
+        content = self._render_markdown_blocks(story)
+        if separator:
+            content += ("<details><summary>Browse the full timeline and people</summary>"
+                        + self._render_markdown_blocks(timeline) + "</details>")
         return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><style>{asset('atlas.css')}</style></head>
 <body><article><a href="{home}#reports">&larr; Signal Atlas reports</a>
-{self._render_markdown_blocks(markdown_text)}</article></body></html>"""
+{content}</article></body></html>"""
 
     def _render_markdown_blocks(self, markdown_text: str) -> str:
         html_parts: list[str] = []

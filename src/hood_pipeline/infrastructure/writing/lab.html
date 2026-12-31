@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network lab · Hood College Signal Atlas</title><style>$styles</style></head>
+<body class="lab"><header><div class="wrap"><a class="brand" href="index.html">← Signal Atlas</a><a href="#experiment">Stress test ↓</a><a href="#heat">Seasonality ↓</a></div></header>
+<main class="wrap">
+<div class="eyebrow">Network lab · Hood College</div>
+<h1>When does the network break?</h1>
+<p>Play the archive month by month. Pause at a turning point, then try removing the people who connect clusters of stories.</p>
+<section class="panel transport">
+<div class="controls"><button id="play">▶ Play</button><button id="prev" aria-label="Previous month">←</button><strong id="month"></strong><button id="next" aria-label="Next month">→</button>
+<label>Window <select id="span"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option><option value="0">Cumulative</option></select></label>
+<label>Sources <select id="sources"><option value="all">All sources</option><option value="campus">Exclude athletics feeds</option><option value="sports">Athletics feeds only</option></select></label>
+<label>Links <select id="threshold"><option value="1">1+ shared story</option><option value="2">2+ shared stories</option><option value="3">3+ shared stories</option></select></label></div>
+<div class="bars" id="history"></div>
+<input type="range" min="0" id="time" aria-label="Month in archive">
+<div class="ends"><span id="first"></span><b>Largest connected group · people</b><span id="last"></span></div>
+<div id="jumps"></div></section>
+<div class="labgrid"><section class="sky"><div class="stats" id="stats"></div>
+<canvas id="field" tabindex="0" aria-label="People in shared stories. Use the name menu to inspect a person."></canvas>
+<div id="fracture" hidden></div><div id="tip" hidden></div><div id="legendLab"></div>
+<p>Each dot is a person. Larger dots have more neighbors. Bright lines are new this month. Dashed coral lines have left the window. Positions stay fixed during playback.</p></section>
+<section class="panel inspector"><div class="eyebrow">Inspect the evidence</div><h2 id="change"></h2><p id="why"></p>
+<div id="drivers" class="papers" title="Stories containing the most changed pairs. A pair can appear in more than one story."></div>
+<select id="person" aria-label="Inspect a person"></select>
+<small>Before simulated removals</small><div id="bio"></div><div class="papers" id="papers"></div></section></div>
+<section class="panel stress" id="experiment"><div class="eyebrow">Counterfactual experiment</div>
+<h2>What holds the network together?</h2>
+<p>Compare three ways to remove people from the selected snapshot. The curves track the size of the largest group as a percentage of its original size.</p>
+<div class="controls"><select id="strategy" aria-label="Removal strategy"><option value="0">Bridges first</option><option value="1">Most neighbors first</option><option value="2">Random order</option></select>
+<button id="crack">▶ Run experiment</button><button id="half">Jump to half size</button><button id="reset">Restore</button><button id="shuffle">Reseed random</button></div>
+<div class="labgrid"><div><div id="curve"></div><input type="range" min="0" value="0" id="step" aria-label="People removed"><div class="ends"><span>Intact</span><b id="removed"></b><span id="limit"></span></div></div>
+<div><h3 id="impact"></h3><p id="outcome"></p><div id="victims"></div><a href="#stats">See changes on the map ↑</a></div></div></section>
+<section class="panel season"><div class="eyebrow">Seasonal patterns</div>
+<h2>When do stories return?</h2><p>Each cell counts distinct years with a matching headline in that month. Select a cell to read the stories. The pattern reflects publication timing, not a schedule of future events.</p>
+<div class="heatwrap"><div id="heat"></div></div><div id="past" class="papers"></div></section>
+<details class="panel"><summary>How to interpret the experiment</summary>
+<p id="limits"></p>
+<p>A link counts distinct stories naming both people. Group size includes indirect paths. The bridge strategy rechecks each remaining person at every step and chooses the removal that disconnects the most pairs of other people. Ties favor more neighbors, then alphabetical order. The hub strategy recalculates neighbor counts at each step. Random removal uses a reproducible shuffle for the displayed seed. A single run is exploratory.</p>
+<p>The evidence panel highlights the entering and departing articles containing the most changed links. A pair may appear in multiple articles. The panel describes the original snapshot before simulated removals.</p>
+<p>Each monthly point uses publication dates through that month or the snapshot date, whichever comes first. A moving window loses older links even if real relationships persist. Fixed positions use the full dated archive, including later articles, for visual continuity. Proximity has no independent meaning. Changes in source coverage, large rosters, extraction mistakes and incomplete months can all produce jumps. These are patterns in reporting, not evidence of institutional failure or personal influence.</p></details>
+<footer>Hood College Signal Atlas <a href="articles.html">Browse source articles ↗</a></footer></main>
+<script type="application/json" id="evidence">$data</script><script>$script</script></body></html>

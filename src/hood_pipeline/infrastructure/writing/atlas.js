@@ -200,39 +200,38 @@ function navigation() {
 window.addEventListener('hashchange',navigation);
 navigation();
 
-// Decorative constellation, separate from the evidence graph.
-const canvas = $('canvas');
-if (canvas) new ResizeObserver(() => {
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  const ratio = Math.min(devicePixelRatio,2);
-  canvas.width = w * ratio;
-  canvas.height = h * ratio;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(ratio,ratio);
-  let seed = 55;
-  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const points = [];
-  for (let i=0;i<140;i++) {
-    const x = w * .4 + random()*w*.66;
-    const y = h*.56 + 55*Math.sin(x/95) + (random()+random()-1)*h*.76;
-    points.push({x,y});
+// Decorative torus, separate from the evidence graph.
+const canvas = $('.hero canvas');
+if(canvas) new ResizeObserver(()=>{
+  const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(3,devicePixelRatio*1.5);
+  canvas.width=w*ratio;canvas.height=h*ratio;
+  const c=canvas.getContext('2d'),tau=Math.PI*2,scale=Math.min(w/634,h/510);
+  c.scale(ratio,ratio);c.translate(w/2,h/2+14*scale);c.scale(scale,scale);
+  function dot(x,y,r,color){
+    c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
   }
-  for (const {x,y} of points) {
-    ctx.globalAlpha = Math.max(0,Math.min(1,(x/w-.48)*5));
-    for (const p of points) {
-      const d = Math.hypot(x-p.x,y-p.y);
-      if (p.x < x || d > 134) continue;
-      ctx.strokeStyle = 'rgba(106,224,214,' + (.48*(1-d/134)) + ')';
-      ctx.lineWidth = .85;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(p.x,p.y);ctx.stroke();
+  for(let i=-15;i<=15;i++)for(let j=-10;j<=10;j++)dot(i*20,j*20,.8,'#26261d2c');
+  c.rotate(-.34);
+  const ink='#1e201e',accent='#f34a1e';
+  for(let i=0;i<104;i++){
+    const t=tau*i/104;
+    c.beginPath();
+    for(let j=0;j<=140;j++){
+      const a=tau*j/140,r=152+88*Math.cos(a)+18*Math.sin(3*t+a);
+      const x=r*Math.cos(t),y=r*Math.sin(t)*.59+86*Math.sin(a)+29*Math.sin(2*t+.7);
+      if(j)c.lineTo(x,y);else c.moveTo(x,y);
     }
+    c.closePath();c.lineWidth=1.05;c.strokeStyle='#f64b1de0';c.stroke();
   }
-  for (const {x,y} of points) {
-    ctx.globalAlpha = Math.max(0,Math.min(1,(x/w-.48)*6));
-    const r = 1 + Math.pow(random(),4)*5;
-    ctx.fillStyle = random()>.84 ? '#ffd18b' : '#83ebdf';
-    ctx.shadowColor = ctx.fillStyle;
-    ctx.shadowBlur = r*2;
-    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  function orbit(rx,ry,angle,offset,points){
+    c.save();c.translate(0,offset);c.rotate(angle);
+    c.beginPath();c.ellipse(0,0,rx,ry,0,0,tau);c.strokeStyle=ink;c.lineWidth=1;c.stroke();
+    for(const [t,r,col] of points){
+      const x=rx*Math.cos(t),y=ry*Math.sin(t);
+      dot(x,y,r+2,'#f9f8f3');dot(x,y,r,col);
+    }
+    c.restore();
   }
+  orbit(308,75,-.12,4,[[3.38,8,ink],[5.8,11,accent],[1.62,5,ink]]);
+  orbit(280,147,.58,-6,[[.39,6,ink],[3.74,5,ink],[2.45,10,accent]]);
 }).observe(canvas);

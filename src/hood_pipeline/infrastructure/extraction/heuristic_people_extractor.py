@@ -264,6 +264,21 @@ class HeuristicPeopleExtractor:
         mentions: "OrderedDict[str, PersonMention]" = OrderedDict()
 
         body = article.body
+        # The reviewed title is specific to Hood's graduate dean. Keep the
+        # original wording in the evidence, including standalone linked text.
+        if article.source_id in {"hood_news", "hood_stories"}:
+            alias = re.search(r"(?<![\w-])Dean\s+Boulton(?![\w-])", body)
+            if alias:
+                mentions["April Boulton"] = PersonMention(
+                    article_url=article.url,
+                    name="April Boulton",
+                    role_category="administrator",
+                    role_text="Dean of the Graduate School",
+                    context=body[max(0, alias.start() - 100):alias.end() + 100].strip(),
+                    confidence=1.0,
+                    inclusion_note="Reviewed Hood title reference: Dean Boulton.",
+                )
+
         if article.source_id.startswith("hood_athletics"):
             # Sidearm places player links and hometown/school details on separate lines.
             body = re.sub(r"(?m)\n(?=\([^()\n]+/[^()\n]+\))", " ", body)
@@ -273,6 +288,8 @@ class HeuristicPeopleExtractor:
             for match in self.NAME_PATTERN.finditer(context_window):
                 name = match.group(1).strip()
                 local_context = context_window[max(0, match.start() - 80) : match.end() + 80]
+                if name == "Dean Boulton" and "April Boulton" in mentions:
+                    continue
                 if self._blocked(name, local_context):
                     continue
                 if not self._has_context_evidence(name, local_context, article.source_id):
@@ -302,21 +319,56 @@ class HeuristicPeopleExtractor:
                     windows.append(clean_sentence)
         return windows
 
-    def _blocked(self, name: str, context: str) -> bool:
-        if any(phrase in name for phrase in self.BLOCKED_PHRASES):
-            return True
-        tokens = set(name.split())
-        if any(token in self.BLOCKED_TOKENS for token in tokens):
-            return True
-        if self._looks_like_parenthetical_location_or_school(name, context):
-            return True
-        if self._looks_like_academic_program(name, context):
-            return True
-        if name.endswith(" College") or name.endswith(" County"):
-            return True
+    # Match word combinations, since April, May, Dean, Hall and similar words
+    # are legitimate parts of names as well as common campus vocabulary.
+    NON_PERSON_PATTERNS = (
+        ("Calendar phrase", re.compile(
+            r"(?:On|In|By|From|Since|Until|This|Last|Next|Every) "
+            r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|"
+            r"April|May|June|July|August|September|October|November|December)"
+        )),
+        ("Job title", re.compile(
+            r"(?:Associate|Assistant|Interim|Acting|Deputy|Visiting|Adjunct|Distinguished|Emeritus) "
+            r"(?:Dean|Provost|Professor|Chair|Chancellor|Registrar|Principal|Coach)"
+        )),
+        ("Geographic description", re.compile(
+            r"(?:Mount|Fort|Point|Lake) (?:St|Mt)|"
+            r"(?:North|South|East|West|Central|Latin) (?:Korean|American|African|Asian|European)"
+        )),
+        ("Group or activity", re.compile(
+            r"\S+ (?:Teams|Club|Choir|Chorus|Singers|Ensemble|Orchestra|Committee|Ambassador|Sprints)"
+        )),
+        ("Academic subject or office", re.compile(
+            r"(?:Graduate|Undergraduate|International|Transfer) (?:Teaching|Admission|Admissions|Advising)|"
+            r"(?:Communication|Performing|Visual|Liberal|Fine|Language) Arts|"
+            r"(?:Foreign|Independent|Directed) Study|Human Behavior|Restorative Practices"
+        )),
+        ("Headline fragment", re.compile(
+            r"(?:Writes|Publishes|Presents|Releases|Receives|Earns|Wins|Strengthen|Announces) \S+"
+        )),
+        ("Description or service", re.compile(r"Active Duty|High Achievement|Google Maps")),
+    )
+
+    @classmethod
+    def non_person_reason(cls, name: str) -> str | None:
+        """Apply the same name-only checks to live candidates and historical labels."""
+        for reason, pattern in cls.NON_PERSON_PATTERNS:
+            if pattern.fullmatch(name):
+                return reason
+        if any(phrase in name for phrase in cls.BLOCKED_PHRASES):
+            return "Known non-person phrase or fragment"
+        if cls.BLOCKED_TOKENS.intersection(name.split()):
+            return "Institutional or other non-name term"
         if len(name.split()) != 2:
-            return True
-        return False
+            return "Unsupported name length"
+        return None
+
+    def _blocked(self, name: str, context: str) -> bool:
+        return (
+            self.non_person_reason(name) is not None
+            or self._looks_like_parenthetical_location_or_school(name, context)
+            or self._looks_like_academic_program(name, context)
+        )
 
     def _looks_like_parenthetical_location_or_school(self, name: str, context: str) -> bool:
         escaped_name = re.escape(name)

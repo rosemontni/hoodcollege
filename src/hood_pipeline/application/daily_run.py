@@ -7,6 +7,7 @@ from datetime import date
 from hashlib import sha256
 from pathlib import Path
 
+from hood_pipeline.application.chronology import archive_with_evidence
 from hood_pipeline.application.connection_network import build_cumulative_connections
 from hood_pipeline.application.monthly_run import MonthlyRunService
 from hood_pipeline.application.social_network_run import SocialNetworkRunService
@@ -157,7 +158,7 @@ class DailyRunService:
         """Rebuild from stored evidence, including imports performed outside a regular daily run."""
         monthly_report_path = None
         index_path = self.services.config.summary_dir / "articles.json"
-        index_path.write_text(json.dumps(self.services.sqlite.article_index(), indent=2) + "\n", encoding="utf-8")
+        index_path.write_text(json.dumps(archive_with_evidence(self.services.sqlite, run_date), indent=2) + "\n", encoding="utf-8")
         daily_mentions = self.services.sqlite.mentions_for_date(run_date)
         daily_articles = self.services.sqlite.relevant_articles_for_seen_date(run_date)
         discovery_path = self.services.discovery_writer.write_daily_story(

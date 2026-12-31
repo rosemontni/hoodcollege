@@ -50,183 +50,183 @@
   "run_date": "2026-12-31",
   "sources": [
     {
+      "source_id": "hood_stories",
       "collected": 972,
       "relevant": 972,
-      "source_id": "hood_stories",
-      "with_people": 420
+      "with_people": 417
     },
     {
+      "source_id": "hood_news",
       "collected": 785,
       "relevant": 785,
-      "source_id": "hood_news",
-      "with_people": 281
+      "with_people": 277
     },
     {
+      "source_id": "blue_grey",
       "collected": 52,
       "relevant": 52,
-      "source_id": "blue_grey",
       "with_people": 23
     },
     {
+      "source_id": "hood_athletics_general",
       "collected": 20,
       "relevant": 18,
-      "source_id": "hood_athletics_general",
       "with_people": 13
     },
     {
+      "source_id": "reddit_search_hood_college_frederick",
       "collected": 13,
       "relevant": 3,
-      "source_id": "reddit_search_hood_college_frederick",
       "with_people": 0
     },
     {
+      "source_id": "frederick_news_post_search",
       "collected": 10,
       "relevant": 5,
-      "source_id": "frederick_news_post_search",
       "with_people": 1
     },
     {
+      "source_id": "hood_athletics_fhockey",
       "collected": 10,
       "relevant": 10,
-      "source_id": "hood_athletics_fhockey",
       "with_people": 9
     },
     {
+      "source_id": "hood_athletics_mbball",
       "collected": 10,
       "relevant": 10,
-      "source_id": "hood_athletics_mbball",
       "with_people": 8
     },
     {
-      "collected": 10,
-      "relevant": 10,
       "source_id": "hood_athletics_wbball",
-      "with_people": 10
-    },
-    {
       "collected": 10,
       "relevant": 10,
-      "source_id": "hood_athletics_wvball",
       "with_people": 10
     },
     {
+      "source_id": "hood_athletics_wvball",
+      "collected": 10,
+      "relevant": 10,
+      "with_people": 10
+    },
+    {
+      "source_id": "hood_athletics_msoc",
       "collected": 9,
       "relevant": 9,
-      "source_id": "hood_athletics_msoc",
       "with_people": 9
     },
     {
+      "source_id": "hood_athletics_mten",
       "collected": 9,
       "relevant": 9,
-      "source_id": "hood_athletics_mten",
       "with_people": 7
     },
     {
+      "source_id": "hood_athletics_wsoc",
       "collected": 9,
       "relevant": 9,
-      "source_id": "hood_athletics_wsoc",
       "with_people": 9
     },
     {
+      "source_id": "frederick_pulse",
       "collected": 8,
       "relevant": 8,
-      "source_id": "frederick_pulse",
       "with_people": 0
     },
     {
+      "source_id": "hood_athletics_mcross",
       "collected": 8,
       "relevant": 8,
-      "source_id": "hood_athletics_mcross",
       "with_people": 6
     },
     {
+      "source_id": "hood_athletics_wgolf",
       "collected": 8,
       "relevant": 8,
-      "source_id": "hood_athletics_wgolf",
       "with_people": 7
     },
     {
-      "collected": 8,
-      "relevant": 8,
       "source_id": "hood_athletics_wlax",
-      "with_people": 8
-    },
-    {
       "collected": 8,
       "relevant": 8,
-      "source_id": "hood_athletics_wten",
       "with_people": 8
     },
     {
+      "source_id": "hood_athletics_wten",
+      "collected": 8,
+      "relevant": 8,
+      "with_people": 8
+    },
+    {
+      "source_id": "hood_athletics_baseball",
       "collected": 7,
       "relevant": 7,
-      "source_id": "hood_athletics_baseball",
       "with_people": 4
     },
     {
+      "source_id": "hood_athletics_mgolf",
       "collected": 7,
       "relevant": 7,
-      "source_id": "hood_athletics_mgolf",
       "with_people": 7
     },
     {
+      "source_id": "hood_athletics_mswim",
       "collected": 7,
       "relevant": 7,
-      "source_id": "hood_athletics_mswim",
       "with_people": 6
     },
     {
+      "source_id": "hood_athletics_softball",
       "collected": 7,
       "relevant": 7,
-      "source_id": "hood_athletics_softball",
       "with_people": 7
     },
     {
+      "source_id": "frederick_chamber",
       "collected": 6,
       "relevant": 6,
-      "source_id": "frederick_chamber",
       "with_people": 0
     },
     {
-      "collected": 6,
-      "relevant": 6,
       "source_id": "hood_athletics_mlax",
+      "collected": 6,
+      "relevant": 6,
       "with_people": 6
     },
     {
-      "collected": 6,
-      "relevant": 6,
       "source_id": "hood_athletics_wcross",
+      "collected": 6,
+      "relevant": 6,
       "with_people": 6
     },
     {
+      "source_id": "hood_athletics_wswim",
       "collected": 6,
       "relevant": 6,
-      "source_id": "hood_athletics_wswim",
       "with_people": 5
     },
     {
-      "collected": 5,
-      "relevant": 5,
       "source_id": "hood_athletics_mtrack",
-      "with_people": 5
-    },
-    {
       "collected": 5,
       "relevant": 5,
-      "source_id": "hood_athletics_wtrack",
       "with_people": 5
     },
     {
+      "source_id": "hood_athletics_wtrack",
+      "collected": 5,
+      "relevant": 5,
+      "with_people": 5
+    },
+    {
+      "source_id": "radio_free_hub_city",
       "collected": 2,
       "relevant": 2,
-      "source_id": "radio_free_hub_city",
       "with_people": 1
     },
     {
+      "source_id": "frederick_county",
       "collected": 1,
       "relevant": 1,
-      "source_id": "frederick_county",
       "with_people": 0
     }
   ]

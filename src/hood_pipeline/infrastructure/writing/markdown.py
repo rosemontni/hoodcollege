@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from .monthly import feature
 from hood_pipeline.domain.models import FacultyStaffRecord, FetchedArticle, PersonMention, WeeklyConnection
 
 
@@ -303,81 +304,31 @@ class MarkdownMonthlyWriter:
 
         source_counts = Counter(article.source_id for article in articles)
         distinct_people = len(article_urls_by_person)
-        narrative_paragraphs = self._build_narrative_essay(
-            period_start,
-            period_end,
-            articles,
-        )
-
+        story = feature(period_start.strftime("%Y-%m"), articles)
         lines = [
-            f"# Hood College Monthly Report for {period_start.strftime('%B %Y')}",
+            f"# {period_start:%B %Y} — {story}",
             "",
-            (
-                f"Published on {run_date.isoformat()}, this report covers Hood College stories dated "
-                f"from {period_start.isoformat()} through {period_end.isoformat()}."
-            ),
+            "## Snapshot",
             "",
-            "## Narrative Essay",
-            "",
+            f"- Stories: {len(articles)}",
+            f"- People mentioned: {distinct_people}",
+            f"- Sources and feeds: {len(source_counts)}",
         ]
-        lines.extend(narrative_paragraphs)
         if articles:
-            lines.extend(
-                [
-                    "",
-                    "## Reporting Appendix",
-                    "",
-                    "## Snapshot",
-                    "",
-                    f"- Dated relevant stories: {len(articles)}",
-                    f"- Distinct people mentioned: {distinct_people}",
-                    f"- Sources represented: {len(source_counts)}",
-                ]
-            )
-            if source_counts:
-                source_summary = ", ".join(
-                    f"{source_id} ({count})"
-                    for source_id, count in source_counts.most_common(5)
-                )
-                lines.append(f"- Source mix: {source_summary}")
-        else:
-            lines.extend(
-                [
-                    "",
-                    "## Reporting Appendix",
-                    "",
-                    "No dated Hood College stories were available for this monthly window.",
-                    "",
-                    "## Snapshot",
-                    "",
-                    "- Dated relevant stories: 0",
-                    "- Distinct people mentioned: 0",
-                ]
-            )
+            lines.extend(["", "## Story Timeline", ""])
+            for article in sorted(articles, key=lambda a: a.published_at.date() if a.published_at else period_end):
+                day = article.published_at.date().isoformat() if article.published_at else "Undated"
+                lines.append(f"- {day} - [{article.title}]({article.url})")
 
-        lines.extend(["", "## Story Timeline", ""])
-        if articles:
-            for article in articles:
-                lines.append(
-                    f"- {article.published_at.date().isoformat() if article.published_at else 'date unavailable'} - "
-                    f"[{article.title}]({article.url}) ({article.source_id}, date source: {article.published_at_source})"
-                )
-        else:
-            lines.append("- No dated stories were available to summarize.")
-
-        lines.extend(["", "## People In Focus", ""])
-        if article_urls_by_person:
-            ranked_people = sorted(
-                article_urls_by_person.items(),
-                key=lambda item: (-len(item[1]), item[0].lower()),
-            )
-            for name, article_urls in ranked_people[:15]:
-                article_count = len(article_urls)
-                article_label = "story" if article_count == 1 else "stories"
-                role = role_by_person.get(name, "person")
-                lines.append(f"- **{name}** ({role}) appeared in {article_count} dated {article_label}.")
-        else:
-            lines.append("- No people were extracted from dated stories in this month.")
+        recurring = sorted(
+            ((name, urls) for name, urls in article_urls_by_person.items() if len(urls) > 1),
+            key=lambda item: (-len(item[1]), item[0].lower()),
+        )
+        if recurring:
+            lines.extend(["", "## People in multiple stories", ""])
+            for name, urls in recurring[:15]:
+                links = ", ".join(f"[{i}]({url})" for i, url in enumerate(sorted(urls), 1))
+                lines.append(f"- **{name}** ({role_by_person[name]}) — {links}")
 
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return str(path)
@@ -394,42 +345,6 @@ class MarkdownMonthlyWriter:
             role_by_person[mention.name] = self._preferred_role(existing_role, mention.role_category)
         return article_urls_by_person, role_by_person
 
-    def _build_narrative_essay(
-        self,
-        period_start: date,
-        period_end: date,
-        articles: list[FetchedArticle],
-    ) -> list[str]:
-        month_label = period_start.strftime("%B %Y")
-        if not articles:
-            return [
-                (
-                    f"Hood College had no dated public stories available for {month_label}, leaving too little "
-                    "confirmed material for a local monthly essay."
-                )
-            ]
-
-        month_name = period_start.strftime("%B")
-        themes = self._theme_labels(articles)
-        theme_text = self._natural_join(themes[:4])
-
-        lead = (
-            f"In {month_name}, Hood College's public story was one of steady campus motion. "
-            f"The month brought attention to {theme_text or 'academic life, student experience, athletics, and community-facing work'}, "
-            "with the college presenting itself as both a residential campus and a civic neighbor in Frederick."
-        )
-        campus_paragraph = (
-            "Academic and graduate education remained a central thread. Stories from classrooms, laboratories, professional programs, "
-            "and faculty work pointed to a college trying to make learning visible beyond course catalogs and commencement speeches. "
-            "The strongest impression was of an institution using practical examples to show how study at Hood connects to work, service, and public life."
-        )
-        community_paragraph = (
-            "The month also had a broader community rhythm. Public events, athletics updates, and feature stories added texture to the campus calendar, "
-            "showing a small college balancing daily operations with moments meant for alumni, neighbors, families, and prospective students. "
-            f"Taken together, the public record suggests Hood spent {month_name} reinforcing its role as a compact but active part of Frederick's educational and cultural landscape."
-        )
-        return [lead, "", campus_paragraph, "", community_paragraph]
-
     def _preferred_role(self, current_role: str, new_role: str) -> str:
         priority = {
             "person": 0,
@@ -445,39 +360,3 @@ class MarkdownMonthlyWriter:
         if priority.get(new_role, 0) >= priority.get(current_role, 0):
             return new_role
         return current_role
-
-    def _theme_labels(self, articles: list[FetchedArticle]) -> list[str]:
-        text = " ".join(f"{article.title} {article.body[:600]}" for article in articles).lower()
-        theme_rules = [
-            (
-                "classroom and laboratory work",
-                ["biology", "laboratory", "research", "classroom", "faculty", "education", "program"],
-            ),
-            (
-                "graduate and professional study",
-                ["graduate", "mba", "counseling", "professional", "student spotlight"],
-            ),
-            (
-                "arts and public events",
-                ["concert", "jazz", "exhibit", "lecture", "gallery", "performance"],
-            ),
-            (
-                "athletics and team operations",
-                ["athletics", "lacrosse", "swimming", "coach", "basketball", "volleyball", "soccer"],
-            ),
-            (
-                "alumni and community service",
-                ["alumni", "community", "service", "partnership", "frederick", "nonprofit", "teacher"],
-            ),
-        ]
-        themes = [label for label, keywords in theme_rules if any(keyword in text for keyword in keywords)]
-        return themes or ["campus life"]
-
-    def _natural_join(self, items: list[str]) -> str:
-        if not items:
-            return ""
-        if len(items) == 1:
-            return items[0]
-        if len(items) == 2:
-            return f"{items[0]} and {items[1]}"
-        return f"{', '.join(items[:-1])}, and {items[-1]}"

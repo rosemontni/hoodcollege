@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from unittest.mock import patch
+from dataclasses import replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from hood_pipeline.infrastructure.writing import monthly
 from hood_pipeline.application.monthly_run import MonthlyRunService
 from hood_pipeline.domain.models import FetchedArticle, PersonMention
 from hood_pipeline.infrastructure.persistence.sqlite import SQLiteStore
@@ -44,15 +47,39 @@ class MonthlyRunTest(unittest.TestCase):
             self.assertEqual(result.period_end, date(2026, 4, 30))
             self.assertEqual([article.url for article in result.articles], ["https://example.com/april-story"])
             report_text = Path(result.report_path).read_text(encoding="utf-8")
-            narrative_text = report_text.split("## Narrative Essay", 1)[1].split("## Reporting Appendix", 1)[0]
-            self.assertIn("## Narrative Essay", report_text)
-            self.assertIn("Hood College's public story", narrative_text)
+            narrative_text = report_text.split("## Snapshot", 1)[0]
+            self.assertIn("Hood awarded three summer fellowships to biology students in Frederick.", narrative_text)
+            self.assertIn("(https://example.com/april-story)", narrative_text)
             self.assertNotIn("Debbie Ricker", narrative_text)
             self.assertNotIn("connection", narrative_text.lower())
             self.assertNotIn("network", narrative_text.lower())
             self.assertNotIn("pipeline", narrative_text.lower())
             self.assertIn("2026-04-28 - [https://example.com/april-story]", report_text)
             self.assertNotIn("https://example.com/march-story", report_text)
+
+    def test_optional_model_is_limited_to_supporting_evidence(self):
+        now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        lead = "Hood College received a $2.7 million grant to support student retention."
+        details = [
+            "The new tutoring center will serve students throughout the summer.",
+            "Faculty members will design internships with local employers.",
+        ]
+        article = FetchedArticle("hood_news", "https://example.com/grant", "Hood receives grant",
+                                 now, "meta", now, " ".join([lead, *details]), "123", True, "accepted")
+        baseline = monthly.briefs([article])
+        self.assertIn(lead, baseline)
+        self.assertNotIn(details[1], baseline)
+        with patch.object(monthly, "_selector", return_value=lambda *_: 1):
+            output = monthly.briefs([article], "model")
+            self.assertIn(lead, output)
+            self.assertIn(details[1], output)
+            self.assertNotIn(details[0], output)
+        for selector in [OSError("offline"), lambda *_: 50]:
+            with patch.object(monthly, "_selector", side_effect=[selector]), self.assertLogs(monthly.log):
+                self.assertEqual(monthly.briefs([article], "model"), baseline)
+        duplicate = replace(article, title="Hood receives grant!", url="https://example.com/copy")
+        self.assertEqual(monthly.briefs([article, duplicate]), baseline)
+        self.assertIn("No dated stories", monthly.feature("2026-12", []))
 
     def _store_article(
         self,
@@ -70,7 +97,7 @@ class MonthlyRunTest(unittest.TestCase):
                 published_at=published_at,
                 published_at_source="meta",
                 fetched_at=fetched_at,
-                body="Body",
+                body="Hood awarded three summer fellowships to biology students in Frederick.",
                 content_hash=url,
                 is_relevant=True,
                 relevance_reason="accepted",
