@@ -3,109 +3,135 @@
 <text x="80" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Connection Network</text>
 <text x="80" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7280">Top 25 people by cumulative connection degree through 2026-12-31</text>
 <rect x="65" y="105" width="1070" height="710" rx="24" fill="#f8fafc" stroke="#e5e7eb"/>
-<line x1="806.0" y1="717.7" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="4.00" stroke-linecap="round" opacity="0.60"/>
-<line x1="806.0" y1="717.7" x2="600.0" y2="686.3" stroke="#94a3b8" stroke-width="4.00" stroke-linecap="round" opacity="0.60"/>
-<line x1="806.0" y1="601.7" x2="600.0" y2="686.3" stroke="#94a3b8" stroke-width="4.00" stroke-linecap="round" opacity="0.60"/>
-<line x1="1012.0" y1="222.3" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="3.30" stroke-linecap="round" opacity="0.51"/>
-<line x1="394.0" y1="369.7" x2="394.0" y2="485.7" stroke="#94a3b8" stroke-width="2.60" stroke-linecap="round" opacity="0.41"/>
-<line x1="394.0" y1="485.7" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="2.25" stroke-linecap="round" opacity="0.36"/>
-<line x1="1012.0" y1="454.3" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="2.25" stroke-linecap="round" opacity="0.36"/>
-<line x1="600.0" y1="454.3" x2="394.0" y2="369.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
-<line x1="188.0" y1="686.3" x2="394.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="686.3" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="4.00" stroke-linecap="round" opacity="0.60"/>
+<line x1="188.0" y1="454.3" x2="188.0" y2="570.3" stroke="#94a3b8" stroke-width="4.00" stroke-linecap="round" opacity="0.60"/>
+<line x1="188.0" y1="570.3" x2="188.0" y2="686.3" stroke="#94a3b8" stroke-width="3.30" stroke-linecap="round" opacity="0.51"/>
+<line x1="806.0" y1="485.7" x2="806.0" y2="369.7" stroke="#94a3b8" stroke-width="2.60" stroke-linecap="round" opacity="0.41"/>
+<line x1="600.0" y1="570.3" x2="600.0" y2="454.3" stroke="#94a3b8" stroke-width="2.60" stroke-linecap="round" opacity="0.41"/>
+<line x1="188.0" y1="338.3" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="2.60" stroke-linecap="round" opacity="0.41"/>
+<line x1="806.0" y1="369.7" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="2.60" stroke-linecap="round" opacity="0.41"/>
+<line x1="394.0" y1="485.7" x2="394.0" y2="369.7" stroke="#94a3b8" stroke-width="2.60" stroke-linecap="round" opacity="0.41"/>
+<line x1="188.0" y1="222.3" x2="600.0" y2="222.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="222.3" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="222.3" x2="394.0" y2="253.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="600.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="806.0" y2="253.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="1012.0" y2="686.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="806.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="600.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="1012.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="485.7" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="1012.0" y2="686.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="806.0" y2="369.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="806.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="1012.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="570.3" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="253.7" x2="806.0" y2="369.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="253.7" x2="600.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="253.7" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="222.3" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="222.3" x2="394.0" y2="253.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="338.3" x2="188.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="338.3" x2="394.0" y2="369.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="338.3" x2="188.0" y2="686.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="338.3" x2="394.0" y2="253.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="686.3" x2="806.0" y2="369.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="686.3" x2="806.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="686.3" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="686.3" x2="1012.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="686.3" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="454.3" x2="394.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="454.3" x2="394.0" y2="485.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="454.3" x2="188.0" y2="686.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="454.3" x2="394.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="454.3" x2="394.0" y2="253.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="1012.0" y2="222.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="806.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="600.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="1012.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="369.7" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="222.3" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="717.7" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="717.7" x2="1012.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="717.7" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="717.7" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="394.0" y1="601.7" x2="394.0" y2="485.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="394.0" y1="601.7" x2="188.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="394.0" y1="601.7" x2="188.0" y2="686.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="394.0" y1="485.7" x2="188.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="570.3" x2="394.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="188.0" y1="570.3" x2="394.0" y2="253.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="454.3" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="600.0" y1="454.3" x2="806.0" y2="601.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="601.7" x2="1012.0" y2="454.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="601.7" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="806.0" y1="601.7" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="454.3" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="454.3" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
+<line x1="1012.0" y1="338.3" x2="1012.0" y2="570.3" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
 <line x1="188.0" y1="686.3" x2="394.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
-<line x1="394.0" y1="601.7" x2="394.0" y2="717.7" stroke="#94a3b8" stroke-width="1.90" stroke-linecap="round" opacity="0.32"/>
-<line x1="188.0" y1="222.3" x2="394.0" y2="253.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="222.3" x2="394.0" y2="369.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="222.3" x2="600.0" y2="222.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="222.3" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="806.0" y1="253.7" x2="806.0" y2="369.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="806.0" y1="253.7" x2="1012.0" y2="222.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="806.0" y1="253.7" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="253.7" x2="394.0" y2="369.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="253.7" x2="600.0" y2="222.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="253.7" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="454.3" x2="394.0" y2="485.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="454.3" x2="394.0" y2="717.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="454.3" x2="600.0" y2="570.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="454.3" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="454.3" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="188.0" y2="570.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="188.0" y2="686.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="394.0" y2="601.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="600.0" y2="222.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="188.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="369.7" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="570.3" x2="394.0" y2="601.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="570.3" x2="394.0" y2="485.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="570.3" x2="600.0" y2="570.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="570.3" x2="188.0" y2="454.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="601.7" x2="394.0" y2="485.7" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="222.3" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="485.7" x2="600.0" y2="570.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="485.7" x2="188.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="394.0" y1="485.7" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="600.0" y1="570.3" x2="600.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="806.0" y1="369.7" x2="1012.0" y2="222.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="806.0" y1="369.7" x2="1012.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<line x1="188.0" y1="454.3" x2="188.0" y2="338.3" stroke="#94a3b8" stroke-width="1.55" stroke-linecap="round" opacity="0.27"/>
-<circle cx="394.0" cy="369.7" r="26.0" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
-<text x="394.0" y="413.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">April Boulton</text>
-<circle cx="394.0" cy="485.7" r="25.6" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
-<text x="394.0" y="529.3" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Debbie Ricker</text>
-<circle cx="188.0" cy="454.3" r="19.2" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
-<text x="188.0" y="491.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Paige Eager</text>
+<circle cx="188.0" cy="454.3" r="26.0" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
+<text x="188.0" y="498.3" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">April Boulton</text>
+<circle cx="188.0" cy="570.3" r="25.6" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
+<text x="188.0" y="613.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Debbie Ricker</text>
+<circle cx="806.0" cy="369.7" r="21.2" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="806.0" y="408.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Aylene Noy</text>
+<circle cx="600.0" cy="454.3" r="20.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="492.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Emma Massey</text>
+<circle cx="188.0" cy="686.3" r="19.2" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
+<text x="188.0" y="723.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Paige Eager</text>
 <circle cx="188.0" cy="222.3" r="18.4" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
 <text x="188.0" y="258.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Aaron Angello</text>
-<circle cx="600.0" cy="454.3" r="18.4" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="600.0" y="490.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Andrew Campbell</text>
+<circle cx="188.0" cy="338.3" r="18.4" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
+<text x="188.0" y="374.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Andrew Campbell</text>
 <circle cx="600.0" cy="686.3" r="18.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
 <text x="600.0" y="722.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Sami Betley</text>
-<circle cx="600.0" cy="338.3" r="18.4" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="600.0" y="374.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Tricia Strickland</text>
-<circle cx="188.0" cy="570.3" r="18.0" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="188.0" y="606.3" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Corey Campion</text>
-<circle cx="188.0" cy="338.3" r="17.2" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="188.0" y="373.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Tamelyn Tucker-Worgs</text>
-<circle cx="394.0" cy="601.7" r="16.8" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="394.0" y="636.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Daehwan Kim</text>
-<circle cx="806.0" cy="485.7" r="16.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="806.0" y="520.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Emma Massey</text>
-<circle cx="806.0" cy="369.7" r="16.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="806.0" y="404.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Jevon Yarbrough</text>
-<circle cx="394.0" cy="253.7" r="15.6" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
-<text x="394.0" y="287.3" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Andrea Chapdelaine</text>
-<circle cx="806.0" cy="253.7" r="15.2" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="806.0" y="286.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Adam Labows</text>
-<circle cx="394.0" cy="717.7" r="15.2" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="394.0" y="750.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Drew Ferrier</text>
+<circle cx="394.0" cy="253.7" r="18.4" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
+<text x="394.0" y="290.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Tricia Strickland</text>
+<circle cx="394.0" cy="601.7" r="18.0" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
+<text x="394.0" y="637.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Corey Campion</text>
+<circle cx="600.0" cy="570.3" r="17.2" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="605.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Abbey Bolingbroke</text>
+<circle cx="394.0" cy="717.7" r="17.2" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
+<text x="394.0" y="752.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Tamelyn Tucker-Worgs</text>
+<circle cx="1012.0" cy="686.3" r="16.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="1012.0" y="721.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Anna Sommerkamp</text>
+<circle cx="394.0" cy="485.7" r="16.8" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
+<text x="394.0" y="520.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Daehwan Kim</text>
+<circle cx="600.0" cy="338.3" r="16.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="373.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Jevon Yarbrough</text>
+<circle cx="1012.0" cy="570.3" r="16.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="1012.0" y="605.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Sara Munson</text>
+<circle cx="806.0" cy="485.7" r="16.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="806.0" y="520.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Aaron Heller</text>
+<circle cx="806.0" cy="717.7" r="16.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="806.0" y="752.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Chris Sappe</text>
+<circle cx="806.0" cy="601.7" r="16.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="806.0" y="636.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Lillie Kodrin</text>
+<circle cx="806.0" cy="253.7" r="16.0" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="806.0" y="287.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Adam Labows</text>
+<circle cx="1012.0" cy="338.3" r="16.0" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="1012.0" y="372.3" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Nathan Leppo</text>
+<circle cx="600.0" cy="222.3" r="15.6" fill="#d57122" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="255.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Andrea Chapdelaine</text>
+<circle cx="1012.0" cy="454.3" r="15.6" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
+<text x="1012.0" y="487.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Morgan Hackett</text>
 <circle cx="1012.0" cy="222.3" r="15.2" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="1012.0" y="255.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Kara Heidlauf</text>
-<circle cx="1012.0" cy="338.3" r="15.2" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="1012.0" y="371.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Taylor Lowe</text>
-<circle cx="600.0" cy="570.3" r="14.8" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="600.0" y="603.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Jennifer Cuddapah</text>
-<circle cx="1012.0" cy="454.3" r="14.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="1012.0" y="487.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Sean Seely</text>
-<circle cx="1012.0" cy="570.3" r="14.8" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="1012.0" y="603.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Ty Broughton</text>
-<circle cx="1012.0" cy="686.3" r="14.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="1012.0" y="718.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Alonzo Miles</text>
-<circle cx="806.0" cy="717.7" r="14.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="806.0" y="750.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Brynn Cochran</text>
-<circle cx="806.0" cy="601.7" r="14.4" fill="#346bd1" stroke="#ffffff" stroke-width="2"/>
-<text x="806.0" y="634.1" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Cam Madden</text>
-<circle cx="188.0" cy="686.3" r="14.4" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
-<text x="188.0" y="718.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Craig Laufer</text>
-<circle cx="600.0" cy="222.3" r="14.4" fill="#687784" stroke="#ffffff" stroke-width="2"/>
-<text x="600.0" y="254.7" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Danny Castillo</text>
+<text x="1012.0" y="255.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Calvin Morris</text>
+<circle cx="394.0" cy="369.7" r="15.2" fill="#8852bd" stroke="#ffffff" stroke-width="2"/>
+<text x="394.0" y="402.9" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="4" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#102a40">Drew Ferrier</text>
 <circle cx="100" cy="134" r="6" fill="#d57122"/>
 <text x="113" y="139" font-family="Arial" font-size="14">Administrator</text>
 <circle cx="310" cy="134" r="6" fill="#8852bd"/>
 <text x="323" y="139" font-family="Arial" font-size="14">Faculty</text>
 <circle cx="520" cy="134" r="6" fill="#346bd1"/>
 <text x="533" y="139" font-family="Arial" font-size="14">Student-athlete</text>
-<circle cx="730" cy="134" r="6" fill="#687784"/>
-<text x="743" y="139" font-family="Arial" font-size="14">Unclassified</text>
 <text x="85" y="840" font-family="Arial" font-size="15">Circle size shows total connections. Line width shows shared articles.</text>
 </svg>

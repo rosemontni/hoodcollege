@@ -381,7 +381,7 @@
     "url": "https://www.hood.edu/discover/stories/hood-students-work-disabled-community-arc",
     "published": "2026-12-03",
     "people": {
-      "Amy Montgomery-Snoke": "person",
+      "Amy Montgomery-Snoke": "student-athlete",
       "Elizabeth Kiester": "faculty"
     }
   },
@@ -447,12 +447,15 @@
     "published": "2026-12-01"
   },
   {
-    "source_id": "hood_athletics_general",
+    "source_id": "hood_athletics_wsoc",
     "title": "Men's and Women's Soccer CSC Academic All-District announced",
     "url": "https://hoodathletics.com/news/2026/12/1/general-mens-and-womens-soccer-csc-academic-all-district-announced.aspx",
     "published": "2026-12-01",
     "people": {
-      "Matthew Gelhard": "staff"
+      "Adam Labows": "student-athlete",
+      "Aidan Wright": "student-athlete",
+      "Lucas Godfroy": "student-athlete",
+      "Ryley Backer": "student-athlete"
     }
   },
   {
@@ -1509,10 +1512,7 @@
     "source_id": "hood_athletics_general",
     "title": "Kempert selected for NCAA FAR Institute",
     "url": "https://hoodathletics.com/news/2026/10/20/general-kempert-selected-for-ncaa-far-institute.aspx",
-    "published": "2026-10-20",
-    "people": {
-      "Matthew Gelhard": "staff"
-    }
+    "published": "2026-10-20"
   },
   {
     "source_id": "hood_news",
@@ -2058,7 +2058,7 @@
     "url": "https://hoodathletics.com/news/2026/9/8/wright-wins-mens-soccer-offensive-player-of-the-week.aspx",
     "published": "2026-09-08",
     "people": {
-      "Matthew Gelhard": "staff"
+      "Aidan Wright": "student-athlete"
     }
   },
   {
@@ -2286,9 +2286,7 @@
     "url": "https://hoodathletics.com/news/2026/7/1/general-alston-named-assistant-sports-information-director-through-pathways-to-excellence-grant.aspx",
     "published": "2026-07-01",
     "people": {
-      "Brad Barber": "coach",
-      "Craig Chase": "student-athlete",
-      "Matthew Gelhard": "staff"
+      "Brad Barber": "coach"
     }
   },
   {
@@ -2333,7 +2331,7 @@
       "Kylie Mohr": "person",
       "Madison Knight": "person",
       "Maggie Miller": "person",
-      "Morgan Hackett": "student",
+      "Morgan Hackett": "student-athlete",
       "Sierra Ortega": "person"
     }
   },
@@ -2492,14 +2490,20 @@
     }
   },
   {
-    "source_id": "hood_athletics_general",
+    "source_id": "hood_athletics_wtrack",
     "title": "Spring 2026 MAC All-Sportsmanship Team announced",
     "url": "https://hoodathletics.com/news/2026/5/15/general-spring-2026-mac-all-sportsmanship-team-announced.aspx",
     "published": "2026-05-15",
     "people": {
+      "Amy Montgomery-Snoke": "student-athlete",
+      "Aylene Noy": "student-athlete",
+      "Calvin Morris": "student-athlete",
       "Dane Lyons": "student-athlete",
       "Jonathan Tyndall": "student-athlete",
-      "Naiman Carter": "student-athlete"
+      "Madison Nalborczyk": "student-athlete",
+      "Naiman Carter": "student-athlete",
+      "Nathan Leppo": "student-athlete",
+      "Sophia Stultz": "student-athlete"
     }
   },
   {
@@ -2566,17 +2570,24 @@
     "url": "https://hoodathletics.com/news/2026/5/5/general-student-athlete-honors-convocation-award-recipients.aspx",
     "published": "2026-05-05",
     "people": {
+      "Aaron Heller": "student-athlete",
+      "Abbey Bolingbroke": "student-athlete",
+      "Anna Sommerkamp": "student-athlete",
+      "Aylene Noy": "student-athlete",
       "Brooke Weadon": "student-athlete",
       "Chris Sappe": "student-athlete",
-      "Grace Guy": "student",
+      "Grace Guy": "student-athlete",
+      "Jordan Taylor": "student-athlete",
       "Lillie Kodrin": "student-athlete",
-      "Morgan Hackett": "student",
-      "Nathan Leppo": "student",
+      "Maggie Grijalva": "student-athlete",
+      "Morgan Hackett": "student-athlete",
+      "Nathan Leppo": "student-athlete",
+      "Sara Munson": "student-athlete",
       "Sidney Brinkman": "student-athlete"
     }
   },
   {
-    "source_id": "hood_athletics_general",
+    "source_id": "hood_athletics_wtrack",
     "title": "ICYMI: Hoodies 2026 Award Winners",
     "url": "https://hoodathletics.com/news/2026/5/4/baseball-icymi-hoodies-2026-award-winners.aspx",
     "published": "2026-05-04",
@@ -2584,8 +2595,8 @@
       "Aaron Heller": "student-athlete",
       "Adam Labows": "student-athlete",
       "Aylene Noy": "student-athlete",
-      "Catie Roberts": "student",
-      "Declan Sullivan": "student",
+      "Catie Roberts": "student-athlete",
+      "Emma Massey": "student-athlete",
       "Jevon Yarbrough": "student-athlete",
       "Josh Gall": "alumni",
       "Kara Heidlauf": "student-athlete",
@@ -2886,12 +2897,11 @@
     }
   },
   {
-    "source_id": "hood_athletics_general",
+    "source_id": "hood_athletics_mswim",
     "title": "McKenney named head coach of swimming programs",
     "url": "https://hoodathletics.com/news/2026/4/22/general-mckenney-named-head-coach-of-swimming-programs.aspx",
     "published": "2026-04-22",
     "people": {
-      "Matthew Gelhard": "staff",
       "Sophia Routzahn": "student-athlete"
     }
   },
@@ -3968,6 +3978,12 @@
     }
   },
   {
+    "source_id": "hood_athletics_wten",
+    "title": "Blazers post 154 student-athletes on Middle Atlantic Conference Academic Honor Roll",
+    "url": "https://hoodathletics.com/news/2025/6/16/general-blazers-post-154-student-athletes-on-mac-honor-roll.aspx",
+    "published": "2025-06-16"
+  },
+  {
     "source_id": "hood_news",
     "title": "Creative Writing MFA Students Publish Fiction, Poetry and Essays",
     "url": "https://www.hood.edu/news/creative-writing-mfa-students-publish-fiction-poetry-and-essays",
@@ -4417,7 +4433,7 @@
     "url": "https://www.hood.edu/discover/stories/education-students-attend-naval-stem-academy",
     "published": "2025-03-17",
     "people": {
-      "Jordan Taylor": "student"
+      "Jordan Taylor": "student-athlete"
     }
   },
   {
@@ -14258,12 +14274,6 @@
     "source_id": "hood_stories",
     "title": "Biomedical Science student applies classroom knowledge to vaccine development",
     "url": "https://www.hood.edu/discover/stories/biomedical-science-student-applies-classroom-knowledge-vaccine-development",
-    "published": null
-  },
-  {
-    "source_id": "hood_athletics_general",
-    "title": "Blazers post 154 student-athletes on Middle Atlantic Conference Academic Honor Roll",
-    "url": "https://hoodathletics.com/news/2025/6/16/general-blazers-post-154-student-athletes-on-mac-honor-roll.aspx",
     "published": null
   },
   {
