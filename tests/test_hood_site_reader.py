@@ -2,6 +2,7 @@ import unittest
 
 from hood_pipeline.domain.models import SourceDefinition
 from hood_pipeline.infrastructure.sources.hood_news import HoodSiteListingReader
+from hood_pipeline.infrastructure.sources.hood_sitemap import INDEX, audit_sitemap
 
 
 class _FakeFetcher:
@@ -15,6 +16,39 @@ class _FakeFetcher:
 
 
 class HoodSiteListingReaderTest(unittest.TestCase):
+    def test_sitemap_audit_only_checks_official_news_and_stories(self) -> None:
+        fetcher = _FakeFetcher({
+            INDEX: f"""<sitemapindex><sitemap><loc>{INDEX}?page=1</loc></sitemap>
+                <sitemap><loc>https://other.example/sitemap.xml</loc></sitemap></sitemapindex>""",
+            INDEX + "?page=1": """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                <url><loc>https://www.hood.edu/news/one/</loc></url>
+                <url><loc>https://www.hood.edu/discover/stories/two</loc></url>
+                <url><loc>https://www.hood.edu/news</loc></url>
+                <url><loc>https://other.example/news/three</loc></url></urlset>""",
+        })
+        report = audit_sitemap(fetcher, {"https://www.hood.edu/news/one"})
+        self.assertEqual(report["hood_news"], {"listed": 1, "matched": 1, "missing": []})
+        self.assertEqual(report["hood_stories"]["missing"], ["https://www.hood.edu/discover/stories/two"])
+
+    def test_archive_advances_then_wraps_without_following_more_links(self) -> None:
+        url = "https://www.hood.edu/news"
+        fetcher = _FakeFetcher({
+            url: '<a href="?page=13">Last</a><a href="/news/recent">New</a>',
+            url + "?page=12": '<a href="?page=13">Next</a><a href="/news/older">Older</a>',
+            url + "?page=13": '<a href="?page=12">Previous</a><a href="/news/oldest">Oldest</a>',
+        })
+        reader = HoodSiteListingReader(fetcher)
+        source = SourceDefinition("hood_news", "Hood", "hood_site_listing", url,
+                                  metadata={"max_listing_pages": 12, "backfill_archive": True})
+        self.assertEqual([item.title for item in reader.read(source)], ["New"])
+        self.assertEqual(fetcher.requested_urls, [url])
+        items, page = reader.read_archive(source, 12)
+        self.assertEqual([item.title for item in items], ["Older"])
+        self.assertEqual(page, 13)
+        items, page = reader.read_archive(source, page)
+        self.assertEqual([item.title for item in items], ["Oldest"])
+        self.assertEqual(page, 12)
+
     def test_reader_follows_pagination_and_collects_unique_news_articles(self) -> None:
         fetcher = _FakeFetcher(
             {

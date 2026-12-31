@@ -110,6 +110,7 @@ class SQLiteStore:
                 );
                 """
             )
+            self._ensure_column(connection, "articles", "collection_date", "TEXT")
             self._ensure_column(
                 connection,
                 table_name="articles",
@@ -200,6 +201,30 @@ class SQLiteStore:
             for row in rows
         ]
 
+    def article_urls(self) -> set[str]:
+        with self.session() as connection:
+            return {row["url"] for row in connection.execute("SELECT url FROM articles")}
+
+    def article_index(self) -> list[dict]:
+        with self.session() as connection:
+            rows = connection.execute("""
+                SELECT source_id, title, url, substr(published_at, 1, 10) AS published
+                FROM articles WHERE is_relevant = 1
+                ORDER BY published_at DESC, title, url
+            """)
+            return [dict(row) for row in rows]
+
+    def article_coverage(self) -> list[dict]:
+        with self.session() as connection:
+            rows = connection.execute("""
+                SELECT a.source_id, COUNT(*) AS collected, SUM(a.is_relevant) AS relevant,
+                       COUNT(m.article_id) AS with_people
+                FROM articles a
+                LEFT JOIN (SELECT DISTINCT article_id FROM article_people) m ON m.article_id = a.id
+                GROUP BY a.source_id ORDER BY collected DESC, a.source_id
+            """)
+            return [dict(row) for row in rows]
+
     def has_article(self, url: str, content_hash: str | None = None) -> bool:
         with self.session() as connection:
             if content_hash is None:
@@ -211,41 +236,51 @@ class SQLiteStore:
                 ).fetchone()
         return row is not None
 
+    def save_article_with_mentions(
+        self, article: FetchedArticle, mentions: list[PersonMention], seen_at: date
+    ) -> None:
+        with self.session() as connection:
+            article_id = self._upsert_article(connection, article)
+            self._replace_article_mentions(connection, article_id, mentions, seen_at)
+
     def upsert_article(self, article: FetchedArticle) -> int:
         with self.session() as connection:
-            connection.execute(
-                """
-                INSERT INTO articles (
-                    source_id, url, title, published_at, published_at_source, fetched_at, body, content_hash, is_relevant, relevance_reason
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(url) DO UPDATE SET
-                    source_id=excluded.source_id,
-                    title=excluded.title,
-                    published_at=excluded.published_at,
-                    published_at_source=excluded.published_at_source,
-                    fetched_at=excluded.fetched_at,
-                    body=excluded.body,
-                    content_hash=excluded.content_hash,
-                    is_relevant=excluded.is_relevant,
-                    relevance_reason=excluded.relevance_reason
-                """,
-                (
-                    article.source_id,
-                    article.url,
-                    article.title,
-                    _iso(article.published_at),
-                    article.published_at_source,
-                    _iso(article.fetched_at),
-                    article.body,
-                    article.content_hash,
-                    int(article.is_relevant),
-                    article.relevance_reason,
-                ),
-            )
-            row = connection.execute("SELECT id FROM articles WHERE url = ?", (article.url,)).fetchone()
-            if row is None:
-                raise RuntimeError(f"Failed to look up article id for {article.url}")
-            return int(row["id"])
+            return self._upsert_article(connection, article)
+
+    def _upsert_article(self, connection: sqlite3.Connection, article: FetchedArticle) -> int:
+        connection.execute(
+            """
+            INSERT INTO articles (
+                source_id, url, title, published_at, published_at_source, fetched_at, body, content_hash, is_relevant, relevance_reason
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(url) DO UPDATE SET
+                source_id=excluded.source_id,
+                title=excluded.title,
+                published_at=excluded.published_at,
+                published_at_source=excluded.published_at_source,
+                fetched_at=excluded.fetched_at,
+                body=excluded.body,
+                content_hash=excluded.content_hash,
+                is_relevant=excluded.is_relevant,
+                relevance_reason=excluded.relevance_reason
+            """,
+            (
+                article.source_id,
+                article.url,
+                article.title,
+                _iso(article.published_at),
+                article.published_at_source,
+                _iso(article.fetched_at),
+                article.body,
+                article.content_hash,
+                int(article.is_relevant),
+                article.relevance_reason,
+            ),
+        )
+        row = connection.execute("SELECT id FROM articles WHERE url = ?", (article.url,)).fetchone()
+        if row is None:
+            raise RuntimeError(f"Failed to look up article id for {article.url}")
+        return int(row["id"])
 
     def stored_article(self, url: str) -> StoredArticleMetadata | None:
         with self.session() as connection:
@@ -284,61 +319,69 @@ class SQLiteStore:
 
     def replace_article_mentions(self, article_id: int, mentions: list[PersonMention], seen_at: date) -> None:
         with self.session() as connection:
-            article_url_row = connection.execute(
-                "SELECT url FROM articles WHERE id = ?",
-                (article_id,),
+            self._replace_article_mentions(connection, article_id, mentions, seen_at)
+
+    def _replace_article_mentions(
+        self, connection: sqlite3.Connection, article_id: int, mentions: list[PersonMention], seen_at: date
+    ) -> None:
+        article_url_row = connection.execute(
+            "SELECT url FROM articles WHERE id = ?",
+            (article_id,),
+        ).fetchone()
+        if article_url_row is None:
+            raise RuntimeError(f"Unknown article id {article_id}")
+        article_url = str(article_url_row["url"])
+        connection.execute(
+            "UPDATE articles SET collection_date = ? WHERE id = ?", (seen_at.isoformat(), article_id)
+        )
+        connection.execute("DELETE FROM article_people WHERE article_id = ?", (article_id,))
+        for mention in mentions:
+            connection.execute(
+                """
+                INSERT INTO article_people (
+                    article_id, article_url, seen_date, name, role_category, role_text, context, confidence, inclusion_note
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    article_id,
+                    article_url,
+                    seen_at.isoformat(),
+                    mention.name,
+                    mention.role_category,
+                    mention.role_text,
+                    mention.context,
+                    mention.confidence,
+                    mention.inclusion_note,
+                ),
+            )
+            connection.execute(
+                """
+                INSERT INTO people (name, role_category, first_seen, last_seen)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(name) DO NOTHING
+                """,
+                (mention.name, mention.role_category, seen_at.isoformat(), seen_at.isoformat()),
+            )
+            existing = connection.execute(
+                "SELECT role_category FROM people WHERE name = ?",
+                (mention.name,),
             ).fetchone()
-            if article_url_row is None:
-                raise RuntimeError(f"Unknown article id {article_id}")
-            article_url = str(article_url_row["url"])
-            connection.execute("DELETE FROM article_people WHERE article_id = ?", (article_id,))
-            for mention in mentions:
-                connection.execute(
-                    """
-                    INSERT INTO article_people (
-                        article_id, article_url, seen_date, name, role_category, role_text, context, confidence, inclusion_note
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        article_id,
-                        article_url,
-                        seen_at.isoformat(),
-                        mention.name,
-                        mention.role_category,
-                        mention.role_text,
-                        mention.context,
-                        mention.confidence,
-                        mention.inclusion_note,
-                    ),
-                )
-                connection.execute(
-                    """
-                    INSERT INTO people (name, role_category, first_seen, last_seen)
-                    VALUES (?, ?, ?, ?)
-                    ON CONFLICT(name) DO NOTHING
-                    """,
-                    (mention.name, mention.role_category, seen_at.isoformat(), seen_at.isoformat()),
-                )
-                existing = connection.execute(
-                    "SELECT role_category, first_seen FROM people WHERE name = ?",
-                    (mention.name,),
-                ).fetchone()
-                if existing is None:
-                    continue
-                preferred_role = _preferred_role(existing["role_category"], mention.role_category)
-                connection.execute(
-                    """
-                    UPDATE people
-                    SET role_category = ?, first_seen = ?, last_seen = ?
-                    WHERE name = ?
-                    """,
-                    (
-                        preferred_role,
-                        existing["first_seen"],
-                        seen_at.isoformat(),
-                        mention.name,
-                    ),
-                )
+            if existing is None:
+                continue
+            preferred_role = _preferred_role(existing["role_category"], mention.role_category)
+            connection.execute(
+                """
+                UPDATE people
+                SET role_category = ?, first_seen = MIN(first_seen, ?), last_seen = MAX(last_seen, ?)
+                WHERE name = ?
+                """,
+                (
+                    preferred_role,
+                    seen_at.isoformat(),
+                    seen_at.isoformat(),
+                    mention.name,
+                ),
+            )
 
     def mentions_for_date(self, run_date: date) -> list[PersonMention]:
         with self.session() as connection:
@@ -463,8 +506,9 @@ class SQLiteStore:
                 SELECT DISTINCT a.source_id, a.url, a.title, a.published_at, a.published_at_source,
                        a.fetched_at, a.body, a.content_hash, a.is_relevant, a.relevance_reason
                 FROM articles a
-                JOIN article_people ap ON ap.article_id = a.id
-                WHERE ap.seen_date = ? AND a.is_relevant = 1
+                LEFT JOIN article_people ap ON ap.article_id = a.id
+                WHERE COALESCE(a.collection_date, ap.seen_date, substr(a.fetched_at, 1, 10)) = ?
+                  AND a.is_relevant = 1
                 ORDER BY COALESCE(a.published_at, a.fetched_at) DESC, a.title
                 """,
                 (run_date.isoformat(),),

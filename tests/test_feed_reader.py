@@ -16,6 +16,19 @@ class _FakeFetcher:
 
 
 class FeedReaderTest(unittest.TestCase):
+    def test_targeted_feed_preserves_ids_and_checks_full_post_and_domain(self) -> None:
+        feed = """<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+        <item><title>Local grant</title>
+        <link>https://news.example/post?id=15&amp;utm_source=rss#more</link>
+        <content:encoded><![CDATA[<p>Hood College</p>]]></content:encoded></item>
+        <item><title>Unrelated</title><link>https://news.example/post?id=16</link></item>
+        <item><title>Hood College</title><link>https://elsewhere.example/post</link></item>
+        </channel></rss>"""
+        definition = SourceDefinition("local", "Local", "rss", "https://news.example/feed/",
+                                      metadata={"domain": "news.example", "item_text_keywords_any": ["hood college"]})
+        items = FeedReader(_FakeFetcher(feed)).read(definition)
+        self.assertEqual([item.url for item in items], ["https://news.example/post?id=15"])
+
     def test_reads_atom_feed_and_filters_reddit_comment_links(self) -> None:
         payload = """
             <feed xmlns="http://www.w3.org/2005/Atom">

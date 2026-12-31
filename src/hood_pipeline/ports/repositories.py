@@ -8,6 +8,11 @@ from hood_pipeline.domain.models import SummaryPoint
 
 
 class ArticleRepository(Protocol):
+    def save_article_with_mentions(
+        self, article: FetchedArticle, mentions: list[PersonMention], seen_at: date
+    ) -> None:
+        ...
+
     def upsert_article(self, article: FetchedArticle) -> int:
         ...
 

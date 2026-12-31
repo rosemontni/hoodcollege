@@ -9,6 +9,25 @@ class HeuristicPeopleExtractorTest(unittest.TestCase):
     def setUp(self) -> None:
         self.extractor = HeuristicPeopleExtractor()
 
+    def test_location_before_student_context_is_not_a_person(self) -> None:
+        article = FetchedArticle(
+            "hood_stories", "https://www.hood.edu/discover/stories/interview", "Interview",
+            None, "unknown", datetime.now(),
+            "Sam Porter is a graduate student. The trip to New Jersey included a senior seminar.",
+            "hash", True, "accepted",
+        )
+        self.assertEqual([m.name for m in HeuristicPeopleExtractor().extract(article)], ["Sam Porter"])
+
+    def test_player_link_and_school_split_across_lines(self) -> None:
+        article = FetchedArticle(
+            "hood_athletics_baseball", "https://hoodathletics.com/news/game", "Recap",
+            None, "unknown", datetime.now(),
+            "Mason Potter\n(Ashburn, Va./Stone Bridge)\nWinter Sports (1,737 recipients)",
+            "hash", True, "accepted",
+        )
+        names = [m.name for m in HeuristicPeopleExtractor().extract(article)]
+        self.assertEqual(names, ["Mason Potter"])
+
     def test_extracts_staff_and_student_athlete(self) -> None:
         article = FetchedArticle(
             source_id="hood_athletics_general",

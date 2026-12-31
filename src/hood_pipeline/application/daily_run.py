@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import sys
+from dataclasses import replace
 from datetime import date
 from hashlib import sha256
 from pathlib import Path
@@ -15,7 +17,16 @@ class DailyRunService:
     def __init__(self, services) -> None:
         self.services = services
 
-    def run(self, run_date: date) -> DailyRunResult:
+    def run(self, run_date: date, *, archive_only: bool = False) -> DailyRunResult:
+        coverage_path = self.services.config.summary_dir / "coverage.json"
+        previous = json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.exists() else {}
+        cursors = previous.get("next_pages", {})
+        failed = []
+        archive_pages = {}
+        retries = previous.get("retries", {})
+        incomplete = set()
+        failed_items = set()
+        archive_urls = set()
         source_items_by_url = {}
         definitions_by_source_id = {}
         for item in self.services.config.load_source_definitions():
@@ -33,10 +44,25 @@ class DailyRunService:
             reader = self.services.source_readers.get(definition.reader)
             if reader is None:
                 raise ValueError(f"Unknown source reader '{definition.reader}' for source '{definition.source_id}'.")
+            if definition.metadata.get("backfill_archive"):
+                page = cursors.get(definition.source_id, definition.metadata["max_listing_pages"])
+                try:
+                    older, next_page = reader.read_archive(definition, page)
+                    archive_pages[definition.source_id] = next_page
+                    for source_item in older:
+                        if source_item.url not in source_items_by_url and not self.services.sqlite.has_article(source_item.url):
+                            source_items_by_url[source_item.url] = source_item
+                            archive_urls.add(source_item.url)
+                except Exception as exc:
+                    failed.append(definition.source_id + " (archive)")
+                    print(f"Skipping archive for {definition.source_id}: {exc}", file=sys.stderr)
+            if archive_only:
+                continue
             try:
                 for source_item in reader.read(definition):
                     source_items_by_url[source_item.url] = source_item
             except Exception as exc:
+                failed.append(definition.source_id)
                 print(
                     f"Skipping source '{definition.source_id}' because reader failed: {exc}",
                     file=sys.stderr,
@@ -46,7 +72,6 @@ class DailyRunService:
 
         seen = len(source_items)
         stored_articles: list[FetchedArticle] = []
-        monthly_report_path = None
 
         for source_item in source_items:
             definition = definitions_by_source_id.get(source_item.source_id)
@@ -58,6 +83,9 @@ class DailyRunService:
                     fallback_published_at=source_item.published_at,
                 )
             except Exception as exc:
+                failed_items.add(source_item.source_id)
+                if source_item.url in archive_urls:
+                    incomplete.add(source_item.source_id)
                 print(f"Skipping article '{source_item.url}' because fetch failed: {exc}", file=sys.stderr)
                 continue
             fetched_at = self.services.clock.now()
@@ -84,53 +112,73 @@ class DailyRunService:
                     )
                 continue
             is_relevant, reason = self.services.disambiguator.evaluate(article)
-            article = FetchedArticle(
-                source_id=article.source_id,
-                url=article.url,
-                title=article.title,
-                published_at=article.published_at,
-                published_at_source=article.published_at_source,
-                fetched_at=article.fetched_at,
-                body=article.body,
-                content_hash=article.content_hash,
-                is_relevant=is_relevant,
-                relevance_reason=reason,
-            )
-            article_id = self.services.sqlite.upsert_article(article)
+            article = replace(article, is_relevant=is_relevant, relevance_reason=reason)
             if not article.is_relevant:
-                self.services.sqlite.replace_article_mentions(article_id, [], run_date)
+                self.services.sqlite.save_article_with_mentions(article, [], run_date)
                 continue
 
             try:
                 extracted = self.services.extractor.extract(article)
             except Exception as exc:
-                print(
-                    f"Continuing without mentions for '{source_item.url}' because extraction failed: {exc}",
-                    file=sys.stderr,
-                )
-                extracted = []
-            self.services.sqlite.replace_article_mentions(article_id, extracted, run_date)
+                # Keep the previous hash and evidence so the next fetch retries this version.
+                failed_items.add(source_item.source_id)
+                if source_item.url in archive_urls:
+                    incomplete.add(source_item.source_id)
+                print(f"Skipping article '{source_item.url}' because extraction failed: {exc}", file=sys.stderr)
+                continue
+            self.services.sqlite.save_article_with_mentions(article, extracted, run_date)
             stored_articles.append(article)
 
+        for source_id, next_page in archive_pages.items():
+            if source_id in incomplete:
+                failed.append(source_id + " (partial archive)")
+                retries[source_id] = retries.get(source_id, 0) + 1
+                if retries[source_id] < 3:
+                    continue
+            retries.pop(source_id, None)
+            cursors[source_id] = next_page
+        failed.extend(f"{key} (article)" for key in sorted(failed_items - incomplete))
+        coverage = {
+            "run_date": run_date.isoformat(),
+            "archive_only": archive_only,
+            "next_pages": cursors,
+            "retries": retries,
+            "labels": {key: source.name for key, source in definitions_by_source_id.items()},
+            "failed_sources": failed,
+            "sources": self.services.sqlite.article_coverage(),
+        }
+        coverage_path.parent.mkdir(parents=True, exist_ok=True)
+        temp = coverage_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(coverage, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        temp.replace(coverage_path)
+        return self.write_reports(run_date, seen, len(stored_articles))
+
+    def write_reports(self, run_date: date, seen: int = 0, stored: int = 0) -> DailyRunResult:
+        """Rebuild from stored evidence, including imports performed outside a regular daily run."""
+        monthly_report_path = None
+        index_path = self.services.config.summary_dir / "articles.json"
+        index_path.write_text(json.dumps(self.services.sqlite.article_index(), indent=2) + "\n", encoding="utf-8")
+        daily_mentions = self.services.sqlite.mentions_for_date(run_date)
         daily_articles = self.services.sqlite.relevant_articles_for_seen_date(run_date)
         discovery_path = self.services.discovery_writer.write_daily_story(
             run_date,
             daily_articles,
-            self.services.sqlite.mentions_for_date(run_date),
+            daily_mentions,
         )
-        cumulative_connections = build_cumulative_connections(
-            self.services.sqlite.mentions_through_date(run_date),
-            run_date,
-        )
+        evidence = self.services.sqlite.network_evidence_through_date(run_date)
+        cumulative_connections = build_cumulative_connections(evidence, run_date)
+        roles = {row["name"]: row["role_category"] for row in evidence}
         connection_graph_path = self.services.summary_writer.write_connection_network_graph(
             run_date,
             cumulative_connections,
             max_people=25,
+            roles=roles,
         )
         connection_graph_html_path = self.services.summary_writer.write_connection_network_html(
             run_date,
             cumulative_connections,
             max_people=25,
+            roles=roles,
         )
         summary_path, summary_graph_path = self.services.summary_writer.write_summary(
             self.services.sqlite.cumulative_people_summary(),
@@ -143,9 +191,9 @@ class DailyRunService:
         return DailyRunResult(
             run_date=run_date,
             articles_seen=seen,
-            articles_stored=len(stored_articles),
+            articles_stored=stored,
             relevant_articles=daily_articles,
-            mentions=self.services.sqlite.mentions_for_date(run_date),
+            mentions=daily_mentions,
             discovery_path=discovery_path,
             summary_path=summary_path,
             summary_graph_path=summary_graph_path,

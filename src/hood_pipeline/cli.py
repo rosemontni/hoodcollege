@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from datetime import date
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from hood_pipeline.application.monthly_run import MonthlyRunService
 from hood_pipeline.application.social_network_run import SocialNetworkRunService
 from hood_pipeline.application.weekly_run import WeeklyRunService
 from hood_pipeline.bootstrap import build_services
+from hood_pipeline.infrastructure.sources.hood_sitemap import audit_sitemap
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -18,6 +20,7 @@ def build_parser() -> argparse.ArgumentParser:
     subcommands = parser.add_subparsers(dest="command", required=True)
 
     daily = subcommands.add_parser("daily-run", help="Fetch new items and write the daily discovery.")
+    daily.add_argument("--archive-only", action="store_true", help="Only collect the next official archive pages.")
     daily.add_argument("--date", dest="run_date", help="Run date in YYYY-MM-DD.")
 
     weekly = subcommands.add_parser("weekly-run", help="Build the weekly connections report.")
@@ -50,6 +53,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Directory where the Pages site should be written.",
     )
 
+    subcommands.add_parser("sitemap-audit", help="Check stored URLs against the official Hood sitemap.")
+
     init_db = subcommands.add_parser("init-db", help="Create the local SQLite schema.")
     init_db.add_argument("--force", action="store_true", help="Reserved for future use.")
     return parser
@@ -71,9 +76,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Initialized database at {services.config.database_path}")
         return 0
 
+    if args.command == "sitemap-audit":
+        result = audit_sitemap(services.fetcher, services.sqlite.article_urls())
+        path = services.config.summary_dir / "sitemap-audit.json"
+        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        for source, row in result.items():
+            print(f"{source}: {row['matched']} of {row['listed']} sitemap URLs stored")
+        print(path)
+        return 0
+
     if args.command == "daily-run":
         run_date = _parse_date(args.run_date) or services.clock.now().date()
-        result = DailyRunService(services).run(run_date)
+        result = DailyRunService(services).run(run_date, archive_only=args.archive_only)
         print(
             f"Daily run complete for {result.run_date}: "
             f"{result.articles_stored} stored / {result.articles_seen} seen, "

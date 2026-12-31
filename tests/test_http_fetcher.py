@@ -35,6 +35,11 @@ class _FakeSession:
 
 
 class RequestsArticleFetcherTest(unittest.TestCase):
+    def test_athletics_prefers_recap_over_scoreboard(self) -> None:
+        html = '<aside>Winter Sports</aside><div class="sidearm-story-template-text">Game recap</div>'
+        fetcher = RequestsArticleFetcher("test", 5)
+        self.assertEqual(fetcher._clean_hood_athletics(html), "Game recap")
+
     def test_fetch_text_retries_on_429_then_succeeds(self) -> None:
         fetcher = RequestsArticleFetcher("test-agent", 5)
         fetcher.session = _FakeSession(

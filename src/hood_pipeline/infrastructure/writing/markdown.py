@@ -57,7 +57,7 @@ class MarkdownDiscoveryWriter:
             for article in sorted(
                 articles,
                 key=lambda item: (
-                    item.published_at or item.fetched_at,
+                    (item.published_at or item.fetched_at).isoformat(),
                     item.title.lower(),
                 ),
                 reverse=True,

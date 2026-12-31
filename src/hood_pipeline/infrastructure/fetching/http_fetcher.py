@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import time
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 import requests
@@ -80,7 +81,7 @@ class RequestsArticleFetcher:
         soup = BeautifulSoup(html, "html.parser")
         for tag in soup(["script", "style", "noscript", "svg", "nav", "footer"]):
             tag.decompose()
-        body = soup.body or soup
+        body = soup.select_one(".sidearm-story-template-text") or soup.body or soup
         raw_lines = [line.strip() for line in body.get_text("\n", strip=True).splitlines()]
         noise_prefixes = (
             "Skip To Main Content",
@@ -141,7 +142,9 @@ class RequestsArticleFetcher:
         if not value:
             return None
         try:
-            parsed = datetime.strptime(value, "%a, %d %b %Y %H:%M:%S %z")
-        except ValueError:
+            parsed = parsedate_to_datetime(value)
+        except (ValueError, TypeError, OverflowError):
             return None
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(timezone.utc)

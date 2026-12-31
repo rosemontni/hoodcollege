@@ -53,18 +53,21 @@ class SummaryWriter(Protocol):
         run_date: date,
         connections: list[WeeklyConnection],
         max_people: int = 25,
+        roles: dict[str, str] | None = None,
     ) -> str:
         ...
 
-
-class PagesWriter(Protocol):
-    def build_site(self, output_dir: Path) -> str:
-        ...
 
     def write_connection_network_html(
         self,
         run_date: date,
         connections: list[WeeklyConnection],
         max_people: int = 25,
+        roles: dict[str, str] | None = None,
     ) -> str:
+        ...
+
+
+class PagesWriter(Protocol):
+    def build_site(self, output_dir: Path) -> str:
         ...

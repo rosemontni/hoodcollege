@@ -36,6 +36,21 @@ class SocialNetworkAnalysisTest(unittest.TestCase):
         )
         self.assertTrue(report.role_mixing)
 
+    def test_recent_window_includes_run_date_and_previous_29_days(self) -> None:
+        rows = [
+            self._row("old", "Alice", "faculty", "news", "2026-04-09"),
+            self._row("old", "Bob", "staff", "news", "2026-04-09"),
+            self._row("first", "Alice", "faculty", "news", "2026-04-10"),
+            self._row("today", "Alice", "faculty", "news", "2026-05-09"),
+            self._row("future", "Carol", "staff", "news", "2026-05-10"),
+        ]
+        report = SocialNetworkAnalyzer().analyze(date(2026, 5, 9), rows)
+        self.assertEqual(report.overview["people"], 2)
+        self.assertEqual(report.overview["connections"], 1)
+        self.assertEqual([person["name"] for person in report.emerging_people], ["Alice"])
+        self.assertEqual(report.emerging_people[0]["recent_mentions"], 2)
+        self.assertEqual(report.emerging_people[0]["recent_degree"], 0)
+
     def test_writer_creates_narrated_markdown_and_json(self) -> None:
         rows = [
             self._row("a1", "Alice Faculty", "faculty", "hood_news", "2026-05-01"),

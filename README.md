@@ -49,6 +49,26 @@ It must explicitly avoid false matches from similarly named institutions, places
 - cumulative summary table, discovery-growth graph, top-25 connection network graph, and a draggable HTML network view
 - a local SQLite database that preserves article-level evidence
 
+## Exploring the atlas
+
+Run `python -m hood_pipeline build-pages` and open `_site/index.html`. The layout adjusts to the available width. Select a role in the legend to highlight matching people, or select a name in the network or ranking to see every co-mention and its shared article count. Press Escape to return. The overview shows up to 25 people. An isolated circle can have connections outside that group.
+
+Colors follow the stored role classifications, which can be imperfect. Gray indicates an unclassified person. The discovery total includes historical discoveries, while the network reflects the current article evidence.
+
+## News and community sources
+
+[Browse relevant articles](https://rosemontni.github.io/hoodcollege/articles.html) by headline, publication year or publisher. The archive links to the original articles. Source counts reflect the publisher feed credited for each URL. Repeated RSS entries share a single record.
+
+Alongside Hood News and Stories, the collector checks 20 team feeds, general athletics, The Blue and Grey, Frederick Pulse, DC News Now, Radio Free Hub City, Frederick Chamber Insights, and the city and county announcement feeds. See the [source strategy](docs/source-strategy.md) for selection criteria, gaps and further venues.
+
+## Archive coverage
+
+Each daily run checks the first 12 listing pages of Hood News and Stories, plus one older page per section. The collector skips previously stored archive URLs. After the last page it returns to the start of the archive. Failed archive article downloads or extractions hold that page for up to three attempts before moving on. A failed listing request leaves its cursor unchanged.
+
+Use `python -m hood_pipeline daily-run --archive-only` to process one additional batch without refreshing current feeds. This updates the database and reports. Keep `data/summary/coverage.json` with its database to retain progress. The file records cumulative source counts and failed readers for the latest run. Daily discoveries include relevant articles even if no person was extracted. The optional SQLite `articles.collection_date` column records the run date for this purpose. Older rows fall back to mention or fetch dates.
+
+Run `python -m hood_pipeline sitemap-audit` to compare stored URLs with the official news and stories in the Hood sitemap. The audit writes `data/summary/sitemap-audit.json`. It makes no article changes. The weekly job runs it alongside the connection report.
+
 ## Quick Start
 
 ```powershell
@@ -85,6 +105,10 @@ Supported commands:
 - `monthly-run`: publish a newspaper-style monthly story for the month that just ended, keyed to article story dates instead of fetch dates
 - `import-faculty-staff`: import the official paginated Hood faculty directory into SQLite, mark current entries active, retain prior entries, and write a markdown directory report
 - `build-pages`: build a static GitHub Pages site from the generated summary artifacts
+
+Each article and its mentions are saved in one transaction. If extraction fails, the daily run skips that update and keeps the previous evidence. The pipeline retries the changed content the next time it fetches that URL. A successful extraction with zero names clears the article's previous mentions.
+
+Backdated runs preserve the earliest and latest discovery dates for each person. The social network report counts recent activity over 30 calendar days, including the run date and the preceding 29 days.
 
 The daily run also refreshes:
 
@@ -172,8 +196,7 @@ These can be overridden with environment variables:
 
 ## Current Status
 
-Planning baseline complete.
-First coding slice implemented and runnable.
+The scheduled pipeline builds the public article archive, dashboards and narrative reports.
 
 Current limitations:
 

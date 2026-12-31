@@ -1,4 +1,6 @@
+import json
 import tempfile
+from bs4 import BeautifulSoup
 import unittest
 from datetime import date
 from pathlib import Path
@@ -8,6 +10,39 @@ from hood_pipeline.infrastructure.writing.summary import SummaryArtifactsWriter
 
 
 class SummaryWriterTest(unittest.TestCase):
+    def test_role_colors_and_contacts_beyond_display_limit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            writer = SummaryArtifactsWriter(Path(tmpdir))
+            links = [
+                WeeklyConnection("Alice", name, "co_mention", count, "")
+                for name, count in [("Bob", 3), ("Casey", 1), ("Dana </script>", 1)]
+            ]
+            path = writer.write_connection_network_html(
+                date(2026, 5, 9), links, max_people=2, roles={"Alice": "faculty", "Bob": "faculty"}
+            )
+            page = BeautifulSoup(Path(path).read_text(encoding="utf-8"), "html.parser")
+            model = json.loads(page.find(id="model").string)
+            alice, bob = model["nodes"]
+            self.assertEqual(alice["role"], "Faculty")
+            self.assertEqual(alice["color"], bob["color"])
+            self.assertEqual(len(alice["contacts"]), 3)
+            self.assertEqual(alice["contacts"][0]["weight"], 3)
+            self.assertEqual(alice["contacts"][-1]["role"], "Unclassified")
+            self.assertEqual(alice["contacts"][-1]["id"], "Dana </script>")
+
+    def test_dense_network_reserves_separate_slots_at_every_width(self) -> None:
+        names = [f"Person {i}" for i in range(25)]
+        links = [WeeklyConnection(a, b, "co_mention", 1, "")
+                 for i, a in enumerate(names) for b in names[i + 1:]]
+        writer = SummaryArtifactsWriter(Path("."))
+        model = writer._connection_network_model(date(2026, 5, 9), links, 25)
+        for key, positions in model["layouts"].items():
+            self.assertEqual(len(positions), 25)
+            for i, (x, y) in enumerate(positions.values()):
+                self.assertTrue(0 < x < 1 and 0 < y < 1)
+                for u, v in list(positions.values())[i + 1:]:
+                    self.assertTrue(abs(x-u) * int(key) >= .99 or abs(y-v) >= .07)
+
     def test_summary_writer_creates_markdown_and_svg(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             writer = SummaryArtifactsWriter(Path(tmpdir))

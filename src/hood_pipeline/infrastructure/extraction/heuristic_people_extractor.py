@@ -11,6 +11,28 @@ class HeuristicPeopleExtractor:
         r"\b([A-Z][a-z]+(?:[-'][A-Z][a-z]+)?(?:\s+[A-Z][a-z]+(?:[-'][A-Z][a-z]+)?){1,2})\b"
     )
     BLOCKED_TOKENS = {
+        "Academy",
+        "Application",
+        "Council",
+        "Coalition",
+        "Curriculum",
+        "Festival",
+        "Government",
+        "Honors",
+        "Institute",
+        "International",
+        "Meeting",
+        "National",
+        "Organizational",
+        "Research",
+        "Science",
+        "Society",
+        "Studies",
+        "Student",
+        "Association",
+        "University",
+        "School",
+        "Schools",
         "Academic",
         "Affairs",
         "All-District",
@@ -23,6 +45,19 @@ class HeuristicPeopleExtractor:
         "Award",
         "Awards",
         "Basketball",
+        "Baseball",
+        "Football",
+        "Hockey",
+        "Lacrosse",
+        "Soccer",
+        "Softball",
+        "Sports",
+        "Swimming",
+        "Tennis",
+        "Volleyball",
+        "Executive",
+        "Jr",
+        "Sr",
         "Beneficial-Hodson",
         "Blue",
         "Box",
@@ -172,6 +207,21 @@ class HeuristicPeopleExtractor:
         "Souder Named",
         "Students Write",
         "Wisteria Magazine",
+        "Mortar Board",
+        "Golden Wolves",
+        "New Jersey",
+        "United States",
+        "Montclair State",
+        "African American",
+        "Environmental Biology",
+        "Ethical Culture",
+        "Acquisitions Directorate",
+        "Pharmaceutical Extraction",
+        "Rising Stars",
+        "Following White",
+        "Admiral Hopper",
+        "Cross Country",
+        "Grossnickle Young",  # Surname fragment in the name of a campus center.
     )
     ACADEMIC_PROGRAM_TOKENS = {
         "Administration",
@@ -213,7 +263,11 @@ class HeuristicPeopleExtractor:
     def extract(self, article) -> list[PersonMention]:
         mentions: "OrderedDict[str, PersonMention]" = OrderedDict()
 
-        for context_window in self._context_windows(article.body):
+        body = article.body
+        if article.source_id.startswith("hood_athletics"):
+            # Sidearm places player links and hometown/school details on separate lines.
+            body = re.sub(r"(?m)\n(?=\([^()\n]+/[^()\n]+\))", " ", body)
+        for context_window in self._context_windows(body):
             if len(context_window) < 20:
                 continue
             for match in self.NAME_PATTERN.finditer(context_window):
@@ -286,11 +340,11 @@ class HeuristicPeopleExtractor:
             rf"(said|according to)\s+{escaped_name}",
             rf"{escaped_name}\s*\([^)]+/[^)]+\)",
             rf"{escaped_name}\s+[’']\d{{2}}",
-            rf"{escaped_name}.*\b(freshman|junior|senior|student|guard|forward|setter|outside hitter|kills|assists|digs)\b",
+            rf"{escaped_name}(?:,| is| was| after)?\s+(?:(?:a|an|the|graduate|undergraduate|first-year|transfer)\s+){{0,3}}"
+            rf"(freshman|junior|senior|student|guard|forward|setter|outside hitter)\b",
+            rf"{escaped_name}\s+(?:had|posted|recorded|added|tallied|picked up)\s+[^,;.]{{0,35}}\b(kills|assists|digs)\b",
         )
         lowered_context = context.lower()
-        if source_id.startswith("hood_athletics") and re.search(rf"{escaped_name}\s*\([^)]+\)", context):
-            return True
         return any(re.search(pattern, lowered_context, re.IGNORECASE) for pattern in patterns)
 
     def _classify(self, name: str, context: str, source_id: str) -> tuple[str, str]:

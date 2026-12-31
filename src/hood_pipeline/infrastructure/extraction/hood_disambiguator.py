@@ -6,10 +6,9 @@ from urllib.parse import urlparse
 class HoodDisambiguator:
     POSITIVE_MARKERS = (
         "hood college",
-        "frederick, maryland",
-        "frederick, md",
+        "hood.edu",
         "401 rosemont",
-        "blazers",
+        "hood blazers",
     )
     NEGATIVE_MARKERS = (
         "hood theological seminary",
@@ -32,6 +31,9 @@ class HoodDisambiguator:
             if "tickets" in combined and "hood college blazers" not in combined:
                 return False, "Rejected athletics item because it resembled ticket or entertainment copy."
             return True, "Accepted because the article came from Hood Athletics."
+
+        if domain == "theblueandgrey.com" and parsed.path.startswith("/index.php/"):
+            return True, "Accepted because it came from Hood College’s student newspaper."
 
         if domain == "www.hood.edu":
             if parsed.path.startswith("/news/"):

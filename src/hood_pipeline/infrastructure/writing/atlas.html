@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hood College Signal Atlas</title>
+<link rel="icon" href="data:,">
+<style>$styles</style>
+</head>
+<body id="overview">
+<header><div class="wrap">
+<a class="brand" href="#overview"><svg viewBox="0 0 40 40" aria-hidden="true">
+<path d="M6 26 14 7 31 13 33 32 6 26 31 13M14 7 33 32" fill="none" stroke="currentColor" stroke-width="2"/>
+<g fill="currentColor"><circle cx="6" cy="26" r="5"/><circle cx="14" cy="7" r="5"/><circle cx="31" cy="13" r="6"/><circle cx="33" cy="32" r="4"/></g>
+</svg>Signal Atlas</a>
+<nav><a href="#overview">Overview</a><a href="#network">Network</a><a href="#discoveries">Discoveries</a>$articles_link<a href="#reports">Reports</a></nav>
+<a class="repo" href="https://github.com/rosemontni/$repo">GitHub <span>↗</span></a>
+</div></header>
+<main>
+<div class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="eyebrow">Frederick, Maryland</div>
+<h1>Hood College <em>Signal Atlas</em></h1>
+<p>Explore who appears together in Hood College news, sports and local reporting.</p>
+<div class="date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>Network snapshot &nbsp;·&nbsp; $date</div>
+</div></div>
+<div class="wrap">
+<div class="metrics">$metrics</div>
+$graph
+<section class="panel" id="discoveries">
+<div class="heading"><div><h2>Discovery growth</h2><p>Cumulative people by first discovery · $latest</p></div><a href="discovery-growth.svg">Chart SVG ↗</a></div>
+<div class="growth">$growth<p class="note">The chart uses collection dates. Adding older stories can cause a jump in discoveries even when no new stories were published.</p></div>
+<details><summary>Cumulative Discovery Table</summary><div class="scroll">$table</div></details>
+</section>
+$coverage
+<section id="reports"><h2>Reports</h2><div class="columns">
+<div class="panel"><div class="eyebrow">Monthly Report</div>$monthly $archive</div>
+<div class="panel"><div class="eyebrow">Network research</div>$analysis</div>
+</div></section>
+<footer><strong>Hood College Signal Atlas</strong><a href="connection-network.html">Standalone network ↗</a><a href="connection-network.svg">Network SVG</a><a href="discovery-summary.md">Summary Markdown</a></footer>
+</div></main>
+<script type="application/json" id="model">$model</script>
+<script>$script</script>
+</body></html>

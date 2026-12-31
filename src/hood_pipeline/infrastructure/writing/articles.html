@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article archive · Hood College Signal Atlas</title>
+<style>$styles</style>
+</head>
+<body>
+<article>
+<a href="index.html#discoveries">← Signal Atlas discoveries</a>
+<h1>Article archive</h1>
+<p>Search headlines or filter by publication year and source. Each headline links to the original publisher.</p>
+<div class="filters">
+<label>Headline<input type="search" id="query" placeholder="Search headlines"></label>
+<label>Source<select id="source"><option value="">All sources</option>$sources</select></label>
+<label>Year<select id="year"><option value="">All years</option>$years</select></label>
+</div>
+<div class="paging">
+<output id="matches" aria-live="polite"></output>
+<button id="prev">Previous</button>
+<button id="next">Next</button>
+</div>
+<ol class="results">$items</ol>
+</article>
+<script>
+const all = [...document.querySelectorAll('.results li')];
+const query = document.querySelector('#query');
+const year = document.querySelector('#year');
+const source = document.querySelector('#source');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const matches = document.querySelector('#matches');
+const size = 25;
+let start = 0;
+let filtered = all;
+function render() {
+  const visible = new Set(filtered.slice(start,start+size));
+  for (const row of all) row.hidden = !visible.has(row);
+  prev.disabled = start === 0;
+  next.disabled = start+size >= filtered.length;
+  matches.textContent = filtered.length ? (start+1)+'–'+(start+visible.size)+' of '+filtered.length : 'No matching articles';
+}
+function filter() {
+  start = 0;
+  const words = query.value.trim().toLowerCase().split(/\s+/);
+  filtered = all.filter(row => (!source.value || row.dataset.source === source.value)
+    && (!year.value || row.dataset.year === year.value)
+    && words.every(word => row.querySelector('a').textContent.toLowerCase().includes(word)));
+  render();
+}
+for (const input of [query,year,source]) input.oninput = filter;
+prev.onclick = () => { start -= size; render(); };
+next.onclick = () => { start += size; render(); };
+filter();
+</script>
+</body></html>

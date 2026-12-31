@@ -4,6 +4,12 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 import shutil
+import json
+from datetime import date
+from string import Template
+from bs4 import BeautifulSoup
+
+from .network import asset, graph_html, model_json, standalone
 
 
 @dataclass(frozen=True)
@@ -37,6 +43,8 @@ class GitHubPagesSiteWriter:
             "discovery-summary.md",
         ]
         optional_artifact_names = [
+            "coverage.json",
+            "articles.json",
             "social-network-analysis.md",
             "social-network-analysis.json",
         ]
@@ -66,7 +74,26 @@ class GitHubPagesSiteWriter:
         table = self._parse_summary_table(summary_text)
         monthly_reports = self._build_monthly_reports(output_dir)
         index_path = output_dir / "index.html"
-        index_html = self._render_index(table, monthly_reports, social_network_text)
+        graph = BeautifulSoup(source_paths["connection-network.html"].read_text(encoding="utf-8"), "html.parser")
+        data = graph.find("script", id="model")
+        if data is None:
+            raise ValueError("The network predates role support. Regenerate the summary with daily-run.")
+        model = json.loads(data.string)
+        (output_dir / "connection-network.html").write_text(standalone(model), encoding="utf-8")
+        analysis = optional_source_paths.get("social-network-analysis.json")
+        overview = json.loads(analysis.read_text(encoding="utf-8")).get("overview", {}) if analysis else {}
+        if social_network_text:
+            (output_dir / "analysis.html").write_text(
+                self._render_markdown_page("Network analysis", social_network_text, "index.html"), encoding="utf-8"
+            )
+        coverage_file = optional_source_paths.get("coverage.json")
+        coverage = json.loads(coverage_file.read_text(encoding="utf-8")) if coverage_file else {}
+        articles = optional_source_paths.get("articles.json")
+        if articles:
+            archive = self._render_articles(json.loads(articles.read_text(encoding="utf-8")), coverage.get("labels", {}))
+            (output_dir / "articles.html").write_text(archive, encoding="utf-8")
+            coverage["has_archive"] = True
+        index_html = self._render_index(table, monthly_reports, model, overview, bool(social_network_text), coverage)
         index_path.write_text(index_html, encoding="utf-8")
         (output_dir / "404.html").write_text(index_html, encoding="utf-8")
         (output_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -89,306 +116,101 @@ class GitHubPagesSiteWriter:
     def _split_row(row: str) -> list[str]:
         return [cell.strip() for cell in row.strip().strip("|").split("|")]
 
-    def _render_index(
-        self,
-        table: SummaryTable,
-        monthly_reports: list[MonthlyReportEntry],
-        social_network_text: str,
-    ) -> str:
-        latest_date = table.rows[-1][0] if table.rows else "No data yet"
-        latest_total = table.rows[-1][-1] if table.rows else "0"
-        table_html = self._render_table(table)
-        latest_monthly_html = self._render_latest_monthly(monthly_reports[0]) if monthly_reports else self._render_empty_monthly()
-        archive_html = self._render_monthly_archive(monthly_reports)
-        social_network_html = self._render_social_network_card(social_network_text)
-        return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hood College Signal Atlas</title>
-  <style>
-    :root {{
-      color-scheme: light;
-      --ink: #10213a;
-      --muted: #5f6b7c;
-      --line: #d7dee8;
-      --paper: rgba(255, 255, 255, 0.92);
-      --wash: #f5f7fb;
-      --accent: #0f766e;
-      --accent-2: #1d4ed8;
-    }}
-    * {{
-      box-sizing: border-box;
-    }}
-    body {{
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at top left, rgba(29, 78, 216, 0.13), transparent 28%),
-        radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 24%),
-        linear-gradient(180deg, #edf4ff 0%, #f8fafc 45%, #eef6f2 100%);
-    }}
-    a {{
-      color: var(--accent-2);
-    }}
-    .page {{
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 28px 22px 40px;
-    }}
-    .hero {{
-      background: linear-gradient(135deg, rgba(255,255,255,0.94), rgba(255,255,255,0.86));
-      border: 1px solid rgba(215, 222, 232, 0.95);
-      border-radius: 24px;
-      padding: 28px 30px;
-      box-shadow: 0 28px 60px rgba(16, 33, 58, 0.08);
-      margin-bottom: 18px;
-    }}
-    .eyebrow {{
-      margin: 0 0 8px 0;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }}
-    h1 {{
-      margin: 0 0 10px 0;
-      font-size: 34px;
-      line-height: 1.1;
-    }}
-    .hero p {{
-      margin: 0;
-      max-width: 760px;
-      color: var(--muted);
-      line-height: 1.6;
-    }}
-    .hero-meta {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }}
-    .pill {{
-      border-radius: 999px;
-      border: 1px solid #dbe4ee;
-      background: #ffffff;
-      padding: 9px 14px;
-      font-size: 13px;
-      color: var(--ink);
-      text-decoration: none;
-    }}
-    .pill strong {{
-      font-weight: 700;
-    }}
-    .layout {{
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
-      gap: 18px;
-      align-items: start;
-    }}
-    .card {{
-      background: var(--paper);
-      border: 1px solid rgba(215, 222, 232, 0.95);
-      border-radius: 22px;
-      box-shadow: 0 24px 50px rgba(16, 33, 58, 0.07);
-      overflow: hidden;
-    }}
-    .card-body {{
-      padding: 20px;
-    }}
-    .card h2 {{
-      margin: 0 0 10px 0;
-      font-size: 19px;
-    }}
-    .card p {{
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.5;
-    }}
-    iframe {{
-      width: 100%;
-      min-height: 980px;
-      border: 0;
-      background: #ffffff;
-      display: block;
-    }}
-    .stack {{
-      display: grid;
-      gap: 18px;
-    }}
-    .image-frame {{
-      padding: 18px;
-    }}
-    .image-frame img {{
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 16px;
-      border: 1px solid #e5e7eb;
-      background: #ffffff;
-    }}
-    .table-wrap {{
-      overflow-x: auto;
-      margin-top: 14px;
-    }}
-    table {{
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-    }}
-    th,
-    td {{
-      padding: 10px 12px;
-      border-bottom: 1px solid #e5e7eb;
-      text-align: left;
-      white-space: nowrap;
-    }}
-    th {{
-      background: #f8fafc;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }}
-    tr:last-child td {{
-      border-bottom: 0;
-      font-weight: 700;
-    }}
-    .links {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }}
-    .footnote {{
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--muted);
-    }}
-    .report-list {{
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }}
-    .report-item {{
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      background: #ffffff;
-      padding: 12px 14px;
-    }}
-    .report-item h3 {{
-      margin: 0 0 6px 0;
-      font-size: 15px;
-    }}
-    .report-item p {{
-      margin: 0 0 10px 0;
-      font-size: 13px;
-    }}
-    .report-item ul {{
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }}
-    .report-item li + li {{
-      margin-top: 4px;
-    }}
-    @media (max-width: 1100px) {{
-      .layout {{
-        grid-template-columns: 1fr;
-      }}
-      iframe {{
-        min-height: 760px;
-      }}
-    }}
-    @media (max-width: 720px) {{
-      .page {{
-        padding: 18px 14px 28px;
-      }}
-      .hero,
-      .card-body,
-      .image-frame {{
-        padding: 16px;
-      }}
-      h1 {{
-        font-size: 28px;
-      }}
-    }}
-  </style>
-</head>
-<body>
-  <div class="page">
-    <section class="hero">
-      <p class="eyebrow">Hood College Signal Atlas</p>
-      <h1>Interactive People Network for Hood College</h1>
-      <p>
-        This GitHub Pages site publishes the cumulative Hood College discovery outputs from the repository’s daily pipeline.
-        The network below is limited to the top 25 people by cumulative connection degree so the graph stays readable while the database grows over time.
-      </p>
-      <div class="hero-meta">
-        <span class="pill"><strong>Last snapshot:</strong> {escape(latest_date)}</span>
-        <span class="pill"><strong>Cumulative people:</strong> {escape(latest_total)}</span>
-        <a class="pill" href="connection-network.html">Open interactive graph only</a>
-        <a class="pill" href="connection-network.svg">Open static SVG</a>
-        <a class="pill" href="discovery-summary.md">Open summary markdown</a>
-      </div>
-    </section>
+    def _render_index(self, table, monthly_reports, model, overview, has_report, coverage):
+        latest = table.rows[-1] if table.rows else ["No discoveries yet", "0"]
+        metrics = [
+            ("People discovered", latest[-1], "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 .01 0M17 4a4 4 0 0 1 0 7.5M22 21v-2a4 4 0 0 0-3-4"),
+            ("Connections", overview.get("connections"), "M5 9a3 3 0 1 0 .01 0M18 2a3 3 0 1 0 .01 0M18 16a3 3 0 1 0 .01 0M8 11l7-5M8 13l7 5"),
+            ("Articles collected" if coverage else "Articles with people",
+             sum(row["collected"] for row in coverage["sources"]) if coverage else overview.get("articles"), "M5 3h10l5 5v13H5zM14 3v6h6M9 13h7M9 17h7"),
+            ("Sources collected" if coverage else "Source families",
+             len(coverage["sources"]) if coverage else overview.get("sources"), "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"),
+        ]
+        cards = "".join(
+            f'<div class="metric"><i><svg viewBox="0 0 24 24"><path d="{path}"/></svg></i>'
+            f'<div><b>{escape(str(value))}</b>{label}</div></div>'
+            for label, value, path in metrics if value is not None
+        )
+        analysis = "<h3>Social network analysis</h3>"
+        if has_report:
+            analysis += (
+                "<p>See which people appear together most often, who connects different groups, "
+                "and how coverage varies by role.</p>"
+                '<a href="analysis.html">Read analysis &rarr;</a><a href="social-network-analysis.md">Markdown</a>'
+            )
+        else:
+            analysis += "<p>The analysis will appear after a pipeline run.</p>"
+        if overview:
+            analysis += '<a href="social-network-analysis.json">JSON</a>'
+        return Template(asset("atlas.html")).substitute(
+            coverage=self._render_coverage(coverage),
+            articles_link='<a href="articles.html">Articles</a>' if coverage.get("has_archive") else "",
+            styles=asset("atlas.css"), script=asset("atlas.js"), repo=escape(self.repo_name),
+            graph=graph_html(model), model=model_json(model), metrics=cards,
+            date=date.fromisoformat(model["run_date"]).strftime("%B %d, %Y").replace(" 0", " "),
+            latest=escape(latest[0]), table=self._render_table(table),
+            growth='<img class="chart" src="discovery-growth.svg" alt="Cumulative discoveries by role">',
+            monthly=self._render_latest_monthly(monthly_reports[0]) if monthly_reports else self._render_empty_monthly(),
+            archive=self._render_monthly_archive(monthly_reports[1:]), analysis=analysis,
+        )
 
-    <div class="layout">
-      <section class="card">
-        <iframe src="connection-network.html" title="Interactive Hood College people network"></iframe>
-      </section>
+    def _render_articles(self, articles, labels):
+        sources = set()
+        years = set()
+        items = []
+        for item in articles:
+            url = item["url"]
+            if not url.startswith(("https://", "http://")):
+                continue
+            source = item["source_id"]
+            published = item.get("published") or "Undated"
+            year = published[:4] if published != "Undated" else published
+            years.add(year)
+            sources.add(source)
+            items.append(
+                f'<li data-source="{escape(source)}" data-year="{escape(year)}">'
+                f'<small>{escape(published)} · {escape(labels.get(source, source))}</small>'
+                f'<a href="{escape(url)}">{escape(item["title"])}</a></li>'
+            )
+        return Template(asset("articles.html")).substitute(
+            styles=asset("atlas.css"), items="\n".join(items),
+            sources="".join(
+                f'<option value="{escape(key)}">{escape(labels.get(key, key))}</option>'
+                for key in sorted(sources, key=lambda value: labels.get(value, value))
+            ),
+            years="".join(f"<option>{escape(year)}</option>" for year in sorted(years, reverse=True)),
+        )
 
-      <div class="stack">
-        <section class="card">
-          <div class="card-body">
-            <h2>Discovery Growth</h2>
-            <p>The daily cumulative count of distinct people discovered by role.</p>
-          </div>
-          <div class="image-frame">
-            <img src="discovery-growth.svg" alt="Discovery growth line graph">
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-body">
-            <h2>Cumulative Discovery Table</h2>
-            <p>Each row is a cumulative snapshot by first-seen date, so the totals only move upward as coverage expands.</p>
-            <div class="table-wrap">
-              {table_html}
-            </div>
-            <div class="links">
-              <a href="discovery-summary.md">Markdown source</a>
-              <a href="https://github.com/rosemontni/{escape(self.repo_name)}">Repository</a>
-            </div>
-            <p class="footnote">The interactive graph supports drag-and-reposition directly in the browser. GitHub Pages serves the HTML, CSS, and JavaScript as a normal static site, so you can inspect crowded neighborhoods more easily than in the repository file view.</p>
-          </div>
-        </section>
-
-        {social_network_html}
-
-        <section class="card">
-          <div class="card-body">
-            <h2>Monthly Report</h2>
-            <p>On the first day of each month, the pipeline publishes a dated report covering the month that just ended.</p>
-            {latest_monthly_html}
-            <div class="report-list">
-              {archive_html}
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </div>
-</body>
-</html>
-"""
+    def _render_coverage(self, coverage):
+        if not coverage:
+            return ""
+        labels = coverage.get("labels", {})
+        rows = []
+        counts = ("collected", "relevant", "with_people")
+        sources = coverage["sources"]
+        totals = [str(sum(row[key] for row in sources)) for key in counts]
+        for row in sources:
+            name = labels.get(row["source_id"], row["source_id"])
+            rows.append([name, *(str(row[key]) for key in counts)])
+        rows.append(["All sources", *totals])
+        table = SummaryTable(["Source", "Collected", "Relevant", "With people"], rows)
+        mode = "Archive update" if coverage["archive_only"] else "Daily collection"
+        if coverage.get("historical_import"):
+            mode = "Historical import"
+        failures = []
+        for key in coverage["failed_sources"]:
+            source, separator, detail = key.partition(" ")
+            failures.append(labels.get(source, source) + separator + detail)
+        browse = '<a href="articles.html">Browse all relevant articles &rarr;</a>' if coverage.get("has_archive") else ""
+        notice = f'<p>Incomplete sources: {escape(", ".join(failures))}</p>' if failures else ""
+        return (
+            '<section id="coverage" class="panel" style="margin-top:24px"><div class="heading"><div>'
+            f'<h2>Article coverage</h2><p>{mode} · {escape(coverage["run_date"])}</p>'
+            f'<p>Of {totals[0]} articles collected, {totals[1]} matched Hood College. '
+            f'The network uses the {totals[2]} with identified people.</p>{notice}</div>'
+            f'<div>{browse}<a href="coverage.json">JSON</a></div></div>'
+            f'<div class="scroll">{self._render_table(table)}</div></section>'
+        )
 
     def _render_table(self, table: SummaryTable) -> str:
         if not table.headers:
@@ -404,40 +226,6 @@ class GitHubPagesSiteWriter:
             f"<thead><tr>{header_html}</tr></thead>"
             f"<tbody>{''.join(row_html)}</tbody>"
             "</table>"
-        )
-
-    def _render_social_network_card(self, markdown_text: str) -> str:
-        if not markdown_text:
-            return (
-                '<section class="card">'
-                '<div class="card-body">'
-                '<h2>Social Network Analysis</h2>'
-                '<p>The social network report will appear after the next daily or weekly pipeline run.</p>'
-                '</div>'
-                '</section>'
-            )
-        title = "Social Network Analysis"
-        preview = ""
-        for line in markdown_text.splitlines():
-            stripped = line.strip()
-            if stripped.startswith("# "):
-                title = stripped[2:].strip()
-                continue
-            if stripped and not stripped.startswith("#") and not stripped.startswith("|") and not stripped.startswith("- "):
-                preview = stripped
-                break
-        return (
-            '<section class="card">'
-            '<div class="card-body">'
-            f'<h2>{escape(title)}</h2>'
-            f'<p>{self._render_inline_markdown(preview)}</p>'
-            '<div class="links">'
-            '<a href="social-network-analysis.md">Open narrated report</a>'
-            '<a href="social-network-analysis.json">Open JSON data</a>'
-            '</div>'
-            '<p class="footnote">The SNA layer is evidence-based: links mean public co-mentions in stored sources, not private relationships.</p>'
-            '</div>'
-            '</section>'
         )
 
     def _build_monthly_reports(self, output_dir: Path) -> list[MonthlyReportEntry]:
@@ -540,56 +328,12 @@ class GitHubPagesSiteWriter:
             )
         return "".join(items)
 
-    def _render_markdown_page(self, title: str, markdown_text: str) -> str:
-        body_html = self._render_markdown_blocks(markdown_text)
-        return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)}</title>
-  <style>
-    body {{
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: #10213a;
-      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-    }}
-    .page {{
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 28px 18px 48px;
-    }}
-    .card {{
-      background: rgba(255,255,255,0.94);
-      border: 1px solid #e5e7eb;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: 0 24px 50px rgba(16, 33, 58, 0.08);
-    }}
-    h1, h2 {{
-      line-height: 1.2;
-    }}
-    p, li {{
-      line-height: 1.65;
-    }}
-    a {{
-      color: #1d4ed8;
-    }}
-    ul {{
-      padding-left: 22px;
-    }}
-  </style>
-</head>
-<body>
-  <div class="page">
-    <div class="card">
-      {body_html}
-    </div>
-  </div>
-</body>
-</html>
-"""
+    def _render_markdown_page(self, title, markdown_text, home="../index.html"):
+        return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><style>{asset('atlas.css')}</style></head>
+<body><article><a href="{home}#reports">&larr; Signal Atlas reports</a>
+{self._render_markdown_blocks(markdown_text)}</article></body></html>"""
 
     def _render_markdown_blocks(self, markdown_text: str) -> str:
         html_parts: list[str] = []
@@ -608,8 +352,23 @@ class GitHubPagesSiteWriter:
             html_parts.append("<ul>" + "".join(f"<li>{item}</li>" for item in list_items) + "</ul>")
             list_items.clear()
 
-        for raw_line in markdown_text.splitlines():
+        table_lines = []
+        for raw_line in markdown_text.splitlines() + [""]:
             line = raw_line.strip()
+            if line.startswith("|"):
+                flush_paragraph()
+                flush_list()
+                table_lines.append(line)
+                continue
+            if table_lines:
+                table = self._parse_summary_table("\n".join(table_lines))
+                html_parts.append('<div class="scroll">' + self._render_table(table) + '</div>')
+                table_lines.clear()
+            if line.startswith("### "):
+                flush_paragraph()
+                flush_list()
+                html_parts.append(f"<h3>{escape(line[4:])}</h3>")
+                continue
             if not line:
                 flush_paragraph()
                 flush_list()
@@ -658,6 +417,9 @@ class GitHubPagesSiteWriter:
             result.append(text[cursor:start])
             label = text[start + 1 : middle]
             href = text[middle + 2 : end]
-            result.append(f'<a href="{href}">{label}</a>')
+            if href.startswith(("https://", "http://")):
+                result.append(f'<a href="{href}">{label}</a>')
+            else:
+                result.append(label)
             cursor = end + 1
         return "".join(result)

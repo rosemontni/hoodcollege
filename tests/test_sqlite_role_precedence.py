@@ -68,6 +68,22 @@ class SQLiteRolePrecedenceTest(unittest.TestCase):
             self.assertEqual(row["first_seen"], "2026-03-20")
             self.assertEqual(row["last_seen"], "2026-03-21")
 
+            # A backfill should extend the range without downgrading the known role.
+            store.replace_article_mentions(
+                article_id,
+                [PersonMention(article.url, "Debbie Ricker", "person", "", "Debbie Ricker", 0.7, "generic")],
+                date(2026, 3, 19),
+            )
+            with store.session() as connection:
+                row = connection.execute(
+                    "SELECT role_category, first_seen, last_seen FROM people WHERE name = ?",
+                    ("Debbie Ricker",),
+                ).fetchone()
+            self.assertIsNotNone(row)
+            self.assertEqual(row["role_category"], "administrator")
+            self.assertEqual(row["first_seen"], "2026-03-19")
+            self.assertEqual(row["last_seen"], "2026-03-21")
+
 
 if __name__ == "__main__":
     unittest.main()

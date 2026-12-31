@@ -1,0 +1,238 @@
+const $ = selector => document.querySelector(selector);
+const {nodes, edges, layouts} = JSON.parse($('#model').textContent);
+const map = $('#map'), plot = $('.plot'), graph = $('.graph');
+const caption = $('.caption'), hint = caption.textContent;
+const people = new Map(nodes.map(n => [n.id, n]));
+const legend = $('#legend'), ranking = $('#ranking');
+let selected = null, role = null, zoom = 1, drag = null;
+const roles = new Map(nodes.map(n => [n.role, n.color]));
+const filters = new Map();
+
+function element(parent, tag, content, className) {
+  const el = document.createElement(tag);
+  el.textContent = content;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+function svg(parent, tag, attributes) {
+  const el = document.createElementNS(map.namespaceURI, tag);
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  parent.append(el);
+  return el;
+}
+for (const [name, color] of roles) {
+  const button = element(legend, 'button', name);
+  button.style.setProperty('--dot', color);
+  button.onclick = () => {
+    selected = null;
+    role = role === name ? null : name;
+    highlight();
+  };
+  filters.set(name, button);
+}
+for (const e of edges) {
+  e.line = svg(map, 'line', {stroke:'#7996ab','stroke-width':0.7 + .55 * e.weight});
+  svg(e.line, 'title', {}).textContent = e.source + ' + ' + e.target + ' · Shared articles: ' + e.weight;
+}
+for (const [i, n] of nodes.entries()) {
+  const button = element(ranking, 'button', '', 'person');
+  element(button, 'small', String(i + 1).padStart(2,'0'));
+  const avatar = element(button, 'span', n.id.split(/\s+/).map(w => w[0]).slice(0,2).join(''), 'avatar');
+  avatar.style.color = n.color;
+  avatar.style.background = n.color + '16';
+  const text = element(button, 'span', n.id);
+  element(text, 'span', n.role, 'role');
+  element(button, 'b', n.degree);
+  button.onclick = () => select(n);
+  n.button = button;
+  const g = n.group = svg(map, 'g', {tabindex:0, role:'button','aria-label':n.id + ', ' + n.role + ', connections: ' + n.degree});
+  svg(g, 'title', {}).textContent = n.id + ' · ' + n.role + ' · Connections: ' + n.degree;
+  const r = n.radius * .69;
+  svg(g,'circle',{r:r + 4,fill:n.color,opacity:.13});
+  svg(g,'circle',{r,fill:n.color,stroke:'white','stroke-width':2});
+  const label = n.label = svg(g,'text',{'text-anchor':'middle',y:r + 15});
+  label.textContent = n.id;
+  g.onkeydown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      select(n);
+    }
+  };
+  g.onpointerdown = event => {
+    if (!event.isPrimary || event.button) return;
+    g.setPointerCapture(event.pointerId);
+    drag = {n, x:event.clientX, y:event.clientY, moved:false};
+  };
+  g.onpointermove = event => {
+    if (drag?.n !== n || !g.hasPointerCapture(event.pointerId)) return;
+    if (!drag.moved && Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 5) return;
+    drag.moved = true;
+    const rect = map.getBoundingClientRect();
+    n.x = Math.max(n.pad,Math.min(rect.width/zoom-n.pad,(event.clientX-rect.left)/zoom));
+    n.y = Math.max(22,Math.min(rect.height/zoom-38,(event.clientY-rect.top)/zoom));
+    draw();
+  };
+  g.onpointerup = event => {
+    if (!event.isPrimary) return;
+    if (drag && !drag.moved) select(n);
+    drag = null;
+  };
+  g.onpointercancel = () => drag = null;
+}
+function select(n) {
+  selected = selected === n ? null : n;
+  role = null;
+  highlight();
+}
+const focusPanel = $('#focus');
+function highlight() {
+  for (const e of edges) e.line.style.opacity = role ? .09 : .42;
+  for (const n of nodes) {
+    const match = !role || role === n.role;
+    n.group.style.opacity = match ? 1 : .12;
+    n.button.hidden = !match;
+    n.button.setAttribute('aria-pressed', selected === n);
+  }
+  for (const [name, button] of filters) button.setAttribute('aria-pressed', role === name);
+  $('.viewport').hidden = !!selected;
+  focusPanel.hidden = !selected;
+  focusPanel.replaceChildren();
+  if (selected) {
+    const back = element(focusPanel,'button','← All people');
+    back.onclick = () => {
+      const previous = selected;
+      select(previous);
+      previous.group.focus();
+    };
+    const title = element(focusPanel,'h3',selected.id);
+    title.style.borderColor = selected.color;
+    element(focusPanel,'p',selected.role + ' · ' + selected.degree + ' connections across all articles');
+    const list = element(focusPanel,'div','','contacts');
+    for (const contact of selected.contacts) {
+      const other = people.get(contact.id);
+      const row = element(list,other ? 'button' : 'div','','contact');
+      row.style.setProperty('--dot',contact.color);
+      const person = element(row,'span',contact.id);
+      element(person,'span',contact.role,'role');
+      element(row,'strong',contact.weight + (contact.weight === 1 ? ' article' : ' articles'));
+      if (other) row.onclick = () => select(other);
+    }
+    focusPanel.scrollTop = 0;
+    back.focus({preventScroll:true});
+    if (graph.getBoundingClientRect().top < -100) graph.scrollIntoView({block:'start'});
+    caption.textContent = 'Counts show how many articles mention both people, including connections outside the top group.';
+  } else {
+    caption.textContent = role ? role + ' · ' + nodes.filter(n => n.role === role).length +
+      ' shown. Select the role again to clear.' : hint;
+    if (plot.clientWidth) scale(1);
+  }
+}
+function draw() {
+  for (const n of nodes) n.group.setAttribute('transform','translate('+n.x+' '+n.y+')');
+  for (const e of edges) {
+    const a = people.get(e.source), b = people.get(e.target);
+    for (const [k,v] of Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y})) e.line.setAttribute(k,v);
+  }
+}
+function arrange() {
+  const width = map.clientWidth;
+  if (!width || !nodes.length) return;
+  const key = Math.max(2, Math.min(6,Math.floor(width/130)));
+  const slots = layouts[key];
+  const cols = new Set(Object.values(slots).map(p => p[0])).size;
+  const height = Math.ceil(nodes.length/cols) * (graph.classList.contains('expanded') ? 115 : 94);
+  map.style.height = height + 'px';
+  for (const n of nodes) {
+    const [x,y] = slots[n.id];
+    n.x = x * width;
+    n.y = y * height - 6;
+    n.label.removeAttribute('textLength');
+    const size = Math.min(n.label.getComputedTextLength(),width/cols-9);
+    n.label.setAttribute('textLength',size);
+    n.label.setAttribute('lengthAdjust','spacingAndGlyphs');
+    n.pad = size/2 + 2;
+  }
+  draw();
+}
+function scale(value) {
+  zoom = Math.max(1,Math.min(2,value));
+  map.style.zoom = zoom;
+  // Keep the layout fixed when magnifying it.
+  map.style.width = plot.clientWidth + 'px';
+  arrange();
+}
+const [plus,minus,reset] = document.querySelectorAll('.tools button');
+plus.onclick = () => scale(zoom+.25);
+minus.onclick = () => scale(zoom-.25);
+reset.onclick = () => {
+  selected = role = null;
+  plot.scrollTo(0,0);
+  scale(1);
+  highlight();
+};
+$('#expand').onclick = () => {
+  const expanded = graph.classList.toggle('expanded');
+  const title = expanded ? 'Collapse network' : 'Expand network';
+  $('#expand').title = title;
+  $('#expand').setAttribute('aria-label',title);
+  scale(1);
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (graph.classList.contains('expanded')) $('#expand').click();
+    else if (selected) focusPanel.querySelector("button").click();
+    else reset.click();
+  }
+});
+let lastWidth;
+new ResizeObserver(() => {
+  if (plot.clientWidth && plot.clientWidth !== lastWidth) {
+    lastWidth = plot.clientWidth;
+    scale(1);
+  }
+}).observe(plot);
+highlight();
+function navigation() {
+  for (const link of document.querySelectorAll('nav a'))
+    link.classList.toggle('active',link.hash === (location.hash || '#overview'));
+}
+window.addEventListener('hashchange',navigation);
+navigation();
+
+// Decorative constellation, separate from the evidence graph.
+const canvas = $('canvas');
+if (canvas) new ResizeObserver(() => {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const ratio = Math.min(devicePixelRatio,2);
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  let seed = 55;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const points = [];
+  for (let i=0;i<140;i++) {
+    const x = w * .4 + random()*w*.66;
+    const y = h*.56 + 55*Math.sin(x/95) + (random()+random()-1)*h*.76;
+    points.push({x,y});
+  }
+  for (const {x,y} of points) {
+    ctx.globalAlpha = Math.max(0,Math.min(1,(x/w-.48)*5));
+    for (const p of points) {
+      const d = Math.hypot(x-p.x,y-p.y);
+      if (p.x < x || d > 134) continue;
+      ctx.strokeStyle = 'rgba(106,224,214,' + (.48*(1-d/134)) + ')';
+      ctx.lineWidth = .85;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    }
+  }
+  for (const {x,y} of points) {
+    ctx.globalAlpha = Math.max(0,Math.min(1,(x/w-.48)*6));
+    const r = 1 + Math.pow(random(),4)*5;
+    ctx.fillStyle = random()>.84 ? '#ffd18b' : '#83ebdf';
+    ctx.shadowColor = ctx.fillStyle;
+    ctx.shadowBlur = r*2;
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  }
+}).observe(canvas);

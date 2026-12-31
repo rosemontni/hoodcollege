@@ -9,6 +9,16 @@ from hood_pipeline.infrastructure.writing.summary import SummaryArtifactsWriter
 
 
 class PagesWriterTest(unittest.TestCase):
+    def test_article_index_escapes_headlines_and_ignores_non_web_links(self) -> None:
+        writer = GitHubPagesSiteWriter("hoodcollege", Path("."), Path("."))
+        html = writer._render_articles([
+            {"url": "https://www.hood.edu/news/test", "source_id": "news", "title": "<test>", "published": None},
+            {"url": "javascript:alert(1)", "title": "Bad link"}
+        ], {"news": "Hood News"})
+        self.assertIn("&lt;test&gt;", html)
+        self.assertIn("Undated", html)
+        self.assertNotIn("javascript:", html)
+
     def test_pages_writer_builds_site_from_summary_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
@@ -72,7 +82,9 @@ class PagesWriterTest(unittest.TestCase):
             self.assertTrue(Path(index_path).exists())
             index_text = Path(index_path).read_text(encoding="utf-8")
             self.assertIn("Interactive People Network for Hood College", index_text)
-            self.assertIn('iframe src="connection-network.html"', index_text)
+            self.assertIn('id="map"', index_text)
+            self.assertIn('id="legend"', index_text)
+            self.assertNotIn("<iframe", index_text)
             self.assertIn("Cumulative Discovery Table", index_text)
             self.assertIn("Monthly Report", index_text)
             self.assertIn("Hood College Monthly Report for April 2026", index_text)

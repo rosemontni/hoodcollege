@@ -11,7 +11,8 @@
       "article_path_prefixes": [
         "/news/"
       ],
-      "max_listing_pages": 12
+      "max_listing_pages": 12,
+      "backfill_archive": true
     }
   },
   {
@@ -26,7 +27,8 @@
       "article_path_prefixes": [
         "/discover/stories/"
       ],
-      "max_listing_pages": 12
+      "max_listing_pages": 12,
+      "backfill_archive": true
     }
   },
   {
@@ -38,6 +40,399 @@
     "metadata": {
       "domain": "hoodathletics.com",
       "category": "athletics"
+    }
+  },
+  {
+    "source_id": "hood_athletics_baseball",
+    "name": "Hood Athletics · Baseball",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=baseball",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_fhockey",
+    "name": "Hood Athletics · Field Hockey",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=fhockey",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mbball",
+    "name": "Hood Athletics · Men's Basketball",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mbball",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mcross",
+    "name": "Hood Athletics · Men's Cross Country",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mcross",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mgolf",
+    "name": "Hood Athletics · Men's Golf",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mgolf",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mlax",
+    "name": "Hood Athletics · Men's Lacrosse",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mlax",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_msoc",
+    "name": "Hood Athletics · Men's Soccer",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=msoc",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mswim",
+    "name": "Hood Athletics · Men's Swimming",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mswim",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mten",
+    "name": "Hood Athletics · Men's Tennis",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mten",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_mtrack",
+    "name": "Hood Athletics · Men's Track and Field",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=mtrack",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_softball",
+    "name": "Hood Athletics · Softball",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=softball",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wbball",
+    "name": "Hood Athletics · Women's Basketball",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wbball",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wcross",
+    "name": "Hood Athletics · Women's Cross Country",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wcross",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wgolf",
+    "name": "Hood Athletics · Women's Golf",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wgolf",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wlax",
+    "name": "Hood Athletics · Women's Lacrosse",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wlax",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wsoc",
+    "name": "Hood Athletics · Women's Soccer",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wsoc",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wswim",
+    "name": "Hood Athletics · Women's Swimming",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wswim",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wten",
+    "name": "Hood Athletics · Women's Tennis",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wten",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wtrack",
+    "name": "Hood Athletics · Women's Track and Field",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wtrack",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "hood_athletics_wvball",
+    "name": "Hood Athletics · Women's Volleyball",
+    "reader": "rss",
+    "url": "https://hoodathletics.com/rss.aspx?path=wvball",
+    "enabled": true,
+    "metadata": {
+      "domain": "hoodathletics.com",
+      "category": "athletics",
+      "item_url_contains_any": [
+        "/news/"
+      ]
+    }
+  },
+  {
+    "source_id": "blue_grey",
+    "name": "The Blue and Grey",
+    "reader": "rss",
+    "url": "https://theblueandgrey.com/index.php/feed/",
+    "enabled": true,
+    "metadata": {
+      "domain": "theblueandgrey.com",
+      "category": "student-media"
+    }
+  },
+  {
+    "source_id": "frederick_pulse",
+    "name": "Frederick Pulse",
+    "reader": "rss",
+    "url": "https://frederickpulse.com/feed/?s=Hood+College",
+    "enabled": true,
+    "metadata": {
+      "domain": "frederickpulse.com",
+      "category": "local-media",
+      "item_text_keywords_any": [
+        "hood college",
+        "hood blazers",
+        "401 rosemont",
+        "hood.edu"
+      ]
+    }
+  },
+  {
+    "source_id": "dcnews_frederick",
+    "name": "DC News Now · Frederick County",
+    "reader": "rss",
+    "url": "https://www.dcnewsnow.com/news/local-news/maryland/frederick-county-md/feed/",
+    "enabled": true,
+    "metadata": {
+      "domain": "www.dcnewsnow.com",
+      "category": "local-media",
+      "prefetch_keywords_any": [
+        "hood college",
+        "hood blazers",
+        "401 rosemont",
+        "hood.edu"
+      ]
+    }
+  },
+  {
+    "source_id": "radio_free_hub_city",
+    "name": "Radio Free Hub City",
+    "reader": "rss",
+    "url": "https://radiofreehubcity.com/feed/?s=Hood+College",
+    "enabled": true,
+    "metadata": {
+      "domain": "radiofreehubcity.com",
+      "category": "local-media",
+      "item_text_keywords_any": [
+        "hood college",
+        "hood blazers",
+        "401 rosemont",
+        "hood.edu"
+      ]
+    }
+  },
+  {
+    "source_id": "frederick_chamber",
+    "name": "Frederick Chamber Insights",
+    "reader": "rss",
+    "url": "https://frederickchamberinsights.com/feed/?s=Hood+College",
+    "enabled": true,
+    "metadata": {
+      "domain": "frederickchamberinsights.com",
+      "category": "community",
+      "item_text_keywords_any": [
+        "hood college",
+        "hood blazers",
+        "401 rosemont",
+        "hood.edu"
+      ]
+    }
+  },
+  {
+    "source_id": "frederick_city",
+    "name": "City of Frederick announcements",
+    "reader": "rss",
+    "url": "https://www.cityoffrederickmd.gov/RSSFeed.aspx?ModID=1&CID=All-0",
+    "enabled": true,
+    "metadata": {
+      "domain": "www.cityoffrederickmd.gov",
+      "category": "civic",
+      "prefetch_keywords_any": [
+        "hood college",
+        "hood blazers",
+        "401 rosemont",
+        "hood.edu"
+      ]
+    }
+  },
+  {
+    "source_id": "frederick_county",
+    "name": "Frederick County announcements",
+    "reader": "rss",
+    "url": "https://www.frederickcountymd.gov/RSSFeed.aspx?ModID=1&CID=All-0",
+    "enabled": true,
+    "metadata": {
+      "domain": "www.frederickcountymd.gov",
+      "category": "civic",
+      "prefetch_keywords_any": [
+        "hood college",
+        "hood blazers",
+        "401 rosemont",
+        "hood.edu"
+      ]
     }
   },
   {

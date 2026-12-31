@@ -9,6 +9,11 @@ class HoodDisambiguatorTest(unittest.TestCase):
     def setUp(self) -> None:
         self.disambiguator = HoodDisambiguator()
 
+    def test_city_alone_is_not_a_campus_match(self) -> None:
+        article = FetchedArticle("local", "https://local.example/post", "City news", None, "unknown",
+                                 datetime.now(), "Frederick, Maryland hosts visitors.", "hash", False, "")
+        self.assertFalse(self.disambiguator.evaluate(article)[0])
+
     def test_accepts_hood_news_article(self) -> None:
         article = FetchedArticle(
             source_id="hood_news",

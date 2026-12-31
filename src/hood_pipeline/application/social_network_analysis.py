@@ -121,9 +121,9 @@ class _EvidenceGraph:
     @classmethod
     def from_evidence(cls, evidence: list[NetworkEvidence], run_date: date) -> "_EvidenceGraph":
         graph = cls(run_date)
-        recent_cutoff = run_date - timedelta(days=30)
+        recent_cutoff = run_date - timedelta(days=29)  # Include the run date.
         for item in evidence:
-            if not item.name or not item.article_url:
+            if item.seen_date > run_date or not item.name or not item.article_url:
                 continue
             graph.article_names[item.article_url].add(item.name)
             graph.article_sources[item.article_url].add(item.source_id)
@@ -561,7 +561,7 @@ class _EvidenceGraph:
                 "Role mixing counts which categories connect most often, such as faculty-student or faculty-administrator ties. This makes cross-role patterns visible without overclaiming the nature of the relationship."
             ),
             "emerging_people": (
-                "Emerging people are ranked by recent mentions and recent degree over the last 30 days. This helps distinguish newly active public figures from people who are important only because of older accumulated coverage."
+                "The ranking uses mentions and connections collected in the past 30 days. A historical import can bring older stories into this window. Collection dates can differ from publication dates."
             ),
             "communities": (
                 "Communities are reported here as connected groups in the current evidence graph. They are a conservative first step: later, this module can be replaced with modularity or label-propagation clustering when the graph grows larger."

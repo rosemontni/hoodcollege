@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import deque
+from dataclasses import replace
 from urllib.parse import parse_qs, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
@@ -16,6 +17,10 @@ class HoodSiteListingReader:
         self.fetcher = fetcher
 
     def read(self, definition: SourceDefinition) -> list[SourceItem]:
+        return self._read(definition)[0]
+
+    def _read(self, definition: SourceDefinition) -> tuple[list[SourceItem], int]:
+        last_page = 0
         domain = self._domain_for(definition)
         listing_path = self._normalized_path(definition.url)
         article_prefixes = self._article_path_prefixes(definition, listing_path)
@@ -50,6 +55,13 @@ class HoodSiteListingReader:
                 if parsed.netloc.lower() != domain:
                     continue
                 if self._is_pagination_url(parsed, listing_path, pagination_param):
+                    if definition.metadata.get("backfill_archive"):
+                        number = parse_qs(parsed.query)[pagination_param][0]
+                        if not number.isdecimal():
+                            continue
+                        last_page = max(last_page, int(number))
+                        if not 0 < int(number) < max_listing_pages:
+                            continue
                     if absolute not in seen_listing_urls:
                         pending_listing_urls.append(absolute)
                     continue
@@ -71,7 +83,18 @@ class HoodSiteListingReader:
                         summary="",
                     )
                 )
-        return items
+        return items, last_page
+
+    def read_archive(self, definition: SourceDefinition, page: int) -> tuple[list[SourceItem], int]:
+        """Read one older Hood listing and return the next zero-based page number."""
+        first = int(definition.metadata["max_listing_pages"])
+        page = max(first, page)
+        listing = replace(
+            definition, url=f"{definition.url}?page={page}",
+            metadata={**definition.metadata, "max_listing_pages": 1},
+        )
+        items, last_page = self._read(listing)
+        return items, page + 1 if page < last_page else first
 
     def _domain_for(self, definition: SourceDefinition) -> str:
         return str(definition.metadata.get("domain") or urlparse(definition.url).netloc).lower()
