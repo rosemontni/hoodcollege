@@ -43,6 +43,7 @@ class GitHubPagesSiteWriter:
             "discovery-summary.md",
         ]
         optional_artifact_names = [
+            "role-review.json",
             "coverage.json",
             "articles.json",
             "social-network-analysis.md",
@@ -88,6 +89,11 @@ class GitHubPagesSiteWriter:
             )
         coverage_file = optional_source_paths.get("coverage.json")
         coverage = json.loads(coverage_file.read_text(encoding="utf-8")) if coverage_file else {}
+        review = optional_source_paths.get("role-review.json")
+        if review:
+            records = json.loads(review.read_text(encoding="utf-8"))
+            (output_dir / "roles.html").write_text(self._render_roles(records), encoding="utf-8")
+            coverage["unresolved"] = sum(r["role"] == "person" for r in records)
         articles = optional_source_paths.get("articles.json")
         if articles:
             rows = json.loads(articles.read_text(encoding="utf-8"))
@@ -157,6 +163,8 @@ class GitHubPagesSiteWriter:
             articles_link='<a href="articles.html">Articles</a>' if coverage.get("has_archive") else "",
             lab='<a href="lab.html">Network Lab <span>↗</span></a>' if coverage.get("lab") else "",
             events=coverage.get("events_html", ""),
+            role_link=(f'<a href="roles.html">Role evidence · {coverage["unresolved"]} unresolved →</a>'
+                       if "unresolved" in coverage else ""),
             event_link='<a href="#events">Events</a>' if coverage.get("events_html") else "",
             styles=asset("atlas.css") + asset("lab.css"), script=asset("atlas.js"), repo=escape(self.repo_name),
             graph=graph_html(model), model=model_json(model), metrics=cards,
@@ -187,6 +195,26 @@ class GitHubPagesSiteWriter:
                 f'<p>Upcoming mentions as of {snapshot}. Check the source for schedule changes. '
                 'Dates without a year are inferred from the story date.</p></div></div>'
                 + "".join(html for _, html in sorted(items)) + '</section>')
+
+    def _render_roles(self, records):
+        from .summary import PERSON_ROLES
+
+        body = []
+        for item in records:
+            role = item["role"]
+            name = escape(item["name"])
+            url = item["url"]
+            link = f'<a href="{escape(url)}">{name} ↗</a>' if url.startswith(("https://", "http://")) else name
+            body.append(
+                f'<tr data-role="{escape(role)}"><td>{link}</td><td>{escape(PERSON_ROLES[role])}</td>'
+                f'<td>{escape(item["method"])}</td><td>{escape(item["reason"])}</td></tr>'
+            )
+        options = "".join(
+            f'<option value="{role}">{escape(label)}</option>'
+            for role, label in PERSON_ROLES.items() if any(r["role"] == role for r in records)
+        )
+        return Template(asset("roles.html")).substitute(styles=asset("atlas.css"),
+                                                       rows="".join(body), options=options)
 
     def _render_articles(self, articles, labels):
         sources = set()

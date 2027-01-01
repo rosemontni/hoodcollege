@@ -13,15 +13,15 @@ The overview gives the size and shape of the evidence graph. Density and connect
 - Density: 0.0048
 - Connected groups: 342
 - Largest connected group: 456 people
-- Faculty: 98
+- Faculty: 116
 - Administrators: 39
-- Students: 209
-- Student-Athletes: 211
-- Staff: 17
-- Alumni: 91
-- Coaches: 12
-- Guests / External Partners: 17
-- Unclassified People: 306
+- Students: 323
+- Student-Athletes: 214
+- Staff: 35
+- Alumni: 196
+- Coaches: 13
+- Guests / External Partners: 61
+- Unclassified People: 3
 
 ## Strongest Public Co-Mention Bonds
 
@@ -80,13 +80,13 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Garrett Hitchens | Students | 12 | 19 | 4 | 2 | 0.02808 | 0.002388 |
-| 2 | Riana Caldwell | Students | 9 | 16 | 5 | 2 | 0.09146 | 0.001880 |
-| 3 | Kayla Russell | Students | 8 | 15 | 2 | 2 | 0.00000 | 0.001803 |
-| 4 | Ridley Little | Students | 8 | 15 | 2 | 2 | 0.00000 | 0.001803 |
-| 5 | Rosie Olivar | Students | 8 | 13 | 5 | 2 | 0.00272 | 0.001576 |
-| 6 | Sadie Kowalski | Students | 11 | 11 | 2 | 1 | 0.00284 | 0.001878 |
-| 7 | Bardlee Mehaffie | Students | 11 | 11 | 1 | 1 | 0.00000 | 0.001299 |
-| 8 | Devon Carter | Students | 11 | 11 | 1 | 1 | 0.00000 | 0.001299 |
+| 2 | Natalie Kolosieke | Students | 16 | 16 | 3 | 2 | 0.00754 | 0.002420 |
+| 3 | Riana Caldwell | Students | 9 | 16 | 5 | 2 | 0.09146 | 0.001880 |
+| 4 | Kayla Russell | Students | 8 | 15 | 2 | 2 | 0.00000 | 0.001803 |
+| 5 | Ridley Little | Students | 8 | 15 | 2 | 2 | 0.00000 | 0.001803 |
+| 6 | Brooks Anderson | Students | 12 | 14 | 2 | 1 | 0.00244 | 0.001916 |
+| 7 | Nick Fisher | Students | 12 | 14 | 2 | 1 | 0.00244 | 0.001916 |
+| 8 | Rosie Olivar | Students | 8 | 13 | 5 | 2 | 0.00272 | 0.001576 |
 
 ### Student-Athletes
 
@@ -105,27 +105,27 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Joel White | Staff | 7 | 9 | 2 | 1 | 0.00030 | 0.001069 |
-| 2 | Connie Ray | Staff | 2 | 2 | 6 | 2 | 0.00000 | 0.000666 |
-| 3 | Taylor Gist | Staff | 2 | 2 | 2 | 1 | 0.00000 | 0.001299 |
-| 4 | Amanda Dymek | Staff | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
-| 5 | Jean-Luc Godard | Staff | 1 | 1 | 1 | 1 | 0.00000 | 0.000522 |
-| 6 | Katherine Orloff | Staff | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
-| 7 | Marc Goldman | Staff | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
-| 8 | Sonia Bowie | Staff | 1 | 1 | 1 | 1 | 0.00000 | 0.001001 |
+| 1 | Nikki Bamonti | Staff | 16 | 16 | 4 | 2 | 0.00445 | 0.002823 |
+| 2 | Danny Castillo | Staff | 16 | 16 | 2 | 1 | 0.00558 | 0.002532 |
+| 3 | India Dennis | Staff | 10 | 10 | 1 | 1 | 0.00000 | 0.001635 |
+| 4 | Maura Page | Staff | 10 | 10 | 1 | 1 | 0.00000 | 0.001635 |
+| 5 | Traci Holland | Staff | 10 | 10 | 1 | 1 | 0.00000 | 0.001635 |
+| 6 | Joel White | Staff | 7 | 9 | 2 | 1 | 0.00030 | 0.001069 |
+| 7 | Marcella Genz | Staff | 4 | 4 | 1 | 1 | 0.00000 | 0.000792 |
+| 8 | Brooke Winn | Staff | 3 | 3 | 1 | 1 | 0.00000 | 0.000756 |
 
 ### Alumni
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Chelsea Young | Alumni | 7 | 11 | 4 | 2 | 0.00002 | 0.002214 |
-| 2 | Betsy Moore | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 3 | Brooke Dawson | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 4 | Kathryn Hale | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 5 | Lori Warren-Ream | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 6 | Meagan Cooley | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 7 | Suzanna Diaz | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 8 | Josh Gall | Alumni | 9 | 9 | 1 | 1 | 0.00000 | 0.000840 |
+| 1 | Susan Audino | Alumni | 10 | 11 | 2 | 1 | 0.00013 | 0.001724 |
+| 2 | Chelsea Young | Alumni | 7 | 11 | 4 | 2 | 0.00002 | 0.002214 |
+| 3 | Amber Wheeler | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 4 | Betsy Moore | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 5 | Brooke Dawson | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 6 | Christina Scudiero | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 7 | Colleen Dunn | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 8 | Kathryn Hale | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
 
 ### Coaches
 
@@ -134,37 +134,32 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 | 1 | Ryan Mee | Coaches | 6 | 6 | 1 | 1 | 0.00000 | 0.000761 |
 | 2 | Jared Wagner | Coaches | 3 | 3 | 1 | 1 | 0.00000 | 0.000466 |
 | 3 | Jeff Smith | Coaches | 1 | 1 | 1 | 1 | 0.00000 | 0.000342 |
-| 4 | Josh Funk | Coaches | 0 | 0 | 3 | 1 | 0.00000 | 0.000195 |
-| 5 | Chad Dickman | Coaches | 0 | 0 | 2 | 1 | 0.00000 | 0.000195 |
-| 6 | Geoff Moore | Coaches | 0 | 0 | 2 | 1 | 0.00000 | 0.000195 |
-| 7 | Jason Lewis | Coaches | 0 | 0 | 2 | 1 | 0.00000 | 0.000195 |
-| 8 | Brad Barber | Coaches | 0 | 0 | 1 | 1 | 0.00000 | 0.000195 |
+| 4 | Yonne Nasimiyu | Coaches | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
+| 5 | Josh Funk | Coaches | 0 | 0 | 3 | 1 | 0.00000 | 0.000195 |
+| 6 | Chad Dickman | Coaches | 0 | 0 | 2 | 1 | 0.00000 | 0.000195 |
+| 7 | Geoff Moore | Coaches | 0 | 0 | 2 | 1 | 0.00000 | 0.000195 |
+| 8 | Jason Lewis | Coaches | 0 | 0 | 2 | 1 | 0.00000 | 0.000195 |
 
 ### Guests / External Partners
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Ethan Dmitrovsky | Guests / External Partners | 10 | 10 | 5 | 1 | 0.00004 | 0.001717 |
-| 2 | Gayon Sampson | Guests / External Partners | 6 | 6 | 1 | 1 | 0.00000 | 0.001299 |
-| 3 | Yemi Fagbohun | Guests / External Partners | 6 | 6 | 1 | 1 | 0.00000 | 0.001299 |
-| 4 | Torsten Heggman | Guests / External Partners | 3 | 3 | 1 | 1 | 0.00000 | 0.000908 |
-| 5 | Mary Carrington | Guests / External Partners | 2 | 2 | 2 | 1 | 0.00002 | 0.000793 |
-| 6 | Robin Fleming | Guests / External Partners | 2 | 2 | 2 | 1 | 0.00000 | 0.001896 |
-| 7 | Michele Corr | Guests / External Partners | 2 | 2 | 1 | 1 | 0.00000 | 0.000510 |
-| 8 | Karen Cannon | Guests / External Partners | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
+| 2 | Angela Gronenborn | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
+| 3 | Cheryl Arrowsmith | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
+| 4 | Diane Lidke | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
+| 5 | Hao Wu | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
+| 6 | Helen Piwnica-Worms | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
+| 7 | Joe Gray | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
+| 8 | Sriram Subramaniam | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
 
 ### Unclassified People
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Nikki Bamonti | Unclassified People | 16 | 16 | 4 | 2 | 0.00445 | 0.002823 |
-| 2 | Natalie Kolosieke | Unclassified People | 16 | 16 | 3 | 2 | 0.00754 | 0.002420 |
-| 3 | Danny Castillo | Unclassified People | 16 | 16 | 2 | 1 | 0.00558 | 0.002532 |
-| 4 | Brooks Anderson | Unclassified People | 12 | 14 | 2 | 1 | 0.00244 | 0.001916 |
-| 5 | Nick Fisher | Unclassified People | 12 | 14 | 2 | 1 | 0.00244 | 0.001916 |
-| 6 | Amy Gottfried | Unclassified People | 13 | 13 | 2 | 1 | 0.00079 | 0.002123 |
-| 7 | Ace Williams | Unclassified People | 11 | 12 | 3 | 1 | 0.00321 | 0.001988 |
-| 8 | Dana Laforce | Unclassified People | 11 | 11 | 2 | 2 | 0.00247 | 0.001900 |
+| 1 | Ziegler Foley | Unclassified People | 11 | 11 | 1 | 1 | 0.00000 | 0.001299 |
+| 2 | Chandler Rouse | Unclassified People | 3 | 3 | 1 | 1 | 0.00000 | 0.001299 |
+| 3 | Constanza Camargo | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
 
 ## Faculty Public Visibility
 
@@ -192,17 +187,17 @@ Faculty-administration connectors are people adjacent to both faculty and admini
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank | Faculty Neighbors | Administrator Neighbors | Bridge Score |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Debbie Ricker | Administrators | 44 | 50 | 35 | 3 | 0.03476 | 0.009121 | 26 | 5 | 156 |
-| 2 | Andrew Campbell | Faculty | 26 | 28 | 10 | 2 | 0.01882 | 0.004533 | 16 | 5 | 85 |
-| 3 | April Boulton | Administrators | 45 | 53 | 54 | 2 | 0.05114 | 0.009313 | 11 | 5 | 66 |
-| 4 | Corey Campion | Faculty | 25 | 26 | 8 | 2 | 0.02048 | 0.004216 | 12 | 3 | 39 |
+| 2 | April Boulton | Administrators | 45 | 53 | 54 | 2 | 0.05114 | 0.009313 | 15 | 5 | 90 |
+| 3 | Andrew Campbell | Faculty | 26 | 28 | 10 | 2 | 0.01882 | 0.004533 | 16 | 5 | 85 |
+| 4 | Corey Campion | Faculty | 25 | 26 | 8 | 2 | 0.02048 | 0.004216 | 13 | 3 | 42 |
 | 5 | Paige Eager | Administrators | 28 | 30 | 13 | 2 | 0.02576 | 0.005609 | 11 | 2 | 33 |
-| 6 | Tamelyn Tucker-Worgs | Faculty | 23 | 24 | 6 | 2 | 0.02502 | 0.003746 | 5 | 5 | 30 |
-| 7 | Tricia Strickland | Faculty | 26 | 26 | 4 | 2 | 0.01081 | 0.003954 | 9 | 3 | 30 |
+| 6 | Tricia Strickland | Faculty | 26 | 26 | 4 | 2 | 0.01081 | 0.003954 | 10 | 3 | 33 |
+| 7 | Tamelyn Tucker-Worgs | Faculty | 23 | 24 | 6 | 2 | 0.02502 | 0.003746 | 5 | 5 | 30 |
 | 8 | Ann Stewart | Faculty | 14 | 14 | 3 | 1 | 0.00547 | 0.002451 | 10 | 2 | 22 |
 | 9 | Christy Graybeal | Faculty | 11 | 11 | 6 | 2 | 0.00250 | 0.001986 | 8 | 2 | 18 |
 | 10 | Daehwan Kim | Faculty | 22 | 29 | 6 | 2 | 0.03130 | 0.003773 | 7 | 2 | 16 |
-| 11 | Aaron Angello | Faculty | 26 | 26 | 7 | 2 | 0.01387 | 0.004082 | 6 | 2 | 14 |
-| 12 | Jennifer Cuddapah | Faculty | 17 | 19 | 9 | 2 | 0.00394 | 0.003331 | 13 | 1 | 14 |
+| 11 | Aaron Angello | Faculty | 26 | 26 | 7 | 2 | 0.01387 | 0.004082 | 7 | 2 | 16 |
+| 12 | Danny Castillo | Staff | 16 | 16 | 2 | 1 | 0.00558 | 0.002532 | 5 | 3 | 15 |
 
 ## Brokerage And Critical Persons
 
@@ -250,15 +245,15 @@ Local bridges are co-mention edges whose endpoints do not share any other neighb
 | --- | --- | --- | --- | --- |
 | 1 | Corey Campion and Trevor Dodman | Faculty / Faculty | 2 | 25 / 1 |
 | 2 | Debbie Ricker and Shannon Kundey | Administrators / Administrators | 1 | 44 / 8 |
-| 3 | Anne Davis and April Boulton | Unclassified People / Administrators | 1 | 1 / 45 |
-| 4 | Anoushka Kondoj and April Boulton | Unclassified People / Administrators | 1 | 1 / 45 |
+| 3 | Anne Davis and April Boulton | Faculty / Administrators | 1 | 1 / 45 |
+| 4 | Anoushka Kondoj and April Boulton | Students / Administrators | 1 | 1 / 45 |
 | 5 | April Boulton and Connie Noguchi | Administrators / Administrators | 1 | 45 / 1 |
 | 6 | April Boulton and Rana Khan | Administrators / Administrators | 1 | 45 / 1 |
-| 7 | April Boulton and Tonya Hatosy-Stier | Administrators / Unclassified People | 1 | 45 / 1 |
-| 8 | Carla Hayden and Debbie Ricker | Unclassified People / Administrators | 1 | 1 / 44 |
+| 7 | April Boulton and Tonya Hatosy-Stier | Administrators / Guests / External Partners | 1 | 45 / 1 |
+| 8 | Carla Hayden and Debbie Ricker | Guests / External Partners / Administrators | 1 | 1 / 44 |
 | 9 | Debbie Ricker and Jasmine Baugher | Administrators / Students | 1 | 44 / 1 |
 | 10 | Debbie Ricker and Jenna Gianni | Administrators / Students | 1 | 44 / 1 |
-| 11 | Debbie Ricker and Logan Bennett | Administrators / Unclassified People | 1 | 44 / 1 |
+| 11 | Debbie Ricker and Logan Bennett | Administrators / Alumni | 1 | 44 / 1 |
 | 12 | Debbie Ricker and Mark Reinhardt | Administrators / Administrators | 1 | 44 / 1 |
 
 ## Role Mixing
@@ -268,20 +263,20 @@ Role mixing counts which categories connect most often, such as faculty-student 
 | Rank | Role Pair | Distinct Edges | Weighted Co-Mentions |
 | --- | --- | --- | --- |
 | 1 | Student-Athletes / Student-Athletes | 970 | 1709 |
-| 2 | Unclassified People / Unclassified People | 317 | 320 |
-| 3 | Students / Students | 163 | 170 |
-| 4 | Faculty / Faculty | 149 | 159 |
-| 5 | Unclassified People / Students | 135 | 137 |
-| 6 | Faculty / Students | 92 | 105 |
-| 7 | Faculty / Unclassified People | 94 | 94 |
-| 8 | Administrators / Faculty | 74 | 77 |
-| 9 | Administrators / Unclassified People | 67 | 70 |
-| 10 | Alumni / Unclassified People | 64 | 68 |
-| 11 | Alumni / Alumni | 59 | 60 |
-| 12 | Administrators / Students | 37 | 37 |
-| 13 | Alumni / Students | 30 | 30 |
-| 14 | Students / Student-Athletes | 17 | 26 |
-| 15 | Administrators / Administrators | 16 | 22 |
+| 2 | Students / Students | 406 | 416 |
+| 3 | Faculty / Faculty | 162 | 172 |
+| 4 | Alumni / Alumni | 157 | 164 |
+| 5 | Faculty / Students | 120 | 133 |
+| 6 | Alumni / Students | 105 | 105 |
+| 7 | Administrators / Faculty | 79 | 82 |
+| 8 | Administrators / Students | 64 | 66 |
+| 9 | Guests / External Partners / Guests / External Partners | 52 | 52 |
+| 10 | Alumni / Faculty | 41 | 42 |
+| 11 | Administrators / Alumni | 33 | 36 |
+| 12 | Students / Student-Athletes | 22 | 31 |
+| 13 | Faculty / Staff | 28 | 28 |
+| 14 | Administrators / Administrators | 16 | 22 |
+| 15 | Guests / External Partners / Students | 21 | 21 |
 | 16 | Alumni / Student-Athletes | 15 | 20 |
 
 ## Emerging People In The Last 30 Days
@@ -309,14 +304,14 @@ Communities are reported here as connected groups in the current evidence graph.
 
 | Group | Size | Dominant Roles | Top People |
 | --- | --- | --- | --- |
-| 1 | 456 | Student-Athletes (160), Unclassified People (104), Students (77), Faculty (69) | April Boulton, Emma Massey, Debbie Ricker, Anna Sommerkamp, Alonzo Miles, Taylor Lowe, Kara Heidlauf, Abbey Bolingbroke |
+| 1 | 456 | Student-Athletes (160), Students (132), Faculty (76), Alumni (38) | April Boulton, Emma Massey, Debbie Ricker, Anna Sommerkamp, Alonzo Miles, Taylor Lowe, Kara Heidlauf, Abbey Bolingbroke |
 | 2 | 28 | Student-Athletes (28) | Sami Betley, Cam Madden, Janiyah Thornton, Brynn Cochran, Maria Ricketts, Jaylin Anderson, Grace Tamburin, Madison Timms |
 | 3 | 12 | Student-Athletes (11), Coaches (1) | Ayden Jarrell, Griffin Cansler, Eli Kane, Caleb Dolan, Blake Whitcomb, Aidan Brennan, Mac Arida, David Nuckolls |
-| 4 | 12 | Unclassified People (9), Guests / External Partners (3) | Ethan Dmitrovsky, Angela Gronenborn, Cheryl Arrowsmith, Diane Lidke, Hao Wu, Helen Piwnica-Worms, Joe Gray, Sriram Subramaniam |
-| 5 | 12 | Students (9), Unclassified People (3) | Bardlee Mehaffie, Devon Carter, Elile Kebede, Gaganpreet Kaur, Henry Dekker, Jordan Reed-Estes, Katelyn Klukosky, Maame Baffour |
-| 6 | 11 | Alumni (6), Unclassified People (5) | Amber Wheeler, Betsy Moore, Brooke Dawson, Christina Scudiero, Colleen Dunn, Kathryn Hale, Lori Warren-Ream, Marnie Tootill-Mortenson |
-| 7 | 9 | Unclassified People (9) | Brittany Beall, Catherine Page, Erin Lafferty, Haley Gardner, Megan Enright, Paige Lind, Savannah Branch, Stephanie Nasou |
-| 8 | 8 | Alumni (4), Unclassified People (2), Administrators (1), Students (1) | Chelsea Young, Ali Peteranecz, Carole Heine, Alison Peteranecz, Carol Heine, Eric Brown, Erick Sovich, Nathan Temple |
+| 4 | 12 | Guests / External Partners (12) | Ethan Dmitrovsky, Angela Gronenborn, Cheryl Arrowsmith, Diane Lidke, Hao Wu, Helen Piwnica-Worms, Joe Gray, Sriram Subramaniam |
+| 5 | 12 | Students (11), Unclassified People (1) | Bardlee Mehaffie, Devon Carter, Elile Kebede, Gaganpreet Kaur, Henry Dekker, Jordan Reed-Estes, Katelyn Klukosky, Maame Baffour |
+| 6 | 11 | Alumni (11) | Amber Wheeler, Betsy Moore, Brooke Dawson, Christina Scudiero, Colleen Dunn, Kathryn Hale, Lori Warren-Ream, Marnie Tootill-Mortenson |
+| 7 | 9 | Students (8), Alumni (1) | Brittany Beall, Catherine Page, Erin Lafferty, Haley Gardner, Megan Enright, Paige Lind, Savannah Branch, Stephanie Nasou |
+| 8 | 8 | Alumni (6), Administrators (1), Students (1) | Chelsea Young, Ali Peteranecz, Carole Heine, Alison Peteranecz, Carol Heine, Eric Brown, Erick Sovich, Nathan Temple |
 
 ## Data Notes
 

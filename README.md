@@ -208,3 +208,11 @@ Current limitations:
 - social network metrics are public co-mention and visibility measures, not claims about private relationships or influence
 - GitHub Actions automation is implemented, but the scheduled data outputs still depend on the current heuristic extractor quality
 - the GitHub Pages site is only as fresh as the latest committed `data/summary/` artifacts
+
+## Recurring role review
+
+Run `python -m hood_pipeline.role_review` to preview unresolved names. The daily GitHub Actions job runs `python -m hood_pipeline.role_review --apply --refresh-directory` after collection. It checks exact names against the public Hood directory, stored profile headlines and article text. Directory lookups fall back to dated local records. Only people still marked `person` are eligible. Original article mentions are preserved.
+
+The rules interpret class years relative to the article date. An earlier student profile can be followed by a later alumni profile. Ambiguous cases remain open. Individual historical decisions in `src/hood_pipeline/infrastructure/extraction/reviewed_roles.json` require a matching article URL and name in its text. Role labels describe reported affiliations and do not verify current employment or graduation.
+
+The command records decisions in SQLite, writes `data/summary/role-review.json`, and rebuilds the network when roles change. Pages renders the audit at `roles.html`. The daily workflow also supports manual runs.

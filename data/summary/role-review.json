@@ -1,0 +1,2450 @@
+[
+  {
+    "name": "Chandler Rouse",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.hood.edu/news/blazer-student-athletes-tallied-30-awards-hood-college-honors-convocation-ceremony",
+    "method": "Needs review",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Constanza Camargo",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.hood.edu/discover/stories/3mt-winner-spotlight-yonne-nasimiyu",
+    "method": "Needs review",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ziegler Foley",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
+    "method": "Needs review",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Aaron Vetter",
+    "role": "guest",
+    "reason": "Executive director of City Youth Matrix",
+    "url": "https://www.hood.edu/discover/stories/public-relations-class-partners-city-youth-matrix",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Aba Blankson",
+    "role": "alumni",
+    "reason": "Inferred from class of 1999 and story date 2022-05-16",
+    "url": "https://www.hood.edu/news/hood-colleges-125th-annual-commencement-ceremony-be-held-saturday-may-21",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Abisola Abolude",
+    "role": "alumni",
+    "reason": "Inferred from class of 2009 and story date 2015-11-09",
+    "url": "https://www.hood.edu/news/hood-hosts-high-school-girls-day-math-exploration",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ace Williams",
+    "role": "student",
+    "reason": "Inferred from class of 2024 and story date 2024-01-22",
+    "url": "https://www.hood.edu/discover/stories/hood-students-attend-osgood-professional-development-program",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ahmed Salem",
+    "role": "faculty",
+    "reason": "Associate Professor of Computer Science and Information Technology (directory snapshot 2026-04-29)",
+    "url": "https://www.hood.edu/academics/faculty/ahmed-salem",
+    "method": "Directory",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alan Imhoff",
+    "role": "alumni",
+    "reason": "Inferred from class of 1989 and story date 2023-05-26",
+    "url": "https://www.hood.edu/discover/stories/class-2023-profile",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alex Marinelli",
+    "role": "student",
+    "reason": "Named as a student in a Hood program",
+    "url": "https://www.hood.edu/discover/stories/3mt-winner-spotlight-alex-marinelli",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alexis Cole",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ali Imhoff",
+    "role": "staff",
+    "reason": "Associate director of admission",
+    "url": "https://www.hood.edu/discover/stories/class-2023-profile",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ali Peteranecz",
+    "role": "alumni",
+    "reason": "Inferred from class of 2006 and story date 2019-04-08",
+    "url": "https://www.hood.edu/discover/stories/after-pitch-mod-nutrition",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alicia Cruz",
+    "role": "alumni",
+    "reason": "Inferred from class of 1997 and story date 2024-02-07",
+    "url": "https://www.hood.edu/discover/stories/carving-out-life-wellness",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alison Rattray",
+    "role": "student",
+    "reason": "Hood profile · Spotlight on Bioinformatics Graduate Student | Alison Rattray",
+    "url": "https://www.hood.edu/discover/stories/spotlight-bioinformatics-graduate-student-alison-rattray",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alison Schuetz",
+    "role": "alumni",
+    "reason": "Hood alumnae mathematics career panel",
+    "url": "https://www.hood.edu/news/hood-hosts-high-school-girls-day-math-exploration",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alli House",
+    "role": "student-athlete",
+    "reason": "Midfielder on the Hood women's soccer team",
+    "url": "https://www.hood.edu/discover/stories/womens-soccer-travel-abroad",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Allia Farzand",
+    "role": "alumni",
+    "reason": "Inferred from class of 2024 and story date 2026-09-22",
+    "url": "https://www.hood.edu/discover/stories/rev-beth-omalley-receives-touching-lives-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ally Fachler",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-06-27",
+    "url": "https://www.hood.edu/discover/stories/trip-spain-learn-about-spanish-civil-war",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Allyson Golightly",
+    "role": "student",
+    "reason": "Graduate student profile",
+    "url": "https://www.hood.edu/discover/stories/2019-charles-e-tressler-distinguished-teacher-award",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Amanda Smith",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/amanda-smith-24-marcom-intern-designs-hood-t-shirt",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Amanda Tapscott",
+    "role": "student",
+    "reason": "Hood profile · ALTY Student Spotlight | Amanda Tapscott",
+    "url": "https://www.hood.edu/discover/stories/alty-student-spotlight-amanda-tapscott",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Amber Wheeler",
+    "role": "alumni",
+    "reason": "Inferred from class of 2013 and story date 2025-05-13",
+    "url": "https://www.hood.edu/news/hood-alumna-alonna-soward-19-ms24-named-2025-fcps-teacher-year",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Amy Gottfried",
+    "role": "faculty",
+    "reason": "Professor of English",
+    "url": "https://www.hood.edu/discover/stories/what-read-now",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anderson Comer",
+    "role": "alumni",
+    "reason": "Inferred from class of 1977 and story date 2020-10-12",
+    "url": "https://www.hood.edu/discover/stories/elizabeth-liz-anderson-comer-77",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Andrea Trio",
+    "role": "alumni",
+    "reason": "Inferred from class of 2014 and story date 2023-03-21",
+    "url": "https://www.hood.edu/discover/stories/standouts-hood-magazine-spring-23",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Angela Gronenborn",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Angie Acampora",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-05-06",
+    "url": "https://www.hood.edu/discover/stories/honors-102-field-trip-freshwater-institute",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ann Stutes",
+    "role": "staff",
+    "reason": "Assistant director of institutional assessment",
+    "url": "https://theblueandgrey.com/index.php/2026/11/02/bbq-tech-and-bk-juices-feed-hood-students/",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anna Hubbard",
+    "role": "student",
+    "reason": "Inferred from class of 2024 and story date 2024-01-29",
+    "url": "https://www.hood.edu/discover/stories/anna-hubbard-24-nursing-internship-kline-hospice-house",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anne Davis",
+    "role": "faculty",
+    "reason": "Hood profile · Graduate Faculty Focus | Anne Davis",
+    "url": "https://www.hood.edu/discover/stories/graduate-faculty-focus-anne-davis",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anne Lessard",
+    "role": "alumni",
+    "reason": "Inferred from class of 2017 and story date 2019-06-07",
+    "url": "https://www.hood.edu/discover/stories/professor-shannon-kundeys-lab-studies-salamander-cognition",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anne Scott",
+    "role": "faculty",
+    "reason": "History professor identified in the story as Terry Anne Scott",
+    "url": "https://www.hood.edu/discover/stories/if-you-dont-tell-people-theyll-never-know-conversation-terry-anne-scott-phd",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anne Simonsen",
+    "role": "faculty",
+    "reason": "Retired Hood faculty member",
+    "url": "https://www.hood.edu/news/retired-faculty-establish-inclusion-scholarship",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Anoushka Kondoj",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Anoushka Kondoj",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-anoushka-kondoj",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Arthur Claybon",
+    "role": "alumni",
+    "reason": "Social work alumni panel",
+    "url": "https://www.hood.edu/discover/stories/hood-alumni-among-social-work-panel",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Arundhati Naikavde",
+    "role": "student",
+    "reason": "Hood profile · Spotlight on International Graduate Student | Arundhati Naikavde",
+    "url": "https://www.hood.edu/discover/stories/spotlight-international-graduate-student-arundhati-naikavde",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ashlee Rowles",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ashley Park-Brouse",
+    "role": "alumni",
+    "reason": "Inferred from class of 2015 and story date 2019-06-11",
+    "url": "https://www.hood.edu/discover/stories/alumna-ashley-park-brouse-wins-teaching-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ashly Sargent",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Athena Richardson",
+    "role": "alumni",
+    "reason": "Inferred from class of 2013 and story date 2021-02-08",
+    "url": "https://www.hood.edu/discover/stories/athena-richardson-13",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Aubrey Lynch",
+    "role": "alumni",
+    "reason": "Inferred from class of 2013 and story date 2026-02-19",
+    "url": "https://www.hood.edu/news/13-hood-college-alumni-nominated-2026-fcps-teacher-year-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Autumn Resnick",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Bahador Bemani",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-practices",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Bob Kozak",
+    "role": "guest",
+    "reason": "President of Atlantic Biomass",
+    "url": "https://www.hood.edu/news/hood-helps-renewable-biofuels",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brad Cadinale",
+    "role": "guest",
+    "reason": "Penn State department head mentioned in an alumni interview",
+    "url": "https://www.hood.edu/discover/stories/graduate-alumni-highlight-caroline-benfer",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brian Burtner",
+    "role": "student",
+    "reason": "Mathematics conference student competitor",
+    "url": "https://www.hood.edu/discover/stories/hood-cohosts-mathematics-conference",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brielle Rozmus",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brittany Beall",
+    "role": "alumni",
+    "reason": "Inferred from class of 2015 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brittany Spoor",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Focus | Brittany Spoor",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-focus-brittany-spoor",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brittni Souder",
+    "role": "alumni",
+    "reason": "Former Hood soccer player identified as an alumna",
+    "url": "https://www.hood.edu/discover/stories/hood-soccer-alumni-blazing-trail-female-brain-injury-and-concussion-education-and-awareness",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brooke Winn",
+    "role": "staff",
+    "reason": "Named among new professional staff in the hiring announcement",
+    "url": "https://www.hood.edu/news/new-hires-across-several-administrative-offices",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brooks Anderson",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Brynn Madore",
+    "role": "student",
+    "reason": "Inferred from class of 2023 and story date 2023-02-09",
+    "url": "https://www.hood.edu/discover/stories/pergola-politics",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caitlyn-Jean Ward",
+    "role": "alumni",
+    "reason": "Inferred from class of 2018 and story date 2023-10-23",
+    "url": "https://www.hood.edu/discover/stories/meet-caitlyn-jean",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Cameron Cook",
+    "role": "alumni",
+    "reason": "Inferred from class of 2014 and story date 2022-02-22",
+    "url": "https://www.hood.edu/discover/stories/twinning-twos-day",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Carey Wright",
+    "role": "guest",
+    "reason": "Maryland superintendent speaking at the Teachers of Promise event",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Carla Hayden",
+    "role": "guest",
+    "reason": "Commencement speaker",
+    "url": "https://www.hood.edu/news/carla-hayden-announced-commencement-speaker",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Carole Heine",
+    "role": "alumni",
+    "reason": "Inferred from class of 1984 and story date 2019-04-08",
+    "url": "https://www.hood.edu/discover/stories/after-pitch-mod-nutrition",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caroline Benfer",
+    "role": "alumni",
+    "reason": "Hood profile · Graduate Alumni Highlight | Caroline Benfer",
+    "url": "https://www.hood.edu/discover/stories/graduate-alumni-highlight-caroline-benfer",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caroline Jeranek",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caroline Narvaez",
+    "role": "student",
+    "reason": "Inferred from class of 2023 and story date 2023-02-28",
+    "url": "https://www.hood.edu/discover/stories/independent-higher-education-day-2023",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Catherine Jenkins",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Catherine Page",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caylee Scheaffer",
+    "role": "student",
+    "reason": "Inferred from class of 2025 and story date 2023-08-11",
+    "url": "https://www.hood.edu/discover/stories/hood-students-attend-foreign-policy-symposium",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caylee Sheaffer",
+    "role": "student",
+    "reason": "Inferred from class of 2025 and story date 2023-02-28",
+    "url": "https://www.hood.edu/discover/stories/independent-higher-education-day-2023",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Caylee Winpigler",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Chelsey Adedoyin",
+    "role": "student",
+    "reason": "Undergraduate Chair of the Board Scholar",
+    "url": "https://www.hood.edu/discover/stories/hoods-first-chair-board-scholars",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Cherian Thomas",
+    "role": "alumni",
+    "reason": "Commencement speaker and Hood graduate, class of 2012",
+    "url": "https://www.hood.edu/discover/stories/cherian-thomas-commencement-address-transcript",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Cherilyn Widell",
+    "role": "alumni",
+    "reason": "Previous Fulbright scholar with a Hood class year",
+    "url": "https://www.hood.edu/discover/stories/senior-awarded-fulbright-grant",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Cheryl Arrowsmith",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Christina Scudiero",
+    "role": "alumni",
+    "reason": "Inferred from class of 2004 and story date 2025-05-13",
+    "url": "https://www.hood.edu/news/hood-alumna-alonna-soward-19-ms24-named-2025-fcps-teacher-year",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Christine Traini",
+    "role": "staff",
+    "reason": "Director of Human Resources",
+    "url": "https://www.hood.edu/news/hood-college-names-director-human-resources",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Christopher Burch",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Christopher Burch",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-christopher-burch",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Claudia Kemmet-Cooper",
+    "role": "alumni",
+    "reason": "Inferred from class of 1995 and story date 2022-04-18",
+    "url": "https://www.hood.edu/discover/stories/serving-sustainability",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Codi West",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2018-06-21",
+    "url": "https://www.hood.edu/news/usda-grants-hood-100000-biofuels-project",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Colleen Bernard",
+    "role": "guest",
+    "reason": "Curriculum specialist at Frederick County Public Schools",
+    "url": "https://www.hood.edu/discover/stories/graduate-alumni-spotlight-kate-ehrlich-ma10",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Colleen Dunn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2003 and story date 2025-05-13",
+    "url": "https://www.hood.edu/news/hood-alumna-alonna-soward-19-ms24-named-2025-fcps-teacher-year",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Colleen Slaton",
+    "role": "alumni",
+    "reason": "Former Hood soccer player identified as an alumna",
+    "url": "https://www.hood.edu/discover/stories/hood-soccer-alumni-blazing-trail-female-brain-injury-and-concussion-education-and-awareness",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Colton Barkefelt",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Crystal Griner",
+    "role": "alumni",
+    "reason": "Inferred from class of 2006 and story date 2017-09-19",
+    "url": "https://www.hood.edu/news/hood-college-announces-new-presidents-medal",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Curtis Rogers",
+    "role": "alumni",
+    "reason": "Inferred from class of 2017 and story date 2019-03-11",
+    "url": "https://www.hood.edu/discover/stories/buzz-about-bees",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Cynthia Newby",
+    "role": "alumni",
+    "reason": "Inferred from class of 1967 and story date 2023-12-04",
+    "url": "https://www.hood.edu/discover/stories/increasing-student-scholarships",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Dan Filer",
+    "role": "guest",
+    "reason": "Research coordinator for the Chesapeake Watershed partnership",
+    "url": "https://www.hood.edu/news/hood-partners-chesapeake-watershed",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Dana Laforce",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2019-03-14",
+    "url": "https://www.hood.edu/discover/stories/depth-presentations-show-students-real-world-psychology-cases",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Dana Meeker",
+    "role": "alumni",
+    "reason": "Inferred from class of 1979 and story date 2026-08-13",
+    "url": "https://www.hood.edu/discover/stories/strasbourg-love",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Danny Castillo",
+    "role": "staff",
+    "reason": "Admission counselor",
+    "url": "https://www.hood.edu/discover/stories/faculty-and-staff-spotlight-national-first-generation-college-celebration",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Darian Little",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Darian Little",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-darian-little",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Darroch Coggins",
+    "role": "alumni",
+    "reason": "Inferred from class of 1981 and story date 2023-03-21",
+    "url": "https://www.hood.edu/discover/stories/giving-gift-travel-hood-magazine-spring-23",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Derrick Kuhn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2011 and story date 2026-07-07",
+    "url": "https://www.hood.edu/discover/stories/sharing-power-little-free-libraries-katrina-kuhn-12",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Diane Beers",
+    "role": "alumni",
+    "reason": "Inferred from class of 1988 and story date 2023-08-09",
+    "url": "https://www.hood.edu/discover/stories/fusion-passions",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Diane Lidke",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Doug Pittsnogle",
+    "role": "alumni",
+    "reason": "Inferred from class of 1996 and story date 2026-08-13",
+    "url": "https://www.hood.edu/discover/stories/strasbourg-love",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Eckart Bindewald",
+    "role": "faculty",
+    "reason": "Named by a Hood student as a course instructor",
+    "url": "https://www.hood.edu/discover/stories/spotlight-bioinformatics-graduate-student-conor-jenkins",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Eikaiva Boyer",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/hood-alums-donate-regalia-class-2022",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Elaine Coates",
+    "role": "alumni",
+    "reason": "Inferred from class of 2021 and story date 2022-04-18",
+    "url": "https://www.hood.edu/discover/stories/finding-myself-appalachian-trail",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Elaine Hubert",
+    "role": "alumni",
+    "reason": "Inferred from class of 1970 and story date 2026-08-13",
+    "url": "https://www.hood.edu/discover/stories/strasbourg-love",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Elena Zinaich",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Emily Kreisler",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Emily Shreiner",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/teachers-promise-2026",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Emily Webb",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Emma Jozwiak",
+    "role": "alumni",
+    "reason": "Inferred from class of 2023 and story date 2026-02-19",
+    "url": "https://www.hood.edu/news/13-hood-college-alumni-nominated-2026-fcps-teacher-year-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Emmanuel Mensah",
+    "role": "student",
+    "reason": "Management information systems student",
+    "url": "https://www.hood.edu/news/data-driven-frederick-receives-outstanding-community-impact-award",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Eric Stahlberg",
+    "role": "guest",
+    "reason": "Frederick National Laboratory director",
+    "url": "https://www.hood.edu/news/artificial-intelligence-cancer-research-and-clinical-care-turning-promise-reality-hood-college",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Erica Corell",
+    "role": "student",
+    "reason": "Student biology researcher",
+    "url": "https://www.hood.edu/discover/stories/elisha-kabongo-27-student-faculty-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Erica Correll",
+    "role": "student",
+    "reason": "Student biology researcher",
+    "url": "https://www.hood.edu/discover/stories/student-faculty-research-turns-soybeans-commercial-products",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Erin Doolittle",
+    "role": "alumni",
+    "reason": "Inferred from class of 2003 and story date 2014-10-24",
+    "url": "https://www.hood.edu/news/recent-alumni-provide-career-advice-students",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Erin Lafferty",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Erin Leyh",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ernesto Gonzalez",
+    "role": "student",
+    "reason": "Hood profile · Military Graduate Student Focus | Ernesto Gonzalez",
+    "url": "https://www.hood.edu/discover/stories/military-graduate-student-focus-ernesto-gonzalez",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Eryk Nice",
+    "role": "guest",
+    "reason": "Family member quoted about the ceramics scholarship",
+    "url": "https://www.hood.edu/news/retired-professor-wins-award-scholarship-established-her-name",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Faith Harrison",
+    "role": "student",
+    "reason": "Inferred from class of 2027 and story date 2026-11-23",
+    "url": "https://www.hood.edu/discover/stories/faith-harrison-27-completes-hq-fellowship",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Faith Naill",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Gabi Dolan",
+    "role": "student",
+    "reason": "Inferred from class of 2024 and story date 2021-10-25",
+    "url": "https://www.hood.edu/news/mascup-program-allows-students-earn-cdc-certification-while-fighting-covid-19",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Gavin Pollard",
+    "role": "student",
+    "reason": "Inferred from class of 2024 and story date 2023-11-21",
+    "url": "https://www.hood.edu/discover/stories/eat-blazer-gavin-pollard-24",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Grace Weaver",
+    "role": "student",
+    "reason": "Undergraduate internship profile",
+    "url": "https://www.hood.edu/discover/stories/grace-weaver-21-lands-disney-internship",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Haley Gardner",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Haley Velez",
+    "role": "student",
+    "reason": "Inferred from class of 2023 and story date 2023-02-09",
+    "url": "https://www.hood.edu/discover/stories/pergola-politics",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Hannah Murchake",
+    "role": "alumni",
+    "reason": "Inferred from class of 2021 and story date 2024-06-12",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-hanna-murchake-ms21",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Hao Wu",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Haroun Hallack",
+    "role": "staff",
+    "reason": "Frederick Food Security Network Manager",
+    "url": "https://www.hood.edu/academics/faculty/haroun-hallack",
+    "method": "Directory",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Hayden Myers",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Heather Mathews",
+    "role": "alumni",
+    "reason": "Previous Fulbright scholar with a Hood class year",
+    "url": "https://www.hood.edu/discover/stories/senior-awarded-fulbright-grant",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Heather Taylor",
+    "role": "alumni",
+    "reason": "Inferred from class of 1990 and story date 2026-12-08",
+    "url": "https://www.hood.edu/discover/stories/learning-be-human",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Helen Piwnica-Worms",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Hiba Usmani",
+    "role": "student",
+    "reason": "Undergraduate Chair of the Board Scholar",
+    "url": "https://www.hood.edu/discover/stories/hiba-usmani-22-chair-board-scholar",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Hiram Larew",
+    "role": "guest",
+    "reason": "Invited Hood speaker",
+    "url": "https://www.hood.edu/news/woodrow-wilson-visiting-fellow-spend-week-hood",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "India Dennis",
+    "role": "staff",
+    "reason": "Admission counselor",
+    "url": "https://www.hood.edu/discover/stories/faculty-and-staff-spotlight-national-first-generation-college-celebration",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Isabel Malizia",
+    "role": "student",
+    "reason": "Inferred from class of 2023 and story date 2022-10-31",
+    "url": "https://www.hood.edu/discover/stories/everything-political",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Isabella Peroni",
+    "role": "alumni",
+    "reason": "Inferred from class of 2020 and story date 2026-05-15",
+    "url": "https://www.hood.edu/discover/stories/first-creative-writing-mfa-cohort-celebrates-graduation",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Isaiah Crabbe",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-12-06",
+    "url": "https://www.hood.edu/discover/stories/frederick-food-security-network-celebrates-2019-accomplishments",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jack Patterson",
+    "role": "alumni",
+    "reason": "Inferred from class of 2025 and story date 2026-12-04",
+    "url": "https://www.hood.edu/discover/stories/pre-professional-preparation-medical-school",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jack Wilder",
+    "role": "alumni",
+    "reason": "Inferred from class of 2022 and story date 2023-02-09",
+    "url": "https://www.hood.edu/discover/stories/hood-work-network-story",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jake Howell",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/jake-howell-21-baseball-meets-computer-science",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "James Baker",
+    "role": "alumni",
+    "reason": "Inferred from class of 2015 and story date 2019-03-12",
+    "url": "https://www.hood.edu/discover/stories/making-impact-place-he-calls-home",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "James Khoury",
+    "role": "alumni",
+    "reason": "Inferred from class of 2015 and story date 2020-12-14",
+    "url": "https://www.hood.edu/news/english-scholarship-named-honor-former-hood-student-struck-drunk-driver",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jarrod Burks",
+    "role": "guest",
+    "reason": "Archaeology project contributor",
+    "url": "https://www.hood.edu/discover/stories/neither-gone-nor-forgotten",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jasmine Shortridge",
+    "role": "alumni",
+    "reason": "Social work alumni panel",
+    "url": "https://www.hood.edu/discover/stories/hood-alumni-among-social-work-panel",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jason Kozak",
+    "role": "faculty",
+    "reason": "Hood profile · Faculty Spotlight | Prof. Jason Kozak, MBA Program",
+    "url": "https://www.hood.edu/discover/stories/faculty-spotlight-prof-jason-kozak-mba-program",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jeff Fleming",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/jeff-fleming-24-elementaryspecial-education",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jena Pinkard",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/graduate-alumni-spotlight-jena-pinkard-and-rena-arnon",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jenelle Catalina",
+    "role": "student",
+    "reason": "Hood profile · Military Graduate Student Focus | Jenelle Catalina",
+    "url": "https://www.hood.edu/discover/stories/military-graduate-student-focus-jenelle-catalina",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jennifer Lacko",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2018-04-06",
+    "url": "https://www.hood.edu/news/students-win-awards-maryland-collegiate-honors-conference",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jennifer Slick",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2018-05-02",
+    "url": "https://www.hood.edu/news/helping-locally-and-florida-through-alternative-spring-break",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jennifer Whitmore",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-focus-jennifer-whitmore",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jessica Fitzwater",
+    "role": "alumni",
+    "reason": "Inferred from class of 2010 and story date 2023-07-07",
+    "url": "https://www.hood.edu/news/hood-college-frederick-county-government-renew-commitment-tuition-discount-program",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jim Bauckman",
+    "role": "guest",
+    "reason": "Brewers Association summit organizer",
+    "url": "https://www.hood.edu/discover/stories/brewers-association-maryland-summit-campus",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Joanne Ivancic",
+    "role": "guest",
+    "reason": "Executive director of Advanced Biofuels",
+    "url": "https://www.hood.edu/news/hood-helps-renewable-biofuels",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jocelyn Dunnavant",
+    "role": "alumni",
+    "reason": "Inferred from class of 2005 and story date 2026-12-08",
+    "url": "https://www.hood.edu/discover/stories/learning-be-human",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Joe Gray",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Johanna Neuman",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/johanna-neuman-discuss-womens-suffrage",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Johannes Urpelainen",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/climate-change-and-global-order",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "John-Paul Denson",
+    "role": "alumni",
+    "reason": "Hood graduate at Leidos Biomedical",
+    "url": "https://www.hood.edu/discover/stories/alumni-leidos-biomedical",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Johnathan Dunn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2022 and story date 2024-05-07",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jordan Hahn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2019 and story date 2021-04-27",
+    "url": "https://www.hood.edu/discover/stories/hood-million-hearts-high-impact-practice-impacting-local-public-heath",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jordan Reed-Estes",
+    "role": "student",
+    "reason": "Undergraduate internship profile",
+    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jordyn Curtis",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2018-04-20",
+    "url": "https://www.hood.edu/news/hood-traditions-liberation",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jorge Rodriguez",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Jorge Rodriguez",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-jorge-rodriguez",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Joseph Morrissette",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/graduate-alum-focus-joe-morrissette",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Judith Apshago",
+    "role": "alumni",
+    "reason": "Inferred from class of 1993 and story date 2019-05-09",
+    "url": "https://www.hood.edu/discover/stories/judith-apshago-93-wins-cio-orbie-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Judy Messina",
+    "role": "alumni",
+    "reason": "Inferred from class of 1966 and story date 2021-10-28",
+    "url": "https://www.hood.edu/news/hood-college-dedicates-gifted-portrait-legendary-george-b-delaplaine-jr",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Julee Wells",
+    "role": "student",
+    "reason": "First graduating cohort of the public health program",
+    "url": "https://www.hood.edu/discover/stories/future-public-health",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kai Hagen",
+    "role": "guest",
+    "reason": "Executive director of Envision Frederick County",
+    "url": "https://www.hood.edu/news/democratic-candidate-forum",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kara Poole",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Karen Hoffman",
+    "role": "faculty",
+    "reason": "Professor of Philosophy",
+    "url": "https://www.hood.edu/academics/faculty/karen-hoffman",
+    "method": "Directory",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Karen Klisch",
+    "role": "faculty",
+    "reason": "Retired Hood faculty member",
+    "url": "https://www.hood.edu/news/retired-faculty-establish-inclusion-scholarship",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Karla Aleman",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/2024-teachers-promise",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Katelyn Horn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2011 and story date 2024-08-01",
+    "url": "https://www.hood.edu/discover/stories/parks-protector-katelyn-horn-11",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Katelyn Long",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kathleen Weslock",
+    "role": "alumni",
+    "reason": "Inferred from class of 1977 and story date 2018-11-01",
+    "url": "https://www.hood.edu/news/eight-trustees-appointed-hood-college-board",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Katrina Fauss",
+    "role": "alumni",
+    "reason": "Inferred from class of 2001 and story date 2024-08-01",
+    "url": "https://www.hood.edu/discover/stories/wonder-maker-katrina-fauss-01",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Katrina Kuhn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2012 and story date 2026-07-07",
+    "url": "https://www.hood.edu/discover/stories/sharing-power-little-free-libraries-katrina-kuhn-12",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kayla Knott",
+    "role": "staff",
+    "reason": "Named among new professional staff in the hiring announcement",
+    "url": "https://www.hood.edu/news/new-hires-across-several-administrative-offices",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Keir Hudson",
+    "role": "student",
+    "reason": "Inferred from class of 2020 and story date 2018-04-06",
+    "url": "https://www.hood.edu/news/students-win-awards-maryland-collegiate-honors-conference",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Keith Yamamoto",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/hood-host-keith-yamamoto-phd-keynote-speaker-frederick-national-laboratory-scientific-symposium",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kelsey Decker",
+    "role": "student",
+    "reason": "Inferred from class of 2018 and story date 2018-04-06",
+    "url": "https://www.hood.edu/news/students-win-awards-maryland-collegiate-honors-conference",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kevin Atticks",
+    "role": "guest",
+    "reason": "Executive director of the Brewers Association of Maryland",
+    "url": "https://www.hood.edu/discover/stories/brewers-association-maryland-summit-campus",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kimba Green",
+    "role": "guest",
+    "reason": "County commission representative",
+    "url": "https://www.hood.edu/news/maura-page-wins-unsung-hero-award",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kyle Bulgarelli",
+    "role": "student",
+    "reason": "Inferred from class of 2018 and story date 2018-04-06",
+    "url": "https://www.hood.edu/news/students-win-awards-maryland-collegiate-honors-conference",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Kylie Mohr",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/teachers-promise-2026",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Laila Nielson",
+    "role": "student",
+    "reason": "Alternative break student participant",
+    "url": "https://www.hood.edu/news/helping-locally-and-florida-through-alternative-spring-break",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Larry Stewart",
+    "role": "student",
+    "reason": "Outstanding Student award recipient",
+    "url": "https://www.hood.edu/discover/stories/spotlight-larry-stewart-ms-computer-science-19",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Laura Brosch",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/leader-human-research-ethics-give-talk-campus",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Laura Jones",
+    "role": "faculty",
+    "reason": "Hood profile · Faculty Spotlight | Laura Jones, Ph.D., School Counseling",
+    "url": "https://www.hood.edu/discover/stories/faculty-spotlight-laura-jones-phd-school-counseling",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Lidia Fuentes",
+    "role": "alumni",
+    "reason": "Inferred from class of 2019 and story date 2023-03-03",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-focus-colab-scholars",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Lisa Kuder",
+    "role": "alumni",
+    "reason": "Inferred from class of 2014 and story date 2019-03-11",
+    "url": "https://www.hood.edu/discover/stories/buzz-about-bees",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Logan Bennett",
+    "role": "alumni",
+    "reason": "Inferred from class of 2017 and story date 2026-11-09",
+    "url": "https://www.hood.edu/news/hood-college-board-trustees-welcomes-new-members",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Lucelia Justiniano",
+    "role": "alumni",
+    "reason": "Inferred from class of 2008 and story date 2026-05-07",
+    "url": "https://www.hood.edu/discover/stories/lucelia-justiniano-08-local-law-advocacy-and-mentorship",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Madison Knight",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/teachers-promise-2026",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Maggie Miller",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/teachers-promise-2026",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Maimouna Diouf",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/maimouna-diouf-26-innovation-challenge",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Manika Panwar",
+    "role": "alumni",
+    "reason": "Inferred from class of 2018 and story date 2019-06-07",
+    "url": "https://www.hood.edu/discover/stories/professor-shannon-kundeys-lab-studies-salamander-cognition",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Marcella Genz",
+    "role": "staff",
+    "reason": "Hood librarian",
+    "url": "https://www.hood.edu/discover/stories/doctoral-student-focus-cdr-youssef-aboul-enein-usn-dol-0",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Marhaennia English",
+    "role": "student",
+    "reason": "Undergraduate internship profile",
+    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Marissa Wegfahrt",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Marissa Wegfahrt",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-marissa-wegfahrt",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Mark Jafari",
+    "role": "guest",
+    "reason": "President of the United Democrats of Frederick",
+    "url": "https://www.hood.edu/news/gubernatorial-forum",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Marlene Spriggs",
+    "role": "alumni",
+    "reason": "Inferred from class of 1969 and story date 2021-02-08",
+    "url": "https://www.hood.edu/news/hood-college-political-science-department-host-roots-and-fruits-civil-rights-movement-voices-alabama",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Marlene Young",
+    "role": "alumni",
+    "reason": "Hood class of 1976, trustee",
+    "url": "https://www.hood.edu/discover/stories/data-driven-frederick-open-business",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Marnie Tootill-Mortenson",
+    "role": "alumni",
+    "reason": "Inferred from class of 2006 and story date 2025-05-13",
+    "url": "https://www.hood.edu/news/hood-alumna-alonna-soward-19-ms24-named-2025-fcps-teacher-year",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Mary Hoagland",
+    "role": "guest",
+    "reason": "YMCA health and wellness staff",
+    "url": "https://www.hood.edu/discover/stories/hood-million-hearts-high-impact-practice-impacting-local-public-heath",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Mary Pfister",
+    "role": "guest",
+    "reason": "Commissioned portrait artist",
+    "url": "https://www.hood.edu/news/hood-college-dedicates-gifted-portrait-legendary-george-b-delaplaine-jr",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Matthew Brem",
+    "role": "student",
+    "reason": "Mathematics conference student competitor",
+    "url": "https://www.hood.edu/discover/stories/hood-cohosts-mathematics-conference",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Maura Page",
+    "role": "staff",
+    "reason": "Employer relations manager",
+    "url": "https://www.hood.edu/discover/stories/faculty-and-staff-spotlight-national-first-generation-college-celebration",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Max Rajaobelina-Phipps",
+    "role": "student",
+    "reason": "Inferred from class of 2026 and story date 2023-02-28",
+    "url": "https://www.hood.edu/discover/stories/independent-higher-education-day-2023",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Meg Timmons",
+    "role": "staff",
+    "reason": "Named Hood staff position",
+    "url": "https://www.hood.edu/news/hood-college-receives-gold-award-wellness-work",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Megan Alfonso",
+    "role": "student",
+    "reason": "Student conference organizer or participant",
+    "url": "https://www.hood.edu/discover/stories/franciscan-conference-washington-dc",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Megan Enright",
+    "role": "student",
+    "reason": "Inferred from class of 2020 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Megan Tooker",
+    "role": "alumni",
+    "reason": "Inferred from class of 2008 and story date 2020-10-30",
+    "url": "https://www.hood.edu/discover/stories/megan-tooker-08",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Melina Stevanovic",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Melina Stevanovic",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-melina-stevanovic",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Melissa Lasko",
+    "role": "alumni",
+    "reason": "Inferred from class of 2014 and story date 2025-05-13",
+    "url": "https://www.hood.edu/news/hood-alumna-alonna-soward-19-ms24-named-2025-fcps-teacher-year",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Meredith Yeager",
+    "role": "faculty",
+    "reason": "Assistant Professor of Biology",
+    "url": "https://www.hood.edu/academics/faculty/meredith-yeager",
+    "method": "Directory",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Michael Wallace",
+    "role": "student-athlete",
+    "reason": "Graduate athlete on the men's basketball team",
+    "url": "https://www.hood.edu/discover/stories/graduate-athlete-focus-michael-wallace",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Michel Lavarn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2015 and story date 2019-03-11",
+    "url": "https://www.hood.edu/discover/stories/buzz-about-bees",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Michelle Gordon",
+    "role": "alumni",
+    "reason": "Earned a Bachelor of Science from Hood",
+    "url": "https://radiofreehubcity.com/2022/10/28/washington-county-commissioners-appoint-new-cfo/",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Michelle Shedd",
+    "role": "alumni",
+    "reason": "Inferred from class of 2018 and story date 2019-03-11",
+    "url": "https://www.hood.edu/discover/stories/buzz-about-bees",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Miranda Darby",
+    "role": "faculty",
+    "reason": "Assistant Professor of Bioinformatics (directory snapshot 2026-04-29)",
+    "url": "https://www.hood.edu/academics/faculty/miranda-darby",
+    "method": "Directory",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Mohammed Alyami",
+    "role": "student",
+    "reason": "Graduate student profile",
+    "url": "https://www.hood.edu/discover/stories/spotlight-graduate-arabic-language-teaching-assistant-mohammed-alyami",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nadia Hani",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nancy Baggett",
+    "role": "alumni",
+    "reason": "Inferred from class of 1965 and story date 2023-08-03",
+    "url": "https://www.hood.edu/discover/stories/food-writing-her-bread-and-butter",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Natalie Kolosieke",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-05-10",
+    "url": "https://www.hood.edu/discover/stories/hood-cohosts-mathematics-conference",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nathaniel Brown",
+    "role": "guest",
+    "reason": "Counselor educator at Johns Hopkins University",
+    "url": "https://www.hood.edu/discover/stories/graduate-faculty-focus-jen-hartman",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nia English",
+    "role": "alumni",
+    "reason": "Inferred from class of 2021 and story date 2023-03-21",
+    "url": "https://www.hood.edu/discover/stories/world-possibilities-hood-magazine-spring-23",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nick Fisher",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nicole Hoff",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/global-adventures-public-health",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nicole Mason",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/national-scholar-c-nicole-mason-speak-mlk-day",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nik Smith",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2018-11-08",
+    "url": "https://www.hood.edu/news/msl-fall-session-campus",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nikki Bamonti",
+    "role": "staff",
+    "reason": "Director of admission",
+    "url": "https://www.hood.edu/discover/stories/class-2024-profile",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Nikolaus Smith",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Noora Emara",
+    "role": "alumni",
+    "reason": "Inferred from class of 2023 and story date 2026-08-04",
+    "url": "https://www.hood.edu/discover/stories/peace-corps-service-transformative-noora-emara-23",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Olga Dunlap",
+    "role": "student",
+    "reason": "First graduating cohort of the public health program",
+    "url": "https://www.hood.edu/discover/stories/future-public-health",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Olivia Todd",
+    "role": "alumni",
+    "reason": "Inferred from class of 2025 and story date 2026-12-15",
+    "url": "https://www.hood.edu/discover/stories/william-james-lantry-27-maryland-student-legislature",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Olumuyiwa Coker",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Olumuyiwa Coker",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-olumuyiwa-coker",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Omar Aboul-Enein",
+    "role": "alumni",
+    "reason": "Hood profile · Graduate Alumni Spotlight | Omar Aboul-Enein",
+    "url": "https://www.hood.edu/discover/stories/graduate-alumni-spotlight-omar-aboul-enein",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Oney Smith",
+    "role": "faculty",
+    "reason": "Biology department co-chair",
+    "url": "https://www.hood.edu/news/hans-wagner-memorial-achievement-award-established-memory-laboratory-supervisor",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Paige Lind",
+    "role": "student",
+    "reason": "Inferred from class of 2020 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Payton Mills",
+    "role": "alumni",
+    "reason": "Inferred from class of 2019 and story date 2022-03-24",
+    "url": "https://www.hood.edu/discover/stories/hood-where-heart-payton-mills-19",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Peter Cromwell",
+    "role": "guest",
+    "reason": "Georgetown Hill CEO",
+    "url": "https://www.hood.edu/news/lab-school-partners-georgetown-hill-expand-operations",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Pierre Saint-Louis",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2020-06-18",
+    "url": "https://www.hood.edu/news/hood-college-student-awarded-enactus-scholarship",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Pooja Fouji",
+    "role": "student",
+    "reason": "Graduate student profile",
+    "url": "https://www.hood.edu/discover/stories/balancing-graduate-studies-and-motherhood-pooja-fouji-ms-information-technology",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Prashanthi Akuthota",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Prashanthi Akuthota",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-prashanthi-akuthota",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Purnima Bhatt",
+    "role": "faculty",
+    "reason": "Retired Hood faculty member",
+    "url": "https://www.hood.edu/news/african-diaspora-india",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Rachel Bagni",
+    "role": "alumni",
+    "reason": "Inferred from class of 1999 and story date 2019-07-26",
+    "url": "https://www.hood.edu/discover/stories/2019-outstanding-biomedical-science-student-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Rachel Shaw",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/rachel-shaw-24-chair-board-scholar",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Randy Johnson",
+    "role": "faculty",
+    "reason": "Hood profile · Graduate Faculty Spotlight | Randy Johnson, Ph.D.",
+    "url": "https://www.hood.edu/discover/stories/graduate-faculty-spotlight-randy-johnson-phd",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Reem Zietoon",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/reem-zietoon-17-makes-plans-pharmacy-school",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Reena Amin",
+    "role": "alumni",
+    "reason": "Inferred from class of 1996 and story date 2024-10-22",
+    "url": "https://www.hood.edu/discover/stories/look-back-hoods-multicultural-literary-magazine",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Reka Baan",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Rena Arnon",
+    "role": "alumni",
+    "reason": "Alumni profile",
+    "url": "https://www.hood.edu/discover/stories/graduate-alumni-spotlight-jena-pinkard-and-rena-arnon",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Rhiannon Bennett",
+    "role": "student",
+    "reason": "Graduate student profile",
+    "url": "https://www.hood.edu/discover/stories/student-spotlight-rhiannon-bennett-receives-new-counseling-scholarship",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Rick Weldon",
+    "role": "guest",
+    "reason": "Frederick County Chamber president and CEO",
+    "url": "https://www.hood.edu/news/hood-frederick-county-chamber-announce-leadership-frederick-county-partnership",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Riley Smith",
+    "role": "student",
+    "reason": "Inferred from class of 2019 and story date 2018-04-06",
+    "url": "https://www.hood.edu/news/stem-powering-our-future",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Robert Beidler",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Robert Beidler",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-robert-beidler",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Robert Sweet",
+    "role": "faculty",
+    "reason": "Hood profile · Business Faculty Spotlight | Robert Sweet, Ph.D.",
+    "url": "https://www.hood.edu/discover/stories/business-faculty-spotlight-robert-sweet-phd",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Roberto Millar",
+    "role": "alumni",
+    "reason": "Inferred from class of 2016 and story date 2019-06-07",
+    "url": "https://www.hood.edu/discover/stories/professor-shannon-kundeys-lab-studies-salamander-cognition",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ron Ross",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/nist-fellow-ron-ross-speak-cotton-cybersecurity-lecture-series",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Russell Odor",
+    "role": "student-athlete",
+    "reason": "Member of the men's volleyball team",
+    "url": "https://www.hood.edu/news/hood-athletics-raises-6425-free-throw-charity-event-supporting-toys-tots",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Ryan Riesmeyer",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Ryan Riesmeyer",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-ryan-riesmeyer",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Samantha Slick",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight |Samantha Slick",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-samantha-slick",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Sara Swanson",
+    "role": "student",
+    "reason": "First graduating cohort of the public health program",
+    "url": "https://www.hood.edu/discover/stories/future-public-health",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Savannah Branch",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Savannah Hinegardner",
+    "role": "student",
+    "reason": "Inferred from class of 2024 and story date 2023-12-04",
+    "url": "https://www.hood.edu/discover/stories/increasing-student-scholarships",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Selma Zuljevic",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Serena Balassi",
+    "role": "alumni",
+    "reason": "Inferred from class of 2024 and story date 2026-09-22",
+    "url": "https://www.hood.edu/discover/stories/rev-beth-omalley-receives-touching-lives-award",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Shabana Sayed",
+    "role": "student",
+    "reason": "Named as a student in a Hood program",
+    "url": "https://www.hood.edu/discover/stories/graduate-faculty-and-student-focus-frank-vetter-and-shabana-sayed",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Shanzida Siddique",
+    "role": "student",
+    "reason": "Hood profile · Graduate Student Spotlight | Shanzida Siddique",
+    "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-shanzida-siddique",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Shaowei Wu",
+    "role": "staff",
+    "reason": "Director of institutional research",
+    "url": "https://www.hood.edu/news/hood-college-names-director-institutional-research-and-assessment",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Sharia Barksdale",
+    "role": "alumni",
+    "reason": "Inferred from class of 2006 and story date 2021-02-04",
+    "url": "https://www.hood.edu/discover/stories/sharia-barksdale-06",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Shea Jakobowski",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-04-15",
+    "url": "https://www.hood.edu/news/end-year-awards-and-honors",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Shea Jakubowksi",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2018-11-08",
+    "url": "https://www.hood.edu/news/msl-fall-session-campus",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Sierra Ortega",
+    "role": "student",
+    "reason": "Education major at the Teachers of Promise Institute",
+    "url": "https://www.hood.edu/discover/stories/teachers-promise-2026",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Simon Williams",
+    "role": "student",
+    "reason": "Member of the Model UN student delegation",
+    "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Sonia Amir-Bowie",
+    "role": "staff",
+    "reason": "Hood profile · Graduate Staff Spotlight | Sonia Amir-Bowie",
+    "url": "https://www.hood.edu/discover/stories/graduate-staff-spotlight-sonia-amir-bowie",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Sonia Smith",
+    "role": "student",
+    "reason": "Inferred from class of 2023 and story date 2021-10-25",
+    "url": "https://www.hood.edu/news/mascup-program-allows-students-earn-cdc-certification-while-fighting-covid-19",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Sriram Subramaniam",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Stacey Collins",
+    "role": "alumni",
+    "reason": "Inferred from class of 1989 and story date 2022-09-09",
+    "url": "https://www.hood.edu/news/data-driven-frederick-receives-10000-grant-pnc-foundation",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Stephanie Nasou",
+    "role": "student",
+    "reason": "Inferred from class of 2021 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Stephanie Villalobos",
+    "role": "student",
+    "reason": "Inferred from class of 2023 and story date 2022-06-21",
+    "url": "https://www.hood.edu/discover/stories/funding-high-impact-learning-benefits-everyone",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Summer Arrigo-Nelson",
+    "role": "alumni",
+    "reason": "Previous Fulbright scholar with a Hood class year",
+    "url": "https://www.hood.edu/discover/stories/senior-awarded-fulbright-grant",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Susan Audino",
+    "role": "alumni",
+    "reason": "Inferred from class of 1985 and story date 2019-03-11",
+    "url": "https://www.hood.edu/discover/stories/buzz-about-bees",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Susan Edmiston",
+    "role": "alumni",
+    "reason": "Inferred from class of 1987 and story date 2015-08-03",
+    "url": "https://www.hood.edu/news/new-investment-center-opening-soon",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Susan Kolb",
+    "role": "staff",
+    "reason": "Director of athletics",
+    "url": "https://www.hood.edu/news/athletic-director-susan-kolb-named-top-50-under-40",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Susan Whaley",
+    "role": "alumni",
+    "reason": "Inferred from class of 1974 and story date 2023-03-21",
+    "url": "https://www.hood.edu/discover/stories/world-possibilities-hood-magazine-spring-23",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Suzanna Codd",
+    "role": "student",
+    "reason": "Inferred from class of 2024 and story date 2024-04-09",
+    "url": "https://www.hood.edu/discover/stories/suzanna-codd-24-maryland-state-archive-internship",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Taileen Zechman",
+    "role": "student",
+    "reason": "Inferred from class of 2025 and story date 2023-02-28",
+    "url": "https://www.hood.edu/discover/stories/independent-higher-education-day-2023",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Taylor Schaefer",
+    "role": "student",
+    "reason": "Inferred from class of 2022 and story date 2019-03-21",
+    "url": "https://www.hood.edu/discover/stories/key-west-alternative-spring-break-trip-2019",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Teresa Cevallos",
+    "role": "staff",
+    "reason": "Director of wellness",
+    "url": "https://www.hood.edu/news/hood-college-receives-gold-award-wellness-work",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Theresa Alban",
+    "role": "guest",
+    "reason": "Frederick County Public Schools superintendent",
+    "url": "https://www.hood.edu/news/hood-and-fcps-sign-first-neighborhood-partnership-agreement",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Thomas Kleinhanzl",
+    "role": "guest",
+    "reason": "Frederick Health executive",
+    "url": "https://www.hood.edu/news/open-house-showcases-hood-colleges-health-and-counseling-services",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Thomas Marino",
+    "role": "alumni",
+    "reason": "Inferred from class of 2016 and story date 2019-03-11",
+    "url": "https://www.hood.edu/discover/stories/buzz-about-bees",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Tiara Winston",
+    "role": "student",
+    "reason": "History class museum trip participant",
+    "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Tom Kleinhanzl",
+    "role": "guest",
+    "reason": "Frederick Health executive",
+    "url": "https://www.hood.edu/news/hood-frederick-health-partner-provide-scholarships-nursing-students",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Tom Misteli",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Toni Allwood",
+    "role": "guest",
+    "reason": "Parent quoted on move-in day",
+    "url": "https://www.hood.edu/news/hood-college-welcomes-new-students-move-day",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Tonya Hatosy-Stier",
+    "role": "guest",
+    "reason": "Executive director of Woman to Woman Mentoring",
+    "url": "https://www.hood.edu/news/graduate-school-dean-wins-national-award-mentoring-contributions",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Traci Holland",
+    "role": "staff",
+    "reason": "Associate registrar for graduate studies",
+    "url": "https://www.hood.edu/discover/stories/faculty-and-staff-spotlight-national-first-generation-college-celebration",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Van Hollen",
+    "role": "guest",
+    "reason": "Visiting U.S. senator, listed as Chris Van Hollen",
+    "url": "https://www.hood.edu/news/hood-welcomes-senators-ben-cardin-and-chris-van-hollen-stem-roundtable",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Vanessa Solis",
+    "role": "staff",
+    "reason": "Hood profile · Graduate Staff Spotlight | Vanessa Solis",
+    "url": "https://www.hood.edu/discover/stories/graduate-staff-spotlight-vanessa-solis-1",
+    "method": "Article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Victoria Shoemaker",
+    "role": "alumni",
+    "reason": "Inferred from class of 1980 and story date 2019-04-10",
+    "url": "https://www.hood.edu/news/second-annual-hood-pitch-competition",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Vince Coates",
+    "role": "alumni",
+    "reason": "Inferred from class of 1984 and story date 2022-04-18",
+    "url": "https://www.hood.edu/discover/stories/finding-myself-appalachian-trail",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Virginia Dunkley",
+    "role": "student",
+    "reason": "Student conference organizer or participant",
+    "url": "https://www.hood.edu/discover/stories/franciscan-conference-washington-dc",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Vladimir Popov",
+    "role": "guest",
+    "reason": "Business development manager at Frederick National Laboratory",
+    "url": "https://www.hood.edu/news/hood-college-partners-frederick-national-lab-fitci-announcing-new-program-frederick-startups",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Wallis Shamieh",
+    "role": "alumni",
+    "reason": "Inferred from class of 2015 and story date 2019-03-08",
+    "url": "https://www.hood.edu/discover/stories/quality-control-new-rules-cannabis-standardized-testing",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Wei Min",
+    "role": "guest",
+    "reason": "External institution listed in the cancer imaging conference program",
+    "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Xinlian Liu",
+    "role": "faculty",
+    "reason": "Computer science faculty research profile",
+    "url": "https://www.hood.edu/discover/stories/hood-college-computer-science-faculty-participates-berkeley-lab-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Yankuo Qiao",
+    "role": "faculty",
+    "reason": "Assistant Professor of Finance (directory snapshot 2026-04-29)",
+    "url": "https://www.hood.edu/academics/faculty/yankuo-qiao",
+    "method": "Directory",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Yonne Nasimiyu",
+    "role": "coach",
+    "reason": "Graduate assistant coach for women's volleyball",
+    "url": "https://www.hood.edu/discover/stories/3mt-winner-spotlight-yonne-nasimiyu",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  }
+]

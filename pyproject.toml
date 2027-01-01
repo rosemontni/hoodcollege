@@ -26,4 +26,5 @@ where = ["src"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
+"hood_pipeline.infrastructure.extraction" = ["reviewed_roles.json"]
 "hood_pipeline.infrastructure.writing" = ["*.html", "*.css", "*.js", "editions/*.md"]

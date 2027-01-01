@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role evidence · Hood College Signal Atlas</title><style>$styles
+article{max-width:1160px}.scroll{max-height:67vh;margin-top:12px}.filters{margin:20px 0}
+td:last-child{min-width:210px}td:nth-child(2){min-width:125px}
+</style></head><body><article>
+<a href="index.html#network">← Signal Atlas</a>
+<h1>Role evidence</h1>
+<p>These names lacked a role in the initial extraction. Select a name to check the source. Roles reflect what was reported at the time and may have changed.</p>
+<p>Class years are estimates of student or alumni status. A class year alone cannot confirm graduation. Reviewed articles have individual source notes. Directory matches require an exact name and job title. Unresolved names appear first.</p>
+<div class="filters"><label>Find a name<input type="search" id="query"></label>
+<label>Role<select id="role"><option value="">All roles</option>$options</select></label>
+<label>Evidence<select id="method"><option value="">All methods</option></select></label></div>
+<output id="total" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>Name and source</th><th>Role</th><th>Evidence</th><th>Reason</th></tr></thead><tbody>$rows</tbody></table></div>
+</article><script>
+const rows=[...document.querySelectorAll('tbody tr')];
+const [nameField,role,method]=document.querySelectorAll('.filters input,.filters select');
+for(const value of new Set(rows.map(r=>r.cells[2].textContent)))method.add(new Option(value,value));
+function filter(){
+ let count=0;
+ for(const r of rows){
+   r.hidden=!!((role.value&&role.value!==r.dataset.role)||(method.value&&method.value!==r.cells[2].textContent)
+     || !r.cells[0].textContent.toLowerCase().includes(nameField.value.trim().toLowerCase()));
+   if(!r.hidden)count++;
+ }
+ document.getElementById('total').textContent=count+' of '+rows.length+' names';
+ document.querySelector('.scroll').scrollTop=0;
+}
+for(const control of [nameField,role,method])control.oninput=filter;
+filter();
+</script></body></html>
