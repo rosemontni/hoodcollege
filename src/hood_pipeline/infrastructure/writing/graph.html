@@ -1,7 +1,15 @@
 <section id="network">
 <div class="panel graph">
-<div class="heading"><div><h2>People network</h2><p>$scope</p></div>
+<div class="heading"><div><h2>People network</h2><p id="scope" aria-live="polite">$scope</p></div>
 <button id="expand" aria-label="Expand network" title="Expand network"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div class="choices" hidden>
+<details id="sources"><summary>All sources</summary>
+<div class="source-actions"><button id="allSources">Select all</button><button id="noSources">Clear</button></div>
+<div id="sourceList"></div></details>
+<label>Minimum degree<input id="degree" type="number" min="0" value="1"></label>
+<label>People limit<input id="limit" type="number" min="1" value="25"></label>
+<button id="clearFilters">Reset filters</button>
+</div>
 <div id="legend" aria-label="Filter by role"></div>
 <div id="focus" hidden></div>
 <div class="viewport"><div class="plot"><svg id="map" aria-label="Interactive People Network for Hood College"></svg>
@@ -11,8 +19,8 @@
 </div>
 <div class="caption" aria-live="polite">Select a person to see every connection. Drag nodes to rearrange the network.</div>
 </div>
-<div class="panel ranks"><div class="heading"><div><h2>Most connected</h2><p>Ranked by total connections</p></div></div>
+<div class="panel ranks"><div class="heading"><div><h2>Most connected</h2><p>Ranked by distinct connections</p></div></div>
 <div id="ranking"></div>
 </div>
 </section>
-<div class="note">Each line connects two people named in the same article. Larger circles indicate more connections across all articles. Co-mentions do not establish personal relationships. Roles are inferred from coverage and may be inaccurate.</div>
+<div class="note">Each line connects two people named in the same article. Degree counts distinct connections within the selected sources and roles, before applying the minimum degree and people limit. Select one or more roles, or leave all unselected to include everyone. Co-mentions do not establish personal relationships. Roles are inferred from coverage and may be inaccurate.</div>

@@ -202,3 +202,19 @@ header .repo{display:flex}.hero .wrap{padding:28px 0 18px;display:block}
 .heading h2{font-size:22px}
 article{padding:24px 5%}
 }
+
+.choices:not([hidden]){display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:14px 20px 4px}
+.choices label,.choices summary{font-size:13px;font-weight:600}
+.choices input[type=number],.choices summary,.choices button{border:1px solid #d7d7ce;border-radius:9px;color:inherit;background:white;padding:8px 10px;font:inherit;font-size:14px}
+.choices input[type=number]{display:block;width:100px;margin-top:4px}
+.choices summary{cursor:pointer}
+#sources{flex:1 1 150px;min-width:0}
+#sources[open]{flex-basis:100%}
+#sourceList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));max-height:210px;overflow:auto;gap:6px}
+#sourceList>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#sourceList button{font-size:12px;padding:4px 6px}
+#sourceList label{cursor:pointer;padding:5px;display:flex;align-items:center;gap:7px}
+#sourceList input{accent-color:#bd421c}
+.source-actions{display:flex;gap:8px;margin:8px 0}
+#legend button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--dot);background:#f4f3ee}
+#network .choices button:hover,#sources summary:hover{background:#f4f3ee}

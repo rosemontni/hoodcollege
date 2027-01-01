@@ -77,6 +77,10 @@ class PagesWriterTest(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            (summary_dir / "articles.json").write_text(
+                '[{"source_id":"hood_news","title":"News","url":"https://example.org/a",'
+                '"people":{"Extra Person":"faculty"}}]', encoding="utf-8",
+            )
             index_path = GitHubPagesSiteWriter("hoodcollege", summary_dir, monthly_dir).build_site(output_dir)
 
             self.assertTrue(Path(index_path).exists())
@@ -84,6 +88,13 @@ class PagesWriterTest(unittest.TestCase):
             self.assertIn("Interactive People Network for Hood College", index_text)
             self.assertIn('id="map"', index_text)
             self.assertIn('id="legend"', index_text)
+            standalone = (output_dir / "connection-network.html").read_text(encoding="utf-8")
+            for html in (index_text, standalone):
+                self.assertIn('id="sourceList"', html)
+                self.assertIn('id="degree"', html)
+                self.assertIn('id="limit"', html)
+                self.assertIn('["hood_news", ["Extra Person"]]', html)
+                self.assertIn('"Extra Person": ["Faculty"', html)
             self.assertNotIn("<iframe", index_text)
             self.assertIn("Cumulative Discovery Table", index_text)
             self.assertIn("Monthly Report", index_text)

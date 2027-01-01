@@ -1,11 +1,11 @@
 const $ = selector => document.querySelector(selector);
-const {nodes, edges, layouts} = JSON.parse($('#model').textContent);
+let {nodes, edges, layouts, archive} = JSON.parse($('#model').textContent);
 const map = $('#map'), plot = $('.plot'), graph = $('.graph');
 const caption = $('.caption'), hint = caption.textContent;
-const people = new Map(nodes.map(n => [n.id, n]));
+let people = new Map(nodes.map(n => [n.id, n]));
 const legend = $('#legend'), ranking = $('#ranking');
 let selected = null, role = null, zoom = 1, drag = null;
-const roles = new Map(nodes.map(n => [n.role, n.color]));
+const roles = new Map(archive ? Object.values(archive.people) : nodes.map(n => [n.role, n.color]));
 const filters = new Map();
 
 function element(parent, tag, content, className) {
@@ -21,64 +21,187 @@ function svg(parent, tag, attributes) {
   parent.append(el);
   return el;
 }
+const activeRoles = new Set();
+const sourceInputs = [];
+const minimum = $('#degree'), limit = $('#limit');
+if (archive) {
+  $('.choices').hidden = false;
+  const total = Object.keys(archive.people).length;
+  minimum.max = total;
+  limit.max = Math.max(total, 25);
+  for (const [id, label] of Object.entries(archive.sources).sort((a,b) => a[1].localeCompare(b[1]))) {
+    const item = element($('#sourceList'), 'div', '');
+    const row = element(item, 'label', '');
+    const box = element(row, 'input', '');
+    box.type = 'checkbox';
+    box.value = id;
+    box.checked = true;
+    box.onchange = refresh;
+    row.append(label);
+    sourceInputs.push(box);
+    const only = element(item, 'button', 'Only');
+    only.setAttribute('aria-label', 'Use only ' + label);
+    only.onclick = () => {
+      for (const input of sourceInputs) input.checked = input === box;
+      $('#sources').open = false;
+      refresh();
+    };
+  }
+  for (const input of [minimum, limit]) {
+    input.oninput = () => { if (input.value && input.validity.valid) refresh(); };
+    input.onchange = () => {
+      input.value = Math.max(+input.min, Math.min(+input.max, Math.floor(+input.value)));
+      refresh();
+    };
+  }
+  function checkAll(value) {
+    for (const box of sourceInputs) box.checked = value;
+    refresh();
+  }
+  $('#allSources').onclick = () => checkAll(true);
+  $('#noSources').onclick = () => checkAll(false);
+  $('#clearFilters').onclick = () => {
+    activeRoles.clear();
+    minimum.value = 1;
+    limit.value = 25;
+    $('#sources').open = false;
+    checkAll(true);
+  };
+}
+
+function refresh() {
+  const sources = new Set(sourceInputs.filter(b => b.checked).map(b => b.value));
+  $('#sources summary').textContent = sources.size === sourceInputs.length ? 'All sources' :
+    sources.size === 1 ? archive.sources[[...sources][0]] : sources.size + ' sources';
+  const links = new Map();
+  for (const [source, names] of archive.articles) {
+    if (!sources.has(source)) continue;
+    const ids = names.filter(id => !activeRoles.size || activeRoles.has(archive.people[id][0]));
+    for (const id of ids) {
+      if (!links.has(id)) links.set(id, new Map());
+      const contacts = links.get(id);
+      for (const other of ids) {
+        if (other !== id) contacts.set(other, (contacts.get(other) || 0) + 1);
+      }
+    }
+  }
+  const matches = Array.from(links.keys()).filter(id => links.get(id).size >= +minimum.value)
+    .sort((a,b) => links.get(b).size - links.get(a).size || (a < b ? -1 : a > b ? 1 : 0));
+  const ids = new Set(matches.slice(0, +limit.value));
+  const top = links.get(matches[0])?.size || 1;
+  const person = id => ({id, role:archive.people[id][0], color:archive.people[id][1]});
+  edges = [];
+  nodes = Array.from(ids, id => {
+    const degree = links.get(id).size;
+    const contacts = Array.from(links.get(id), ([other, weight]) => {
+      if (ids.has(other) && id < other) edges.push({source:id, target:other, weight});
+      return {...person(other), weight};
+    }).sort((a,b) => b.weight - a.weight || a.id.localeCompare(b.id));
+    return {...person(id), degree, contacts, radius:8 + 18*degree/top};
+  });
+  people = new Map(nodes.map(n => [n.id,n]));
+  selected = drag = null;
+  $('#scope').textContent = nodes.length + ' of ' + matches.length + ' matching people · ' +
+    edges.length + ' visible links';
+  map.replaceChildren();
+  ranking.replaceChildren();
+  plot.scrollTo(0,0);
+  ranking.scrollTop = 0;
+  render();
+  highlight();
+}
+
+// Keep connected groups close in a serpentine grid for arbitrary subsets.
+function grid(columns) {
+  const order = [], seen = new Set();
+  for (const node of nodes) {
+    if (seen.has(node.id)) continue;
+    const queue = [node.id];
+    seen.add(node.id);
+    for (const id of queue) {
+      order.push(id);
+      for (const contact of people.get(id).contacts) {
+        if (!people.has(contact.id) || seen.has(contact.id)) continue;
+        queue.push(contact.id);
+        seen.add(contact.id);
+      }
+    }
+  }
+  const cols = Math.min(columns, Math.ceil(Math.sqrt(order.length * columns / 4)));
+  const rows = Math.ceil(order.length / cols);
+  return Object.fromEntries(order.map((id,i) => {
+    const y = Math.floor(i / cols), x = i % cols;
+    const size = Math.min(cols, order.length - y*cols);
+    return [id, [((y%2 ? size-1-x : x) + .5 + (cols-size)/2)/cols, (y+.5)/rows]];
+  }));
+}
+
 for (const [name, color] of roles) {
   const button = element(legend, 'button', name);
   button.style.setProperty('--dot', color);
   button.onclick = () => {
+    if (archive) {
+      if (activeRoles.has(name)) activeRoles.delete(name);
+      else activeRoles.add(name);
+      refresh();
+      return;
+    }
     selected = null;
     role = role === name ? null : name;
     highlight();
   };
   filters.set(name, button);
 }
-for (const e of edges) {
-  e.line = svg(map, 'line', {stroke:'#7996ab','stroke-width':0.7 + .55 * e.weight});
-  svg(e.line, 'title', {}).textContent = e.source + ' + ' + e.target + ' · Shared articles: ' + e.weight;
-}
-for (const [i, n] of nodes.entries()) {
-  const button = element(ranking, 'button', '', 'person');
-  element(button, 'small', String(i + 1).padStart(2,'0'));
-  const avatar = element(button, 'span', n.id.split(/\s+/).map(w => w[0]).slice(0,2).join(''), 'avatar');
-  avatar.style.color = n.color;
-  avatar.style.background = n.color + '16';
-  const text = element(button, 'span', n.id);
-  element(text, 'span', n.role, 'role');
-  element(button, 'b', n.degree);
-  button.onclick = () => select(n);
-  n.button = button;
-  const g = n.group = svg(map, 'g', {tabindex:0, role:'button','aria-label':n.id + ', ' + n.role + ', connections: ' + n.degree});
-  svg(g, 'title', {}).textContent = n.id + ' · ' + n.role + ' · Connections: ' + n.degree;
-  const r = n.radius * .69;
-  svg(g,'circle',{r:r + 4,fill:n.color,opacity:.13});
-  svg(g,'circle',{r,fill:n.color,stroke:'white','stroke-width':2});
-  const label = n.label = svg(g,'text',{'text-anchor':'middle',y:r + 15});
-  label.textContent = n.id;
-  g.onkeydown = event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      select(n);
-    }
-  };
-  g.onpointerdown = event => {
-    if (!event.isPrimary || event.button) return;
-    g.setPointerCapture(event.pointerId);
-    drag = {n, x:event.clientX, y:event.clientY, moved:false};
-  };
-  g.onpointermove = event => {
-    if (drag?.n !== n || !g.hasPointerCapture(event.pointerId)) return;
-    if (!drag.moved && Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 5) return;
-    drag.moved = true;
-    const rect = map.getBoundingClientRect();
-    n.x = Math.max(n.pad,Math.min(rect.width/zoom-n.pad,(event.clientX-rect.left)/zoom));
-    n.y = Math.max(22,Math.min(rect.height/zoom-38,(event.clientY-rect.top)/zoom));
-    draw();
-  };
-  g.onpointerup = event => {
-    if (!event.isPrimary) return;
-    if (drag && !drag.moved) select(n);
-    drag = null;
-  };
-  g.onpointercancel = () => drag = null;
+function render() {
+  for (const e of edges) {
+    e.line = svg(map, 'line', {stroke:'#7996ab','stroke-width':0.7 + .55 * e.weight});
+    svg(e.line, 'title', {}).textContent = e.source + ' + ' + e.target + ' · Shared articles: ' + e.weight;
+  }
+  for (const [i, n] of nodes.entries()) {
+    const button = element(ranking, 'button', '', 'person');
+    element(button, 'small', String(i + 1).padStart(2,'0'));
+    const avatar = element(button, 'span', n.id.split(/\s+/).map(w => w[0]).slice(0,2).join(''), 'avatar');
+    avatar.style.color = n.color;
+    avatar.style.background = n.color + '16';
+    const text = element(button, 'span', n.id);
+    element(text, 'span', n.role, 'role');
+    element(button, 'b', n.degree);
+    button.onclick = () => select(n);
+    n.button = button;
+    const g = n.group = svg(map, 'g', {tabindex:0, role:'button','aria-label':n.id + ', ' + n.role + ', connections: ' + n.degree});
+    svg(g, 'title', {}).textContent = n.id + ' · ' + n.role + ' · Connections: ' + n.degree;
+    const r = n.radius * .69;
+    svg(g,'circle',{r:r + 4,fill:n.color,opacity:.13});
+    svg(g,'circle',{r,fill:n.color,stroke:'white','stroke-width':2});
+    const label = n.label = svg(g,'text',{'text-anchor':'middle',y:r + 15});
+    label.textContent = n.id;
+    g.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        select(n);
+      }
+    };
+    g.onpointerdown = event => {
+      if (!event.isPrimary || event.button) return;
+      g.setPointerCapture(event.pointerId);
+      drag = {n, x:event.clientX, y:event.clientY, moved:false};
+    };
+    g.onpointermove = event => {
+      if (drag?.n !== n || !g.hasPointerCapture(event.pointerId)) return;
+      if (!drag.moved && Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 5) return;
+      drag.moved = true;
+      const rect = map.getBoundingClientRect();
+      n.x = Math.max(n.pad,Math.min(rect.width/zoom-n.pad,(event.clientX-rect.left)/zoom));
+      n.y = Math.max(22,Math.min(rect.height/zoom-38,(event.clientY-rect.top)/zoom));
+      draw();
+    };
+    g.onpointerup = event => {
+      if (!event.isPrimary) return;
+      if (drag && !drag.moved) select(n);
+      drag = null;
+    };
+    g.onpointercancel = () => drag = null;
+  }
 }
 function select(n) {
   selected = selected === n ? null : n;
@@ -94,8 +217,8 @@ function highlight() {
     n.button.hidden = !match;
     n.button.setAttribute('aria-pressed', selected === n);
   }
-  for (const [name, button] of filters) button.setAttribute('aria-pressed', role === name);
-  $('.viewport').hidden = !!selected;
+  for (const [name, button] of filters) button.setAttribute('aria-pressed', archive ? activeRoles.has(name) : role === name);
+  $('.viewport').hidden = !!selected || !nodes.length;
   focusPanel.hidden = !selected;
   focusPanel.replaceChildren();
   if (selected) {
@@ -107,7 +230,8 @@ function highlight() {
     };
     const title = element(focusPanel,'h3',selected.id);
     title.style.borderColor = selected.color;
-    element(focusPanel,'p',selected.role + ' · ' + selected.degree + ' connections across all articles');
+    element(focusPanel,'p',selected.role + ' · ' + selected.degree + ' connections in this selection');
+    if (!selected.contacts.length) element(focusPanel,'p','No one else in this selection appears alongside this person.');
     const list = element(focusPanel,'div','','contacts');
     for (const contact of selected.contacts) {
       const other = people.get(contact.id);
@@ -121,9 +245,9 @@ function highlight() {
     focusPanel.scrollTop = 0;
     back.focus({preventScroll:true});
     if (graph.getBoundingClientRect().top < -100) graph.scrollIntoView({block:'start'});
-    caption.textContent = 'Counts show how many articles mention both people, including connections outside the top group.';
+    caption.textContent = 'Connections include people below the minimum degree or outside the display limit.';
   } else {
-    caption.textContent = role ? role + ' · ' + nodes.filter(n => n.role === role).length +
+    caption.textContent = !nodes.length ? 'No matches. Select a source or reset filters. Set minimum degree to 0 to include people without connections.' : role ? role + ' · ' + nodes.filter(n => n.role === role).length +
       ' shown. Select the role again to clear.' : hint;
     if (plot.clientWidth) scale(1);
   }
@@ -139,8 +263,11 @@ function arrange() {
   const width = map.clientWidth;
   if (!width || !nodes.length) return;
   const key = Math.max(2, Math.min(6,Math.floor(width/130)));
-  const slots = layouts[key];
-  const cols = new Set(Object.values(slots).map(p => p[0])).size;
+  const original = layouts[key];
+  const reuse = Object.keys(original).length === nodes.length && nodes.every(n => original[n.id]);
+  const slots = reuse ? original : grid(key);
+  const cols = reuse ? new Set(Object.values(slots).map(p => p[0])).size :
+    Math.min(key, Math.ceil(Math.sqrt(nodes.length * key / 4)));
   const height = Math.ceil(nodes.length/cols) * (graph.classList.contains('expanded') ? 115 : 94);
   map.style.height = height + 'px';
   for (const n of nodes) {
@@ -192,7 +319,8 @@ new ResizeObserver(() => {
     scale(1);
   }
 }).observe(plot);
-highlight();
+if (archive) refresh();
+else { render(); highlight(); }
 function navigation() {
   for (const link of document.querySelectorAll('nav a'))
     link.classList.toggle('active',link.hash === (location.hash || '#overview'));

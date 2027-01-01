@@ -9,6 +9,7 @@ from datetime import date
 from string import Template
 from bs4 import BeautifulSoup
 
+from .summary import PERSON_ROLES
 from .network import ROLE_COLORS, asset, graph_html, model_json, standalone
 
 
@@ -81,7 +82,6 @@ class GitHubPagesSiteWriter:
         if data is None:
             raise ValueError("The network predates role support. Regenerate the summary with daily-run.")
         model = json.loads(data.string)
-        (output_dir / "connection-network.html").write_text(standalone(model), encoding="utf-8")
         analysis = optional_source_paths.get("social-network-analysis.json")
         overview = json.loads(analysis.read_text(encoding="utf-8")).get("overview", {}) if analysis else {}
         if social_network_text:
@@ -115,6 +115,18 @@ class GitHubPagesSiteWriter:
             safe = [a for a in rows if a["url"].startswith(("https://", "http://"))]
             coverage["events_html"] = self._events(safe, coverage.get("labels", {}), model["run_date"])
             if any(a.get("people") for a in safe):
+                # Send only names and source IDs to the network, without article bodies.
+                evidence = [a for a in safe if a.get("people")]
+                roles = {n: role for a in evidence for n, role in a["people"].items()}
+                if review:
+                    roles.update({r["name"]: r["role"] for r in records})
+                labels = coverage.get("labels", {})
+                model["archive"] = {
+                    "sources": {s: labels.get(s, s) for s in sorted({a["source_id"] for a in evidence})},
+                    "articles": [[a["source_id"], list(a["people"])] for a in evidence],
+                    "people": {n: [PERSON_ROLES.get(r, "Unclassified"), ROLE_COLORS.get(r, ROLE_COLORS["person"])]
+                               for n, r in roles.items()},
+                }
                 lab = Template(asset("lab.html")).substitute(
                     styles=asset("atlas.css") + asset("lab.css"), script=asset("lab.js"),
                     data=model_json({"rows": safe, "colors": ROLE_COLORS, "date": model["run_date"]}),
@@ -123,6 +135,7 @@ class GitHubPagesSiteWriter:
                 coverage["lab"] = True
             (output_dir / "articles.html").write_text(archive, encoding="utf-8")
             coverage["has_archive"] = True
+        (output_dir / "connection-network.html").write_text(standalone(model), encoding="utf-8")
         index_html = self._render_index(table, monthly_reports, model, overview, bool(social_network_text), coverage)
         index_path.write_text(index_html, encoding="utf-8")
         (output_dir / "404.html").write_text(index_html, encoding="utf-8")
