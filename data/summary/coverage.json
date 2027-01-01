@@ -1,11 +1,9 @@
 {
   "archive_only": false,
   "failed_sources": [
-    "blue_grey",
     "frederick_news_post_search",
     "reddit_search_hood_college_frederick",
-    "reddit_search_hood_blazers_frederick",
-    "frederick_chamber (article)"
+    "reddit_search_hood_blazers_frederick"
   ],
   "labels": {
     "blue_grey": "The Blue and Grey",
@@ -48,11 +46,11 @@
     "wfre_main_feed": "WFRE main RSS feed"
   },
   "next_pages": {
-    "hood_news": 13,
-    "hood_stories": 13
+    "hood_news": 14,
+    "hood_stories": 14
   },
   "retries": {},
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "sources": [
     {
       "collected": 972,
