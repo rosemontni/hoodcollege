@@ -5,6 +5,7 @@ from collections import OrderedDict
 
 from hood_pipeline.domain.models import PersonMention
 from .role_evidence import reviewed
+from .identity import approved_identity, registry
 
 
 class HeuristicPeopleExtractor:
@@ -265,6 +266,20 @@ class HeuristicPeopleExtractor:
         mentions: "OrderedDict[str, PersonMention]" = OrderedDict()
 
         body = article.body
+        # Restore verified mentions even when the name spans markup or a short caption.
+        compact = re.sub(r"\s*-\s*", "-", " ".join(body.split()))
+        for old, entry in registry()["approved"].items():
+            if article.url not in entry["urls"]:
+                continue
+            full = entry["name"]
+            found = re.search(r"(?<![\w-])(?:" + re.escape(full) + "|" + re.escape(old) + r")(?![\w-])", compact)
+            if found:
+                mentions[full] = PersonMention(
+                    article_url=article.url, name=full, role_category=entry["role"],
+                    role_text="Reviewed source identity",
+                    context=compact[max(0, found.start()-80):found.end()+80], confidence=1.0,
+                    inclusion_note="Verified name in a reviewed article.",
+                )
         # A middle initial or a longer given name can leave only the surname pair.
         aliases = {entry["alias"]: full for full, entry in reviewed().items()
                    if "alias" in entry and entry["url"] == article.url and full in " ".join(body.split())}
@@ -311,6 +326,11 @@ class HeuristicPeopleExtractor:
                 decision = reviewed().get(name)
                 if decision and "source" in decision and decision["url"] == article.url:
                     role_category, role_text = decision["role"], decision["reason"]
+                identity = approved_identity(name, article.url, local_context)
+                if identity:
+                    name = identity["name"]
+                    role_category = identity["role"]
+                    role_text = "Reviewed identity in a matching source."
                 confidence = self._confidence(local_context, role_category)
                 if confidence < 0.52:
                     continue

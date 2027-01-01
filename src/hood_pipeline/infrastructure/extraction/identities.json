@@ -1,0 +1,376 @@
+{
+  "approved": {
+    "Ali Peteranecz": {
+      "name": "Alison Peteranecz",
+      "urls": [
+        "https://www.hood.edu/discover/stories/after-pitch-game-envy",
+        "https://www.hood.edu/discover/stories/after-pitch-mod-nutrition",
+        "https://www.hood.edu/discover/stories/after-pitch-oneclickchat",
+        "https://www.hood.edu/news/hood-pitch-competition"
+      ],
+      "role": "alumni"
+    },
+    "Anderson Comer": {
+      "name": "Elizabeth Anderson Comer",
+      "urls": [
+        "https://www.hood.edu/discover/stories/elizabeth-liz-anderson-comer-77"
+      ],
+      "role": "alumni",
+      "patterns": [
+        "\\bElizabeth (?:“Liz” )?Anderson Comer\\b"
+      ]
+    },
+    "Anne Scott": {
+      "name": "Terry Anne Scott",
+      "urls": [
+        "https://www.hood.edu/discover/stories/if-you-dont-tell-people-theyll-never-know-conversation-terry-anne-scott-phd"
+      ],
+      "role": "faculty",
+      "patterns": [
+        "\\bTerry Anne Scott\\b"
+      ]
+    },
+    "Carol Heine": {
+      "name": "Carole Heine",
+      "urls": [
+        "https://www.hood.edu/discover/stories/after-pitch-game-envy",
+        "https://www.hood.edu/discover/stories/after-pitch-mod-nutrition",
+        "https://www.hood.edu/discover/stories/after-pitch-oneclickchat",
+        "https://www.hood.edu/news/hood-pitch-competition"
+      ],
+      "role": "alumni"
+    },
+    "Caylee Scheaffer": {
+      "name": "Caylee Sheaffer",
+      "urls": [
+        "https://www.hood.edu/discover/stories/hood-students-attend-foreign-policy-symposium",
+        "https://www.hood.edu/discover/stories/independent-higher-education-day-2023"
+      ],
+      "role": "student"
+    },
+    "Chris Stromberg": {
+      "name": "Christopher Stromberg",
+      "urls": [
+        "https://www.hood.edu/discover/stories/20th-annual-undergraduate-research-symposium-chemical-and-biological-sciences",
+        "https://www.hood.edu/discover/stories/dogs-hood",
+        "https://www.hood.edu/discover/stories/meet-alumna-jamie-bingaman-scientist",
+        "https://www.hood.edu/news/faculty-promotions"
+      ],
+      "role": "faculty"
+    },
+    "Darroch Coggins": {
+      "name": "Elizabeth Darroch Coggins",
+      "urls": [
+        "https://www.hood.edu/discover/stories/giving-gift-travel-hood-magazine-spring-23"
+      ],
+      "role": "alumni",
+      "patterns": [
+        "\\b(?:Elizabeth (?:“Beth” )?|Beth )Darroch Coggins\\b"
+      ]
+    },
+    "Erica Corell": {
+      "name": "Erica Correll",
+      "urls": [
+        "https://www.hood.edu/discover/stories/elisha-kabongo-27-student-faculty-research",
+        "https://www.hood.edu/discover/stories/student-faculty-research-turns-soybeans-commercial-products"
+      ],
+      "role": "student"
+    },
+    "Hannah Murchake": {
+      "name": "Hanna Murchake",
+      "urls": [
+        "https://www.hood.edu/discover/stories/graduate-student-spotlight-hanna-murchake-ms21"
+      ],
+      "role": "alumni"
+    },
+    "Izzy Peroni": {
+      "name": "Isabella Peroni",
+      "urls": [
+        "https://www.hood.edu/discover/stories/first-creative-writing-mfa-cohort-celebrates-graduation",
+        "https://www.hood.edu/news/creative-writing-mfa-students-publish-fiction-poetry-and-essays"
+      ],
+      "role": "alumni"
+    },
+    "Jawauna Greene": {
+      "name": "Jawuana Greene",
+      "urls": [
+        "https://www.hood.edu/discover/stories/black-student-union-legacy-bsu-50th-anniversary"
+      ],
+      "role": "alumni"
+    },
+    "Jen Cooper": {
+      "name": "Jennifer Cooper",
+      "urls": [
+        "https://www.hood.edu/news/dr-jennifer-cooper-chosen-2021-ncaa-division-iii-new-far-orientation",
+        "https://www.hood.edu/news/grant-allows-hood-colleges-nursing-program-grow",
+        "https://www.hood.edu/news/hood-college-joins-national-million-hearts-initiative",
+        "https://www.hood.edu/news/hood-college-launches-nursing-masters-and-doctoral-programs",
+        "https://www.hood.edu/news/hood-students-awarded-scholarship-money-psa-video-opioid-use"
+      ],
+      "role": "faculty"
+    },
+    "Jordan Hahn": {
+      "name": "Jorden Hahn",
+      "urls": [
+        "https://www.hood.edu/discover/stories/hood-million-hearts-high-impact-practice-impacting-local-public-heath",
+        "https://www.hood.edu/discover/stories/students-present-ohio-state-million-heartsr",
+        "https://www.hood.edu/news/hood-college-joins-national-million-hearts-initiative"
+      ],
+      "role": "alumni"
+    },
+    "Kendra Speicher": {
+      "name": "Kendra Speicher-Eisenstark",
+      "urls": [
+        "https://www.hood.edu/discover/stories/graduate-alumni-focus-kendra-speicher-eisenstark-ms25",
+        "https://www.hood.edu/discover/stories/graduate-student-spotlight-kendra-speicher-eisenstark"
+      ],
+      "role": "alumni",
+      "patterns": [
+        "\\bKendra Speicher\\s*-Eisenstark\\b"
+      ]
+    },
+    "Kristy Calo": {
+      "name": "Kristine Calo",
+      "urls": [
+        "https://www.hood.edu/discover/stories/faculty-focus-kristy-calo-phd-discusses-education-grant",
+        "https://www.hood.edu/news/eight-faculty-members-awarded-promotion-and-tenure-board-trustees",
+        "https://www.hood.edu/news/hood-college-joins-effort-help-more-students-read",
+        "https://www.hood.edu/news/hood-college-receives-grant-delaplaine-foundation-inc-expand-local-youth-literacy-programs",
+        "https://www.hood.edu/news/six-faculty-members-promoted-or-approved-tenure"
+      ],
+      "role": "faculty"
+    },
+    "Marleen Springs": {
+      "name": "Marleen Spriggs",
+      "urls": [
+        "https://www.hood.edu/discover/stories/more-history-30-years-african-american-studies-hood",
+        "https://www.hood.edu/news/blazer-student-athletes-tallied-30-awards-hood-college-honors-convocation-ceremony"
+      ],
+      "role": "alumni"
+    },
+    "Marlene Spriggs": {
+      "name": "Marleen Spriggs",
+      "urls": [
+        "https://www.hood.edu/news/blazer-student-athletes-tallied-30-awards-hood-college-honors-convocation-ceremony",
+        "https://www.hood.edu/news/hood-college-political-science-department-host-roots-and-fruits-civil-rights-movement-voices-alabama"
+      ],
+      "role": "alumni"
+    },
+    "Nicole Mason": {
+      "name": "C. Nicole Mason",
+      "urls": [
+        "https://www.hood.edu/news/national-scholar-c-nicole-mason-speak-mlk-day"
+      ],
+      "role": "guest",
+      "patterns": [
+        "\\bC\\. Nicole Mason\\b"
+      ]
+    },
+    "Shea Jakobowski": {
+      "name": "Shea Jakubowski",
+      "urls": [
+        "https://www.hood.edu/news/end-year-awards-and-honors"
+      ],
+      "role": "student"
+    },
+    "Shea Jakubowksi": {
+      "name": "Shea Jakubowski",
+      "urls": [
+        "https://www.hood.edu/news/msl-fall-session-campus"
+      ],
+      "role": "student"
+    },
+    "Sonia Bowie": {
+      "name": "Sonia Amir-Bowie",
+      "urls": [
+        "https://www.hood.edu/news/hood-college-award-full-graduate-scholarships-miss-americas-top-three-finalists",
+        "https://www.hood.edu/news/hood-college-partners-miss-marylands-teen-miss-americas-scholarship-foundation-offer-scholarships"
+      ],
+      "role": "staff"
+    },
+    "Sue Kolb": {
+      "name": "Susan Kolb",
+      "urls": [
+        "https://www.hood.edu/discover/stories/dogs-hood",
+        "https://www.hood.edu/discover/stories/giving-thanks-2021",
+        "https://www.hood.edu/news/athletic-director-susan-kolb-named-top-50-under-40",
+        "https://www.hood.edu/news/harlem-globetrotters-perform-campus"
+      ],
+      "role": "staff"
+    },
+    "Terry Scott": {
+      "name": "Terry Anne Scott",
+      "urls": [
+        "https://www.hood.edu/discover/stories/community-ambassadors-program-introduced-professor-terry-scott",
+        "https://www.hood.edu/news/six-faculty-members-promoted-or-approved-tenure"
+      ],
+      "role": "faculty"
+    },
+    "Tom Kleinhanzl": {
+      "name": "Thomas Kleinhanzl",
+      "urls": [
+        "https://www.hood.edu/news/hood-college-partners-frederick-health-offer-tuition-benefits",
+        "https://www.hood.edu/news/hood-frederick-health-partner-provide-scholarships-nursing-students",
+        "https://www.hood.edu/news/open-house-showcases-hood-colleges-health-and-counseling-services"
+      ],
+      "role": "guest"
+    },
+    "Van Hollen": {
+      "name": "Chris Van Hollen",
+      "urls": [
+        "https://www.hood.edu/news/hood-welcomes-senators-ben-cardin-and-chris-van-hollen-stem-roundtable"
+      ],
+      "role": "guest",
+      "patterns": [
+        "\\bChris Van Hollen\\b"
+      ]
+    }
+  },
+  "pending": [
+    {
+      "issue": "Check first",
+      "names": [
+        "James Racheff",
+        "Jim Racheff"
+      ],
+      "reason": "DMS affiliation aligns, but both graduate degree years differ by one year.",
+      "urls": [
+        "https://www.hood.edu/discover/stories/hood-community-members-named-top-50-ceos-list",
+        "https://www.hood.edu/discover/stories/doctoral-student-spotlight-jim-racheff-ms94-mba03-h12",
+        "https://www.hood.edu/discover/stories/graduate-student-focus-jennifer-whitmore"
+      ]
+    },
+    {
+      "issue": "Check first",
+      "names": [
+        "Marhaennia English",
+        "Nia English"
+      ],
+      "reason": "Same 2021 cohort and international projects. No explicit nickname link found.",
+      "urls": [
+        "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
+        "https://www.hood.edu/discover/stories/world-possibilities-hood-magazine-spring-23",
+        "https://www.hood.edu/news/deans-list-spring-2021"
+      ]
+    },
+    {
+      "issue": "Check first",
+      "names": [
+        "Nik Smith",
+        "Nikolaus Smith"
+      ],
+      "reason": "Both appear with the student legislature delegation. Common surname and no explicit nickname link.",
+      "urls": [
+        "https://www.hood.edu/news/msl-fall-session-campus",
+        "https://www.hood.edu/news/end-year-awards-and-honors"
+      ]
+    },
+    {
+      "issue": "Possible collision",
+      "names": [
+        "Maria Bernal"
+      ],
+      "reason": "Stories say 2020 and 2023. The corresponding dean’s lists show Maria Johanna Bernal and Maria Paula Bernal. Check which story belongs to whom.",
+      "urls": [
+        "https://www.hood.edu/news/retired-faculty-establish-inclusion-scholarship",
+        "https://www.hood.edu/discover/stories/maimouna-diouf-26-innovation-challenge",
+        "https://www.hood.edu/news/deans-list-spring-2020",
+        "https://www.hood.edu/news/spring-2023-deans-list"
+      ]
+    },
+    {
+      "issue": "Possible collision",
+      "names": [
+        "Jordan Taylor"
+      ],
+      "reason": "Two different middle names occur in rosters. The graph combines education and swimming stories. They could describe one student, so do not split automatically.",
+      "urls": [
+        "https://www.hood.edu/news/deans-list-spring-2021",
+        "https://www.hood.edu/news/spring-2025-deans-list",
+        "https://www.hood.edu/discover/stories/education-students-attend-naval-stem-academy",
+        "https://hoodathletics.com/news/2026/5/5/general-student-athlete-honors-convocation-award-recipients.aspx"
+      ]
+    },
+    {
+      "issue": "Class year",
+      "names": [
+        "Ashley Cabrera"
+      ],
+      "reason": "Public health stories show 2023 and 2024. Check before splitting.",
+      "urls": [
+        "https://www.hood.edu/news/mascup-program-allows-students-earn-cdc-certification-while-fighting-covid-19",
+        "https://www.hood.edu/discover/stories/future-public-health"
+      ]
+    },
+    {
+      "issue": "Class year",
+      "names": [
+        "Jake Howell"
+      ],
+      "reason": "Both 2019 and 2021 occur in one profile.",
+      "urls": [
+        "https://www.hood.edu/discover/stories/jake-howell-21-baseball-meets-computer-science"
+      ]
+    },
+    {
+      "issue": "Class year",
+      "names": [
+        "Jeff Fleming"
+      ],
+      "reason": "Headline says 2024, text says 2023.",
+      "urls": [
+        "https://www.hood.edu/discover/stories/jeff-fleming-24-elementaryspecial-education"
+      ]
+    },
+    {
+      "issue": "Class year",
+      "names": [
+        "Kelly Schulz"
+      ],
+      "reason": "Coverage says 2006 and 2009.",
+      "urls": [
+        "https://www.hood.edu/news/hood-college-awarded-25-million-federal-funding-renovate-hodson-science-center-annex",
+        "https://www.hood.edu/news/kelly-schulz-06-joins-hood-college-board-associates"
+      ]
+    },
+    {
+      "issue": "No active links",
+      "names": [
+        "Craig Chase"
+      ],
+      "reason": "Appears in a photography credit. The registry retains the name without an active graph mention.",
+      "urls": [
+        "https://hoodathletics.com/news/2026/2/26/no-17-mens-basketball-hosting-mac-commonwealth-championship-against-york-pa.aspx"
+      ]
+    },
+    {
+      "issue": "No active links",
+      "names": [
+        "Declan Sullivan"
+      ],
+      "reason": "Baseball coverage names him. No current link in the graph. Keep the person and review missing links.",
+      "urls": [
+        "https://hoodathletics.com/news/2026/5/4/baseball-icymi-hoodies-2026-award-winners.aspx",
+        "https://hoodathletics.com/news/2026/4/28/baseball-downed-by-no-7-salisbury-at-nymeo.aspx"
+      ]
+    }
+  ],
+  "distinct": [
+    [
+      "Catherine Traini",
+      "Christine Traini"
+    ],
+    [
+      "Chris Sappe",
+      "Chris Zappe"
+    ],
+    [
+      "Isabel Malaga",
+      "Isabel Malizia"
+    ],
+    [
+      "Alan Imhoff",
+      "Ali Imhoff"
+    ]
+  ]
+}

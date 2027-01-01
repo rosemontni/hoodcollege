@@ -72,18 +72,18 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Ali Peteranecz",
-    "role": "alumni",
-    "reason": "Inferred from class of 2006 and story date 2019-04-08",
-    "url": "https://www.hood.edu/discover/stories/after-pitch-mod-nutrition",
-    "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
     "name": "Alicia Cruz",
     "role": "alumni",
     "reason": "Inferred from class of 1997 and story date 2024-02-07",
     "url": "https://www.hood.edu/discover/stories/carving-out-life-wellness",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Alison Peteranecz",
+    "role": "alumni",
+    "reason": "Inferred from class of 2006 and story date 2019-04-08",
+    "url": "https://www.hood.edu/discover/stories/after-pitch-mod-nutrition",
     "method": "Class year",
     "date": "2026-12-31"
   },
@@ -168,14 +168,6 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Anderson Comer",
-    "role": "alumni",
-    "reason": "Inferred from class of 1977 and story date 2020-10-12",
-    "url": "https://www.hood.edu/discover/stories/elizabeth-liz-anderson-comer-77",
-    "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
     "name": "Andrea Trio",
     "role": "alumni",
     "reason": "Inferred from class of 2014 and story date 2023-03-21",
@@ -229,14 +221,6 @@
     "reason": "Inferred from class of 2017 and story date 2019-06-07",
     "url": "https://www.hood.edu/discover/stories/professor-shannon-kundeys-lab-studies-salamander-cognition",
     "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
-    "name": "Anne Scott",
-    "role": "faculty",
-    "reason": "History professor identified in the story as Terry Anne Scott",
-    "url": "https://www.hood.edu/discover/stories/if-you-dont-tell-people-theyll-never-know-conversation-terry-anne-scott-phd",
-    "method": "Reviewed article",
     "date": "2026-12-31"
   },
   {
@@ -408,6 +392,14 @@
     "date": "2026-12-31"
   },
   {
+    "name": "C. Nicole Mason",
+    "role": "guest",
+    "reason": "Visiting speaker",
+    "url": "https://www.hood.edu/news/national-scholar-c-nicole-mason-speak-mlk-day",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
     "name": "Caitlyn-Jean Ward",
     "role": "alumni",
     "reason": "Inferred from class of 2018 and story date 2023-10-23",
@@ -488,14 +480,6 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Caylee Scheaffer",
-    "role": "student",
-    "reason": "Inferred from class of 2025 and story date 2023-08-11",
-    "url": "https://www.hood.edu/discover/stories/hood-students-attend-foreign-policy-symposium",
-    "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
     "name": "Caylee Sheaffer",
     "role": "student",
     "reason": "Inferred from class of 2025 and story date 2023-02-28",
@@ -540,6 +524,14 @@
     "role": "guest",
     "reason": "External institution listed in the cancer imaging conference program",
     "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Chris Van Hollen",
+    "role": "guest",
+    "reason": "Visiting U.S. senator, listed as Chris Van Hollen",
+    "url": "https://www.hood.edu/news/hood-welcomes-senators-ben-cardin-and-chris-van-hollen-stem-roundtable",
     "method": "Reviewed article",
     "date": "2026-12-31"
   },
@@ -688,14 +680,6 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Darroch Coggins",
-    "role": "alumni",
-    "reason": "Inferred from class of 1981 and story date 2023-03-21",
-    "url": "https://www.hood.edu/discover/stories/giving-gift-travel-hood-magazine-spring-23",
-    "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
     "name": "Derrick Kuhn",
     "role": "alumni",
     "reason": "Inferred from class of 2011 and story date 2026-07-07",
@@ -768,6 +752,22 @@
     "date": "2026-12-31"
   },
   {
+    "name": "Elizabeth Anderson Comer",
+    "role": "alumni",
+    "reason": "Inferred from class of 1977 and story date 2020-10-12",
+    "url": "https://www.hood.edu/discover/stories/elizabeth-liz-anderson-comer-77",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Elizabeth Darroch Coggins",
+    "role": "alumni",
+    "reason": "Inferred from class of 1981 and story date 2023-03-21",
+    "url": "https://www.hood.edu/discover/stories/giving-gift-travel-hood-magazine-spring-23",
+    "method": "Class year",
+    "date": "2026-12-31"
+  },
+  {
     "name": "Elizabeth L. Chandler Rouse",
     "role": "alumni",
     "reason": "Hood College Class of 1936",
@@ -820,14 +820,6 @@
     "role": "guest",
     "reason": "Frederick National Laboratory director",
     "url": "https://www.hood.edu/news/artificial-intelligence-cancer-research-and-clinical-care-turning-promise-reality-hood-college",
-    "method": "Reviewed article",
-    "date": "2026-12-31"
-  },
-  {
-    "name": "Erica Corell",
-    "role": "student",
-    "reason": "Student biology researcher",
-    "url": "https://www.hood.edu/discover/stories/elisha-kabongo-27-student-faculty-research",
     "method": "Reviewed article",
     "date": "2026-12-31"
   },
@@ -936,7 +928,7 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Hannah Murchake",
+    "name": "Hanna Murchake",
     "role": "alumni",
     "reason": "Inferred from class of 2021 and story date 2024-06-12",
     "url": "https://www.hood.edu/discover/stories/graduate-student-spotlight-hanna-murchake-ms21",
@@ -1224,19 +1216,19 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Jordan Hahn",
-    "role": "alumni",
-    "reason": "Inferred from class of 2019 and story date 2021-04-27",
-    "url": "https://www.hood.edu/discover/stories/hood-million-hearts-high-impact-practice-impacting-local-public-heath",
-    "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
     "name": "Jordan Reed-Estes",
     "role": "student",
     "reason": "Undergraduate internship profile",
     "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
     "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "Jorden Hahn",
+    "role": "alumni",
+    "reason": "Inferred from class of 2019 and story date 2021-04-27",
+    "url": "https://www.hood.edu/discover/stories/hood-million-hearts-high-impact-practice-impacting-local-public-heath",
+    "method": "Class year",
     "date": "2026-12-31"
   },
   {
@@ -1560,7 +1552,7 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Marlene Spriggs",
+    "name": "Marleen Spriggs",
     "role": "alumni",
     "reason": "Inferred from class of 1969 and story date 2021-02-08",
     "url": "https://www.hood.edu/news/hood-college-political-science-department-host-roots-and-fruits-civil-rights-movement-voices-alabama",
@@ -1780,14 +1772,6 @@
     "role": "alumni",
     "reason": "Alumni profile",
     "url": "https://www.hood.edu/discover/stories/global-adventures-public-health",
-    "method": "Reviewed article",
-    "date": "2026-12-31"
-  },
-  {
-    "name": "Nicole Mason",
-    "role": "guest",
-    "reason": "Visiting speaker",
-    "url": "https://www.hood.edu/news/national-scholar-c-nicole-mason-speak-mlk-day",
     "method": "Reviewed article",
     "date": "2026-12-31"
   },
@@ -2128,18 +2112,10 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Shea Jakobowski",
+    "name": "Shea Jakubowski",
     "role": "student",
     "reason": "Inferred from class of 2022 and story date 2019-04-15",
     "url": "https://www.hood.edu/news/end-year-awards-and-honors",
-    "method": "Class year",
-    "date": "2026-12-31"
-  },
-  {
-    "name": "Shea Jakubowksi",
-    "role": "student",
-    "reason": "Inferred from class of 2022 and story date 2018-11-08",
-    "url": "https://www.hood.edu/news/msl-fall-session-campus",
     "method": "Class year",
     "date": "2026-12-31"
   },
@@ -2288,6 +2264,14 @@
     "date": "2026-12-31"
   },
   {
+    "name": "Terry Anne Scott",
+    "role": "faculty",
+    "reason": "History professor identified in the story as Terry Anne Scott",
+    "url": "https://www.hood.edu/discover/stories/if-you-dont-tell-people-theyll-never-know-conversation-terry-anne-scott-phd",
+    "method": "Reviewed article",
+    "date": "2026-12-31"
+  },
+  {
     "name": "Theresa Alban",
     "role": "guest",
     "reason": "Frederick County Public Schools superintendent",
@@ -2320,14 +2304,6 @@
     "date": "2026-12-31"
   },
   {
-    "name": "Tom Kleinhanzl",
-    "role": "guest",
-    "reason": "Frederick Health executive",
-    "url": "https://www.hood.edu/news/hood-frederick-health-partner-provide-scholarships-nursing-students",
-    "method": "Reviewed article",
-    "date": "2026-12-31"
-  },
-  {
     "name": "Tom Misteli",
     "role": "guest",
     "reason": "External institution listed in the cancer imaging conference program",
@@ -2356,14 +2332,6 @@
     "role": "staff",
     "reason": "Associate registrar for graduate studies",
     "url": "https://www.hood.edu/discover/stories/faculty-and-staff-spotlight-national-first-generation-college-celebration",
-    "method": "Reviewed article",
-    "date": "2026-12-31"
-  },
-  {
-    "name": "Van Hollen",
-    "role": "guest",
-    "reason": "Visiting U.S. senator, listed as Chris Van Hollen",
-    "url": "https://www.hood.edu/news/hood-welcomes-senators-ben-cardin-and-chris-van-hollen-stem-roundtable",
     "method": "Reviewed article",
     "date": "2026-12-31"
   },

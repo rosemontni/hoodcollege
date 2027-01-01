@@ -216,3 +216,15 @@ Run `python -m hood_pipeline.role_review` to preview unresolved names. The daily
 The rules interpret class years relative to the article date. An earlier student profile can be followed by a later alumni profile. Ambiguous cases remain open. Individual historical decisions in `src/hood_pipeline/infrastructure/extraction/reviewed_roles.json` require a matching article URL and name in its text. Role labels describe reported affiliations and do not verify current employment or graduation.
 
 The command records decisions in SQLite, writes `data/summary/role-review.json`, and rebuilds the network when roles change. Pages renders the audit at `roles.html`. The daily workflow also supports manual runs.
+
+### Daily name review
+
+The extractor uses approved source URLs and full-name patterns in
+`src/hood_pipeline/infrastructure/extraction/identities.json` to restore names
+and count each person once per article. Similar spellings alone never trigger a merge.
+The daily role review also scans the people registry and article contexts for possible
+duplicates, incomplete names and conflicting class years. Review the evidence on
+[Name review](https://rosemontni.github.io/hoodcollege/identities.html)
+or in `data/summary/identity-review.json`. Record confirmed separate pairs in
+`distinct` and remove resolved entries from `pending`. New alias rules apply at
+extraction time. Existing records and historical links need a separate migration.

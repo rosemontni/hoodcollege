@@ -5,6 +5,7 @@ from datetime import date
 import json
 import re
 
+from hood_pipeline.infrastructure.extraction.identity import candidates
 from hood_pipeline.application.daily_run import DailyRunService
 from hood_pipeline.bootstrap import build_services
 from hood_pipeline.infrastructure.extraction.role_evidence import article_role, directory_role, reviewed
@@ -131,6 +132,11 @@ def main():
     print(f"{len(decisions)} unresolved at start, {count} supported, {len(decisions)-count} need review")
     if args.apply:
         export_review(services.sqlite, decisions, services.config.summary_dir / "role-review.json")
+        with services.sqlite.session() as db:
+            queue = candidates(db)
+        (services.config.summary_dir / "identity-review.json").write_text(
+            json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+        print(f"{len(queue)} identity cases for review")
         if count:
             DailyRunService(services).write_reports(run_date)
     else:

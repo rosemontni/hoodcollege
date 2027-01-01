@@ -44,6 +44,7 @@ class GitHubPagesSiteWriter:
         ]
         optional_artifact_names = [
             "role-review.json",
+            "identity-review.json",
             "coverage.json",
             "articles.json",
             "social-network-analysis.md",
@@ -89,6 +90,19 @@ class GitHubPagesSiteWriter:
             )
         coverage_file = optional_source_paths.get("coverage.json")
         coverage = json.loads(coverage_file.read_text(encoding="utf-8")) if coverage_file else {}
+        queue = optional_source_paths.get("identity-review.json")
+        if queue:
+            cases = json.loads(queue.read_text(encoding="utf8"))
+            lines = ["# Names to review", "",
+                     "These entries are still separate or need clarification. Check the linked sources before deciding.", ""]
+            for i, case in enumerate(cases, 1):
+                lines.extend([f"## {i}. " + " / ".join(case["names"]), "",
+                              case["issue"] + " · " + case["reason"], "",
+                              " · ".join(f"[Source {j}]({url})" for j, url in enumerate(case["urls"], 1)
+                                         if url.startswith(("https://", "http://"))), ""])
+            page = self._render_markdown_page("Names to review", "\n".join(lines), "index.html")
+            (output_dir / "identities.html").write_text(page, encoding="utf8")
+            coverage["identity_count"] = len(cases)
         review = optional_source_paths.get("role-review.json")
         if review:
             records = json.loads(review.read_text(encoding="utf-8"))
@@ -163,6 +177,8 @@ class GitHubPagesSiteWriter:
             articles_link='<a href="articles.html">Articles</a>' if coverage.get("has_archive") else "",
             lab='<a href="lab.html">Network Lab <span>↗</span></a>' if coverage.get("lab") else "",
             events=coverage.get("events_html", ""),
+            identity_link=(f'<p><a href="identities.html">Review {coverage["identity_count"]} name cases →</a></p>'
+                           if coverage.get("identity_count") else ""),
             role_link=(f'<a href="roles.html">Role evidence · {coverage["unresolved"]} unresolved →</a>'
                        if "unresolved" in coverage else ""),
             event_link='<a href="#events">Events</a>' if coverage.get("events_html") else "",
