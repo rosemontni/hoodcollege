@@ -169,6 +169,12 @@
     "role": "student",
     "url": "https://www.hood.edu/discover/stories/model-un-organization-attends-dc-summit"
   },
+  "Constanza Camargo": {
+    "reason": "Researcher at the National Cancer Institute (NCI)",
+    "role": "guest",
+    "source": "https://dceg.cancer.gov/about/staff-directory/camargo-maria",
+    "url": "https://www.hood.edu/discover/stories/3mt-winner-spotlight-yonne-nasimiyu"
+  },
   "Dan Filer": {
     "reason": "Research coordinator for the Chesapeake Watershed partnership",
     "role": "guest",
@@ -198,6 +204,12 @@
     "reason": "History class museum trip participant",
     "role": "student",
     "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress"
+  },
+  "Elizabeth L. Chandler Rouse": {
+    "alias": "Chandler Rouse",
+    "reason": "Hood College Class of 1936",
+    "role": "alumni",
+    "url": "https://www.hood.edu/news/blazer-student-athletes-tallied-30-awards-hood-college-honors-convocation-ceremony"
   },
   "Emily Kreisler": {
     "reason": "History class museum trip participant",
@@ -613,6 +625,12 @@
     "reason": "External institution listed in the cancer imaging conference program",
     "role": "guest",
     "url": "https://www.hood.edu/news/cancer-biology-conference-show-power-imaging-science-cancer-research"
+  },
+  "Stella Elizabeth Ziegler Foley": {
+    "alias": "Ziegler Foley",
+    "reason": "Hood College Class of 1928",
+    "role": "alumni",
+    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning"
   },
   "Summer Arrigo-Nelson": {
     "reason": "Previous Fulbright scholar with a Hood class year",

@@ -4,6 +4,7 @@ import re
 from collections import OrderedDict
 
 from hood_pipeline.domain.models import PersonMention
+from .role_evidence import reviewed
 
 
 class HeuristicPeopleExtractor:
@@ -264,6 +265,16 @@ class HeuristicPeopleExtractor:
         mentions: "OrderedDict[str, PersonMention]" = OrderedDict()
 
         body = article.body
+        # A middle initial or a longer given name can leave only the surname pair.
+        aliases = {entry["alias"]: full for full, entry in reviewed().items()
+                   if "alias" in entry and entry["url"] == article.url and full in " ".join(body.split())}
+        for full in aliases.values():
+            entry = reviewed()[full]
+            mentions[full] = PersonMention(
+                article_url=article.url, name=full, role_category=entry["role"],
+                role_text=entry["reason"], context=full, confidence=1.0,
+                inclusion_note="Reviewed full name and class year.",
+            )
         # The reviewed title is specific to Hood's graduate dean. Keep the
         # original wording in the evidence, including standalone linked text.
         if article.source_id in {"hood_news", "hood_stories"}:
@@ -295,6 +306,11 @@ class HeuristicPeopleExtractor:
                 if not self._has_context_evidence(name, local_context, article.source_id):
                     continue
                 role_category, role_text = self._classify(name, local_context, article.source_id)
+                if any(full == name or full.endswith(" " + name) or full.startswith(name + " ") for full in aliases.values()):
+                    continue
+                decision = reviewed().get(name)
+                if decision and "source" in decision and decision["url"] == article.url:
+                    role_category, role_text = decision["role"], decision["reason"]
                 confidence = self._confidence(local_context, role_category)
                 if confidence < 0.52:
                     continue

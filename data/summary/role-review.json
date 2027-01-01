@@ -1,29 +1,5 @@
 [
   {
-    "name": "Chandler Rouse",
-    "role": "person",
-    "reason": "No clear role evidence",
-    "url": "https://www.hood.edu/news/blazer-student-athletes-tallied-30-awards-hood-college-honors-convocation-ceremony",
-    "method": "Needs review",
-    "date": "2027-01-01"
-  },
-  {
-    "name": "Constanza Camargo",
-    "role": "person",
-    "reason": "No clear role evidence",
-    "url": "https://www.hood.edu/discover/stories/3mt-winner-spotlight-yonne-nasimiyu",
-    "method": "Needs review",
-    "date": "2027-01-01"
-  },
-  {
-    "name": "Ziegler Foley",
-    "role": "person",
-    "reason": "No clear role evidence",
-    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
-    "method": "Needs review",
-    "date": "2027-01-01"
-  },
-  {
     "name": "Aaron Vetter",
     "role": "guest",
     "reason": "Executive director of City Youth Matrix",
@@ -640,6 +616,14 @@
     "date": "2026-12-31"
   },
   {
+    "name": "Constanza Camargo",
+    "role": "guest",
+    "reason": "Researcher at the National Cancer Institute (NCI)",
+    "url": "https://dceg.cancer.gov/about/staff-directory/camargo-maria",
+    "method": "Directory",
+    "date": "2027-01-01"
+  },
+  {
     "name": "Crystal Griner",
     "role": "alumni",
     "reason": "Inferred from class of 2006 and story date 2017-09-19",
@@ -782,6 +766,14 @@
     "url": "https://www.hood.edu/discover/stories/visit-smithsonian-institution-and-library-congress",
     "method": "Reviewed article",
     "date": "2026-12-31"
+  },
+  {
+    "name": "Elizabeth L. Chandler Rouse",
+    "role": "alumni",
+    "reason": "Hood College Class of 1936",
+    "url": "https://www.hood.edu/news/blazer-student-athletes-tallied-30-awards-hood-college-honors-convocation-ceremony",
+    "method": "Reviewed article",
+    "date": "2027-01-01"
   },
   {
     "name": "Emily Kreisler",
@@ -2198,6 +2190,14 @@
     "url": "https://www.hood.edu/news/data-driven-frederick-receives-10000-grant-pnc-foundation",
     "method": "Class year",
     "date": "2026-12-31"
+  },
+  {
+    "name": "Stella Elizabeth Ziegler Foley",
+    "role": "alumni",
+    "reason": "Hood College Class of 1928",
+    "url": "https://www.hood.edu/discover/stories/ensuring-high-impact-student-learning",
+    "method": "Reviewed article",
+    "date": "2027-01-01"
   },
   {
     "name": "Stephanie Nasou",

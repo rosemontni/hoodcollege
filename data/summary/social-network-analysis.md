@@ -18,10 +18,9 @@ The overview gives the size and shape of the evidence graph. Density and connect
 - Students: 323
 - Student-Athletes: 214
 - Staff: 35
-- Alumni: 196
+- Alumni: 198
 - Coaches: 13
-- Guests / External Partners: 61
-- Unclassified People: 3
+- Guests / External Partners: 62
 
 ## Strongest Public Co-Mention Bonds
 
@@ -118,14 +117,14 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 
 | Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Susan Audino | Alumni | 10 | 11 | 2 | 1 | 0.00013 | 0.001724 |
-| 2 | Chelsea Young | Alumni | 7 | 11 | 4 | 2 | 0.00002 | 0.002214 |
-| 3 | Amber Wheeler | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 4 | Betsy Moore | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 5 | Brooke Dawson | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 6 | Christina Scudiero | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 7 | Colleen Dunn | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
-| 8 | Kathryn Hale | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 1 | Stella Elizabeth Ziegler Foley | Alumni | 11 | 11 | 1 | 1 | 0.00000 | 0.001299 |
+| 2 | Susan Audino | Alumni | 10 | 11 | 2 | 1 | 0.00013 | 0.001724 |
+| 3 | Chelsea Young | Alumni | 7 | 11 | 4 | 2 | 0.00002 | 0.002214 |
+| 4 | Amber Wheeler | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 5 | Betsy Moore | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 6 | Brooke Dawson | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 7 | Christina Scudiero | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
+| 8 | Colleen Dunn | Alumni | 10 | 10 | 1 | 1 | 0.00000 | 0.001299 |
 
 ### Coaches
 
@@ -152,14 +151,6 @@ Most connected people by role are ranked by weighted degree first, then ordinary
 | 6 | Helen Piwnica-Worms | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
 | 7 | Joe Gray | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
 | 8 | Sriram Subramaniam | Guests / External Partners | 9 | 9 | 1 | 1 | 0.00000 | 0.001394 |
-
-### Unclassified People
-
-| Rank | Name | Role | Degree | Weighted Degree | Mentions | Sources | Betweenness | PageRank |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Ziegler Foley | Unclassified People | 11 | 11 | 1 | 1 | 0.00000 | 0.001299 |
-| 2 | Chandler Rouse | Unclassified People | 3 | 3 | 1 | 1 | 0.00000 | 0.001299 |
-| 3 | Constanza Camargo | Unclassified People | 1 | 1 | 1 | 1 | 0.00000 | 0.001299 |
 
 ## Faculty Public Visibility
 
@@ -267,11 +258,11 @@ Role mixing counts which categories connect most often, such as faculty-student 
 | 3 | Faculty / Faculty | 162 | 172 |
 | 4 | Alumni / Alumni | 157 | 164 |
 | 5 | Faculty / Students | 120 | 133 |
-| 6 | Alumni / Students | 105 | 105 |
+| 6 | Alumni / Students | 117 | 117 |
 | 7 | Administrators / Faculty | 79 | 82 |
 | 8 | Administrators / Students | 64 | 66 |
 | 9 | Guests / External Partners / Guests / External Partners | 52 | 52 |
-| 10 | Alumni / Faculty | 41 | 42 |
+| 10 | Alumni / Faculty | 43 | 44 |
 | 11 | Administrators / Alumni | 33 | 36 |
 | 12 | Students / Student-Athletes | 22 | 31 |
 | 13 | Faculty / Staff | 28 | 28 |
@@ -308,7 +299,7 @@ Communities are reported here as connected groups in the current evidence graph.
 | 2 | 28 | Student-Athletes (28) | Sami Betley, Cam Madden, Janiyah Thornton, Brynn Cochran, Maria Ricketts, Jaylin Anderson, Grace Tamburin, Madison Timms |
 | 3 | 12 | Student-Athletes (11), Coaches (1) | Ayden Jarrell, Griffin Cansler, Eli Kane, Caleb Dolan, Blake Whitcomb, Aidan Brennan, Mac Arida, David Nuckolls |
 | 4 | 12 | Guests / External Partners (12) | Ethan Dmitrovsky, Angela Gronenborn, Cheryl Arrowsmith, Diane Lidke, Hao Wu, Helen Piwnica-Worms, Joe Gray, Sriram Subramaniam |
-| 5 | 12 | Students (11), Unclassified People (1) | Bardlee Mehaffie, Devon Carter, Elile Kebede, Gaganpreet Kaur, Henry Dekker, Jordan Reed-Estes, Katelyn Klukosky, Maame Baffour |
+| 5 | 12 | Students (11), Alumni (1) | Bardlee Mehaffie, Devon Carter, Elile Kebede, Gaganpreet Kaur, Henry Dekker, Jordan Reed-Estes, Katelyn Klukosky, Maame Baffour |
 | 6 | 11 | Alumni (11) | Amber Wheeler, Betsy Moore, Brooke Dawson, Christina Scudiero, Colleen Dunn, Kathryn Hale, Lori Warren-Ream, Marnie Tootill-Mortenson |
 | 7 | 9 | Students (8), Alumni (1) | Brittany Beall, Catherine Page, Erin Lafferty, Haley Gardner, Megan Enright, Paige Lind, Savannah Branch, Stephanie Nasou |
 | 8 | 8 | Alumni (6), Administrators (1), Students (1) | Chelsea Young, Ali Peteranecz, Carole Heine, Alison Peteranecz, Carol Heine, Eric Brown, Erick Sovich, Nathan Temple |

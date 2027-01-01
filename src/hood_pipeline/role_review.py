@@ -59,8 +59,8 @@ def resolve(db, as_of, fresh_directory=None):
             role, title, url = match
             match = role, title + " (directory snapshot " + directory[name][0]["imported_at"] + ")", url
         if reference and any(r["url"] == reference["url"] and name in " ".join(r["body"].split()) for r in sources):
-            match = reference["role"], reference["reason"], reference["url"]
-            method = "Reviewed article"
+            match = reference["role"], reference["reason"], reference.get("source", reference["url"])
+            method = "Directory" if "source" in reference else "Reviewed article"
         if not match:
             clues = [(r["published_at"], clue) for r in sources if (clue := article_role(name, r))]
             roles = {c[0] for _, c in clues}

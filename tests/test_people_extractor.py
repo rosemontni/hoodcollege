@@ -9,6 +9,18 @@ class HeuristicPeopleExtractorTest(unittest.TestCase):
     def setUp(self) -> None:
         self.extractor = HeuristicPeopleExtractor()
 
+    def test_historical_class_years_keep_full_names(self):
+        from hood_pipeline.infrastructure.extraction.role_evidence import reviewed
+
+        for full, year in (("Elizabeth L. Chandler Rouse", "36"), ("Stella Elizabeth Ziegler Foley", "28")):
+            entry = reviewed()[full]
+            article = FetchedArticle("hood_stories", entry["url"], "News", None, "unknown",
+                                     datetime.now(), f"Hood remembers {full} '{year} for her support.",
+                                     "hash", True, "accepted")
+            roles = {m.name: m.role_category for m in self.extractor.extract(article)}
+            self.assertEqual(roles.get(full), "alumni")
+            self.assertNotIn(entry["alias"], roles)
+
     def test_reviewed_dean_title_preserves_evidence_and_counts_once(self) -> None:
         for text in (
             "Dean Boulton",
