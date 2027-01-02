@@ -228,3 +228,18 @@ duplicates, incomplete names and conflicting class years. Review the evidence on
 or in `data/summary/identity-review.json`. Record confirmed separate pairs in
 `distinct` and remove resolved entries from `pending`. New alias rules apply at
 extraction time. Existing records and historical links need a separate migration.
+
+### Google News and the network
+
+The daily workflow runs `python -m hood_pipeline.news_search`, then
+`python -m hood_pipeline.news_import` before building reports. The importer
+uses Playwright with the runner's Chrome to follow Google News links. It checks
+up to 24 results per run, newest untried stories first within each headline
+group. It retries browser errors up to three attempts and skips access gates,
+short previews, unrelated matches, duplicate URLs and duplicate article text.
+The status of each result is saved in `data/summary/news-search.json`.
+
+Only visible publisher paragraphs are used for extraction. The repository stores
+the publisher URL, headline, date, content hash and name evidence without the
+article body. A co-mention means two people appear in the same article. It does
+not imply that they know each other.

@@ -186,7 +186,7 @@ article h2,article h3{margin:32px 0 14px}
 article p{margin:14px 0}
 article h1+p{font-size:1.12em;color:#343631}
 article .filters{margin:24px 0}
-article .results a{font-size:20px;letter-spacing:-.6px}
+article .results li>a{font-size:20px;letter-spacing:-.6px}
 :focus-visible{outline:3px solid #e7491b;outline-offset:3px}
 @media(max-width:960px){.actions a{padding:10px 14px;gap:9px}.hero p{max-width:350px}.metric{gap:10px}.metric i{width:37px;height:37px;font-size:16px}header .repo{display:none}}
 @media(max-width:720px){

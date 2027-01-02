@@ -1,5 +1,45 @@
 [
   {
+    "name": "Anthony Fauci",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.heraldmailmedia.com/story/news/local/2024/08/19/drs-salim-karim-and-anthony-fauci-to-speak-at-hood-college/74816988007/",
+    "method": "Needs review",
+    "date": "2027-01-02"
+  },
+  {
+    "name": "Clarence Hodson",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.prnewswire.com/news-releases/hood-college-to-receive-54-million-gift-largest-single-donation-in-school-history-301956558.html",
+    "method": "Needs review",
+    "date": "2027-01-02"
+  },
+  {
+    "name": "Edward H. Bailey",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.army.mil/article/275398/bailey_brunell_talk_character_with_hood_college_rotc_cadets",
+    "method": "Needs review",
+    "date": "2027-01-02"
+  },
+  {
+    "name": "Kyle S. Brunell",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.army.mil/article/275398/bailey_brunell_talk_character_with_hood_college_rotc_cadets",
+    "method": "Needs review",
+    "date": "2027-01-02"
+  },
+  {
+    "name": "Salim Abdool Karim",
+    "role": "person",
+    "reason": "No clear role evidence",
+    "url": "https://www.heraldmailmedia.com/story/news/local/2024/08/19/drs-salim-karim-and-anthony-fauci-to-speak-at-hood-college/74816988007/",
+    "method": "Needs review",
+    "date": "2027-01-02"
+  },
+  {
     "name": "Aaron Vetter",
     "role": "guest",
     "reason": "Executive director of City Youth Matrix",
@@ -910,6 +950,14 @@
     "url": "https://www.hood.edu/discover/stories/grace-weaver-21-lands-disney-internship",
     "method": "Reviewed article",
     "date": "2026-12-31"
+  },
+  {
+    "name": "Gracia Lopez",
+    "role": "faculty",
+    "reason": "Assistant Professor of Criminal Justice and Law (directory snapshot 2026-04-29)",
+    "url": "https://www.hood.edu/academics/faculty/gracia-lopez",
+    "method": "Directory",
+    "date": "2027-01-02"
   },
   {
     "name": "Haley Gardner",

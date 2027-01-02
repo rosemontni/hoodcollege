@@ -416,7 +416,7 @@ class HeuristicPeopleExtractor:
     )
 
     @classmethod
-    def non_person_reason(cls, name: str) -> str | None:
+    def non_person_reason(cls, name: str, *, titled: bool = False) -> str | None:
         """Apply the same name-only checks to live candidates and historical labels."""
         for reason, pattern in cls.NON_PERSON_PATTERNS:
             if pattern.fullmatch(name):
@@ -425,7 +425,7 @@ class HeuristicPeopleExtractor:
             return "Known non-person phrase or fragment"
         if cls.BLOCKED_TOKENS.intersection(name.split()):
             return "Institutional or other non-name term"
-        if len(name.split()) != 2:
+        if len(name.split()) != 2 and not (titled and len(name.split()) == 3):
             return "Unsupported name length"
         return None
 

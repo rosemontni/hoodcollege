@@ -770,6 +770,15 @@
     "published": "2026-11-12"
   },
   {
+    "source_id": "news_biobuzz.io",
+    "title": "Hood College, Frederick County Workforce Services to Launch AI-Enhanced Data Analytics Training Program",
+    "url": "https://biobuzz.io/news/hood-college-frederick-county-workforce-services-to-launch-ai-enhanced-data-analytics/",
+    "published": "2026-11-12",
+    "people": {
+      "April Boulton": "administrator"
+    }
+  },
+  {
     "source_id": "hood_athletics_msoc",
     "title": "Topovich ends career campaign with All-MACC honors",
     "url": "https://hoodathletics.com/news/2026/11/11/mens-soccer-topovich-ends-career-campaign-with-all-macc-honors.aspx",
@@ -966,6 +975,15 @@
       "Chito Alvarez": "student-athlete",
       "Cristian Topovich": "student-athlete",
       "Jonathan Fuentes": "student-athlete"
+    }
+  },
+  {
+    "source_id": "news_marketscale.com",
+    "title": "From AI Governance to Guardrails with Hood College's April Boulton",
+    "url": "https://www.marketscale.com/industries/education-technology/hood-college-put-its-loudest-ai-skeptics-on-the-task-force-and-the-policy-stuck",
+    "published": "2026-11-05",
+    "people": {
+      "April Boulton": "administrator"
     }
   },
   {
@@ -1269,6 +1287,17 @@
     }
   },
   {
+    "source_id": "news_wypr.org",
+    "title": "Frederick City\u2019s Hood College invites police into the classroom",
+    "url": "https://www.wypr.org/wypr-news/2026-10-27/frederick-citys-hood-college-invites-police-into-the-classroom",
+    "published": "2026-10-27",
+    "people": {
+      "Gracia Lopez": "faculty",
+      "Haleema Hossain": "student",
+      "Jack Welsh": "student"
+    }
+  },
+  {
     "source_id": "blue_grey",
     "title": "Field Hockey Perserveres",
     "url": "https://theblueandgrey.com/index.php/2026/10/26/field-hockey-perserveres/",
@@ -1398,6 +1427,12 @@
     "people": {
       "Haroun Hallack": "staff"
     }
+  },
+  {
+    "source_id": "news_mocoshow.com",
+    "title": "Frederick\u2019s Hood College Ranked No. 3 in National Preseason Poll",
+    "url": "https://mocoshow.com/2026/10/23/fredericks-hood-college-ranked-no-3-in-national-preseason-poll/",
+    "published": "2026-10-23"
   },
   {
     "source_id": "hood_news",
@@ -2151,6 +2186,23 @@
     }
   },
   {
+    "source_id": "news_patch.com",
+    "title": "These 11 Maryland Colleges Make Princeton Review\u2019s 2027 Best List",
+    "url": "https://patch.com/maryland/across-md/maryland-colleges-make-princeton-review-s-2027-best-list",
+    "published": "2026-08-25"
+  },
+  {
+    "source_id": "news_mdtheatreguide.com",
+    "title": "Theatre Review: \u2018Much Ado About Nothing\u2019 presented by Ardeo Theatre Co. and the Frederick Shakespeare Festival",
+    "url": "https://mdtheatreguide.com/2026/08/theatre-review-much-ado-about-nothing-presented-by-ardeo-theatre-co-at-the-frederick-shakespeare-festival/",
+    "published": "2026-08-23",
+    "people": {
+      "Aaron Angello": "faculty",
+      "Rebecca Carroll": "student",
+      "Rook Bartlett": "student"
+    }
+  },
+  {
     "source_id": "hood_news",
     "title": "Hood College Welcomes 390 New Students to Campus on Move-In Day",
     "url": "https://www.hood.edu/news/hood-college-welcomes-390-new-students-campus-move-day",
@@ -2800,6 +2852,12 @@
     }
   },
   {
+    "source_id": "news_stadiumjourney.com",
+    "title": "Woodsboro Bank Arena at the Ronald J. Volpe Athletic Center - Frederick Flying Cows",
+    "url": "https://www.stadiumjourney.com/stadiums/woodsboro-bank-arena-at-the-ronald-j-volpe-athletic-center-frederick-flying-cows",
+    "published": "2026-04-27"
+  },
+  {
     "source_id": "hood_athletics_softball",
     "title": "Softball muzzles Lions to finish season",
     "url": "https://hoodathletics.com/news/2026/4/26/softball-muzzles-lions-to-finish-season.aspx",
@@ -3353,6 +3411,12 @@
     "published": "2026-02-22"
   },
   {
+    "source_id": "news_stadiumjourney.com",
+    "title": "Skate Frederick - Hood Blazers",
+    "url": "https://www.stadiumjourney.com/stadiums/skate-frederick-hood-blazers",
+    "published": "2026-02-22"
+  },
+  {
     "source_id": "hood_news",
     "title": "13 Hood College Alumni Nominated for 2026 FCPS Teacher of the Year Award",
     "url": "https://www.hood.edu/news/13-hood-college-alumni-nominated-2026-fcps-teacher-year-award",
@@ -3760,6 +3824,12 @@
     "people": {
       "Tammi Simpson": "administrator"
     }
+  },
+  {
+    "source_id": "news_stadiumjourney.com",
+    "title": "Thomas Athletic Field - Hood Blazers",
+    "url": "https://www.stadiumjourney.com/stadiums/thomas-athletic-field-hood-blazers",
+    "published": "2025-10-02"
   },
   {
     "source_id": "hood_news",
@@ -4215,6 +4285,12 @@
     "source_id": "hood_stories",
     "title": "3MT Winner Spotlight | Anup Navuru",
     "url": "https://www.hood.edu/discover/stories/3mt-winner-spotlight-anup-navuru",
+    "published": "2025-05-05"
+  },
+  {
+    "source_id": "news_stadiumjourney.com",
+    "title": "Woodsboro Bank Arena at the Ronald J. Volpe Athletic Center - Hood Blazers",
+    "url": "https://www.stadiumjourney.com/stadiums/bb-t-arena-at-the-ronald-j-volpe-athletic-center-hood-blazers",
     "published": "2025-05-05"
   },
   {
@@ -4826,6 +4902,16 @@
     "published": "2024-10-01"
   },
   {
+    "source_id": "news_wypr.org",
+    "title": "Hood College helps Maryland teachers navigate \u2018overwhelming\u2019 national certification process",
+    "url": "https://www.wypr.org/wypr-news/2024-09-30/hood-college-helps-maryland-teachers-navigate-overwhelming-national-certification-process",
+    "published": "2024-09-30",
+    "people": {
+      "April Boulton": "administrator",
+      "Marcy Taylor": "alumni"
+    }
+  },
+  {
     "source_id": "hood_athletics_wten",
     "title": "Women's tennis surrounded by Yellow Jackets",
     "url": "https://hoodathletics.com/news/2024/9/29/womens-tennis-womens-tennis-surrounded-by-yellow-jackets.aspx",
@@ -4954,6 +5040,18 @@
     "published": "2024-08-19",
     "people": {
       "Marylou Foley": "administrator"
+    }
+  },
+  {
+    "source_id": "news_heraldmailmedia.com",
+    "title": "Drs. Salim Karim and Anthony Fauci to speak at Hood College",
+    "url": "https://www.heraldmailmedia.com/story/news/local/2024/08/19/drs-salim-karim-and-anthony-fauci-to-speak-at-hood-college/74816988007/",
+    "published": "2024-08-19",
+    "people": {
+      "Anthony Fauci": "person",
+      "Leonard Freedman": "guest",
+      "Mary Carrington": "guest",
+      "Salim Abdool Karim": "person"
     }
   },
   {
@@ -5305,6 +5403,16 @@
     }
   },
   {
+    "source_id": "news_army.mil",
+    "title": "Bailey, Brunell talk character with Hood College ROTC cadets",
+    "url": "https://www.army.mil/article/275398/bailey_brunell_talk_character_with_hood_college_rotc_cadets",
+    "published": "2024-04-17",
+    "people": {
+      "Edward H. Bailey": "person",
+      "Kyle S. Brunell": "person"
+    }
+  },
+  {
     "source_id": "hood_news",
     "title": "Hood College Graduate School to Host Spring Admission Caf\u00e9 April 18",
     "url": "https://www.hood.edu/news/hood-college-graduate-school-host-spring-admission-cafe-april-18",
@@ -5326,6 +5434,15 @@
     "published": "2024-04-04",
     "people": {
       "Brittney Cooper": "faculty"
+    }
+  },
+  {
+    "source_id": "news_ctmirror.org",
+    "title": "Connecticut College names new president, after a tumultuous year",
+    "url": "https://ctmirror.org/2024/04/03/connecticut-college-president-protests/",
+    "published": "2024-04-03",
+    "people": {
+      "Andrea Chapdelaine": "administrator"
     }
   },
   {
@@ -5914,6 +6031,15 @@
     "published": "2023-10-24"
   },
   {
+    "source_id": "news_wypr.org",
+    "title": "Hood College in Frederick dedicates largest donation in history to student financial aid",
+    "url": "https://www.wypr.org/wypr-news/2023-10-24/hood-college-in-frederick-dedicates-largest-donation-in-history-to-student-financial-aid",
+    "published": "2023-10-24",
+    "people": {
+      "Andrea Chapdelaine": "administrator"
+    }
+  },
+  {
     "source_id": "hood_stories",
     "title": "Meet Caitlyn-Jean",
     "url": "https://www.hood.edu/discover/stories/meet-caitlyn-jean",
@@ -5936,6 +6062,25 @@
     "title": "Hood to Host Annual \"Safe Harvest\" Trick-or-Treating Celebration October 26",
     "url": "https://www.hood.edu/news/hood-host-annual-safe-harvest-trick-or-treating-celebration-october-26",
     "published": "2023-10-19"
+  },
+  {
+    "source_id": "news_highereddive.com",
+    "title": "Hodson Trust gives parting gift of over $100M to 2 Maryland colleges",
+    "url": "https://www.highereddive.com/news/hodson-trust-maryland-colleges-hood-washington-largest-donations-in-history-100M/696859/",
+    "published": "2023-10-17",
+    "people": {
+      "Andrea Chapdelaine": "administrator",
+      "Mike Sosulski": "administrator"
+    }
+  },
+  {
+    "source_id": "news_prnewswire.com",
+    "title": "Hood College to Receive $54 Million Gift, Largest Single Donation in School History",
+    "url": "https://www.prnewswire.com/news-releases/hood-college-to-receive-54-million-gift-largest-single-donation-in-school-history-301956558.html",
+    "published": "2023-10-16",
+    "people": {
+      "Clarence Hodson": "person"
+    }
   },
   {
     "source_id": "hood_news",
@@ -7007,6 +7152,15 @@
     "title": "Adventures with Partners in the Parks",
     "url": "https://www.hood.edu/discover/stories/adventures-partners-parks",
     "published": "2022-09-27"
+  },
+  {
+    "source_id": "news_suny.buffalostate.edu",
+    "title": "Buffalo State President to Retire at End of Academic Year",
+    "url": "https://suny.buffalostate.edu/news/buffalo-state-president-retire-end-academic-year",
+    "published": "2022-09-22",
+    "people": {
+      "Katherine Conway-Turner": "administrator"
+    }
   },
   {
     "source_id": "hood_news",

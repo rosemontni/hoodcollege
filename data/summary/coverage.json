@@ -38,6 +38,19 @@
     "hood_news": "Hood College News",
     "hood_stories": "Hood College Stories",
     "instagram_hood_college_public_page": "Hood College Instagram page",
+    "news_army.mil": "Army.mil",
+    "news_biobuzz.io": "BioBuzz",
+    "news_ctmirror.org": "CT Mirror",
+    "news_heraldmailmedia.com": "The Herald-Mail",
+    "news_highereddive.com": "Higher Ed Dive",
+    "news_marketscale.com": "MarketScale",
+    "news_mdtheatreguide.com": "Maryland Theatre Guide",
+    "news_mocoshow.com": "The MoCo Show",
+    "news_patch.com": "Patch",
+    "news_prnewswire.com": "PR Newswire",
+    "news_stadiumjourney.com": "Stadium Journey",
+    "news_suny.buffalostate.edu": "SUNY Buffalo State University",
+    "news_wypr.org": "WYPR",
     "radio_free_hub_city": "Radio Free Hub City",
     "reddit_search_hood_blazers_frederick": "Reddit search for Hood Blazers Frederick",
     "reddit_search_hood_college_frederick": "Reddit search for Hood College Frederick Maryland",
@@ -221,6 +234,18 @@
       "with_people": 5
     },
     {
+      "collected": 4,
+      "relevant": 4,
+      "source_id": "news_stadiumjourney.com",
+      "with_people": 0
+    },
+    {
+      "collected": 3,
+      "relevant": 3,
+      "source_id": "news_wypr.org",
+      "with_people": 3
+    },
+    {
       "collected": 2,
       "relevant": 2,
       "source_id": "radio_free_hub_city",
@@ -230,6 +255,72 @@
       "collected": 1,
       "relevant": 1,
       "source_id": "frederick_county",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_army.mil",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_biobuzz.io",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_ctmirror.org",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_heraldmailmedia.com",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_highereddive.com",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_marketscale.com",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_mdtheatreguide.com",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_mocoshow.com",
+      "with_people": 0
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_patch.com",
+      "with_people": 0
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_prnewswire.com",
+      "with_people": 1
+    },
+    {
+      "collected": 1,
+      "relevant": 1,
+      "source_id": "news_suny.buffalostate.edu",
       "with_people": 1
     }
   ]

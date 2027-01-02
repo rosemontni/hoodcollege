@@ -139,12 +139,18 @@ class DailyRunService:
             retries.pop(source_id, None)
             cursors[source_id] = next_page
         failed.extend(f"{key} (article)" for key in sorted(failed_items - incomplete))
+        labels = {key: source.name for key, source in definitions_by_source_id.items()}
+        search = self.services.config.summary_dir / "news-search.json"
+        if search.exists():
+            for hit in json.loads(search.read_text(encoding="utf8")):
+                if hit.get("status") == "Collected":
+                    labels["news_" + hit["source_id"]] = hit["publisher"]
         coverage = {
             "run_date": run_date.isoformat(),
             "archive_only": archive_only,
             "next_pages": cursors,
             "retries": retries,
-            "labels": {key: source.name for key, source in definitions_by_source_id.items()},
+            "labels": labels,
             "failed_sources": failed,
             "sources": self.services.sqlite.article_coverage(),
         }

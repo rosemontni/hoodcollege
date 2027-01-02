@@ -49,8 +49,8 @@ function filter() {
   const words = query.value.trim().toLowerCase().split(/\s+/);
   filtered = all.filter(row => (!source.value || row.dataset.source === source.value)
     && (!year.value || row.dataset.year === year.value)
-    && (!explicit?.checked || /\bHood (College|Blazers)\b/i.test(row.querySelector('a').textContent))
-    && words.every(word => row.querySelector('a').textContent.toLowerCase().includes(word)));
+    && (!explicit?.checked || /\bHood (College|Blazers)\b/i.test(row.querySelector(':scope > a').textContent))
+    && words.every(word => row.querySelector(':scope > a').textContent.toLowerCase().includes(word)));
   render();
 }
 for (const input of [query,year,source]) input.oninput = filter;

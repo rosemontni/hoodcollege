@@ -47,6 +47,17 @@ jobs:
             'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.19/llama_cpp_python-0.3.19-cp312-cp312-linux_x86_64.whl#sha256=ca1b372a3f5b30dcd0a73179a33b0f675adbb805bc64f6f656f208a71ff631d4'
           echo "HOOD_MONTHLY_MODEL=$model" >> "$GITHUB_ENV"
 
+      - name: Discover Hood College coverage across publishers on Google News
+        continue-on-error: true
+        run: python -m hood_pipeline.news_search
+
+      - name: Read public publisher articles for the network
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          python -m pip install "playwright==1.56.0"
+          python -m hood_pipeline.news_import
+
       - name: Run daily pipeline
         run: |
           python -m hood_pipeline daily-run
@@ -54,10 +65,6 @@ jobs:
       - name: Resolve roles and refresh the identity review queue
         run: |
           python -m hood_pipeline.role_review --apply --refresh-directory
-
-      - name: Discover Hood College coverage across publishers on Google News
-        continue-on-error: true
-        run: python -m hood_pipeline.news_search
 
       - name: Commit generated outputs
         run: |

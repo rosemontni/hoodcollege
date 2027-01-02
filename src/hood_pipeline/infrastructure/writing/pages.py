@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from urllib.parse import quote
 from collections import Counter
 from dataclasses import dataclass
 from html import escape
@@ -262,8 +263,8 @@ class GitHubPagesSiteWriter:
         intro = "Search headlines or filter by publication year and source."
         if search:
             intro = (f'{len(articles)} results from {len(labels)} publisher domains for “Hood College”. '
-                     'Google News may match text outside the headline. These links are leads and do not '
-                     'add people or connections to the graph. '
+                     'Only readable articles with a campus match enter the archive. '
+                     'Two or more identified people in one article create a network connection. '
                      '<a href="https://www.google.com/search?q=%22Hood%20College%22">Search the web on Google ↗</a>'
                      ' · <a href="articles.html">Article archive</a>')
         elif news_link:
@@ -272,7 +273,16 @@ class GitHubPagesSiteWriter:
         years = set()
         items = []
         for item in articles:
-            url = item["url"]
+            url = item.get("article_url") or item["url"]
+            status = ""
+            if search:
+                status = " · " + escape(item.get("status", "Pending"))
+                if "people_count" in item:
+                    count = int(item["people_count"])
+                    status += f" · {count} " + ("person" if count == 1 else "people")
+                    if count:
+                        key = quote("news_" + item["source_id"], safe="")
+                        status += f' · <a href="index.html?source={key}#network">Publisher network →</a>'
             if not url.startswith(("https://", "http://")):
                 continue
             source = item["source_id"]
@@ -282,7 +292,7 @@ class GitHubPagesSiteWriter:
             sources.add(source)
             items.append(
                 f'<li data-source="{escape(source)}" data-year="{escape(year)}">'
-                f'<small>{escape(published)} · {escape(labels.get(source, source))}</small>'
+                f'<small>{escape(published)} · {escape(labels.get(source, source))}{status}</small>'
                 f'<a href="{escape(url)}">{escape(item["title"])}</a></li>'
             )
         return Template(asset("articles.html")).substitute(
