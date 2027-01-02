@@ -308,10 +308,15 @@ class HeuristicPeopleExtractor:
         if article.source_id.startswith("hood_athletics"):
             # Sidearm places player links and hometown/school details on separate lines.
             body = re.sub(r"(?m)\n(?=\([^()\n]+/[^()\n]+\))", " ", body)
+        if not article.source_id.startswith("hood_"):
+            self._local_mentions(article, mentions)
         for context_window in self._context_windows(body):
             if len(context_window) < 20:
                 continue
-            for match in self.NAME_PATTERN.finditer(context_window):
+            # Separate institutional titles from names without changing evidence offsets.
+            scan = re.sub(r"\b(?:University|College) President\b",
+                          lambda m: m[0].lower(), context_window)
+            for match in self.NAME_PATTERN.finditer(scan):
                 name = match.group(1).strip()
                 local_context = context_window[max(0, match.start() - 80) : match.end() + 80]
                 if name == "Dean Boulton" and "April Boulton" in mentions:
@@ -345,6 +350,31 @@ class HeuristicPeopleExtractor:
                         inclusion_note=f"Matched a plausible full name with nearby role context in {article.source_id}.",
                     )
         return list(mentions.values())
+
+    def _local_mentions(self, article, mentions):
+        """Use explicit public appointments and affiliations in local reporting."""
+        name = r"([A-Z][a-z]+(?:[-'][A-Z][a-z]+)? [A-Z][a-z]+(?:[-'][A-Z][a-z]+)?)"
+        patterns = (
+            r"\bCounty Executive " + name + r"(?= (?:has |will |said\b|announced\b|and\b)|[,\.])",
+            r"\b" + name + r" was (?:officially )?sworn in [^.!?\n]{0,60}as [^.!?\n]{0,30}County Executive\b",
+            r"\b(?:appointed|appointment of) " + name + r" as (?:the new )?[A-Z][a-z]+",
+            r"\bDr\. " + name + r"\s*, Hood College[;,.]",
+        )
+        for pattern in patterns:
+            for match in re.finditer(pattern, article.body):
+                full = match[1]
+                context = article.body[max(0, match.start()-45):match.end()+60]
+                if full in mentions or self._blocked(full, context):
+                    continue
+                role, reason = "guest", "Public appointment or institutional affiliation in local coverage."
+                surname = re.escape(full.split()[-1])
+                if re.search(r"\b" + surname + r" (?:earned|received|holds) [^.!?\n]{0,125}from Hood College\b",
+                             article.body):
+                    role, reason = "alumni", "Named degree recipient from Hood College."
+                mentions[full] = PersonMention(
+                    article_url=article.url, name=full, role_category=role, role_text=reason,
+                    context=context, confidence=.8, inclusion_note=reason,
+                )
 
     def _context_windows(self, body: str) -> list[str]:
         windows: list[str] = []

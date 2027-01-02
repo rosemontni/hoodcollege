@@ -35,7 +35,10 @@
     "source_id": "frederick_pulse",
     "title": "FCOED Welcomes Matthew Dyjack to Business Development Team",
     "url": "https://frederickpulse.com/fcoed-welcomes-matthew-dyjack-to-business-development-team/",
-    "published": "2026-12-22"
+    "published": "2026-12-22",
+    "people": {
+      "Matthew Dyjack": "guest"
+    }
   },
   {
     "source_id": "hood_athletics_mbball",
@@ -290,13 +293,19 @@
     "source_id": "frederick_pulse",
     "title": "Jessica Fitzwater Sworn In for Second Term as Frederick County Executive",
     "url": "https://frederickpulse.com/jessica-fitzwater-sworn-in-for-second-term-as-frederick-county-executive/",
-    "published": "2026-12-07"
+    "published": "2026-12-07",
+    "people": {
+      "Jessica Fitzwater": "alumni"
+    }
   },
   {
     "source_id": "frederick_county",
     "title": "Jessica Fitzwater Sworn In for Second Term as Frederick County Executive",
     "url": "https://www.frederickcountymd.gov/CivicAlerts.aspx?aid=5939",
-    "published": "2026-12-07"
+    "published": "2026-12-07",
+    "people": {
+      "Jessica Fitzwater": "alumni"
+    }
   },
   {
     "source_id": "hood_stories",
@@ -468,7 +477,10 @@
     "source_id": "frederick_pulse",
     "title": "Public Invited to Inauguration Ceremony for Frederick County Executive and County Council",
     "url": "https://frederickpulse.com/public-invited-to-inauguration-ceremony-for-frederick-county-executive-and-county-council/",
-    "published": "2026-11-30"
+    "published": "2026-11-30",
+    "people": {
+      "Jessica Fitzwater": "alumni"
+    }
   },
   {
     "source_id": "hood_stories",
@@ -1689,7 +1701,10 @@
     "source_id": "frederick_chamber",
     "title": "Frederick County Chamber of Commerce Announces New Board of Directors",
     "url": "https://frederickchamberinsights.com/2026/10/12/frederick-county-chamber-of-commerce-announces-new-board-of-directors/",
-    "published": "2026-10-12"
+    "published": "2026-10-12",
+    "people": {
+      "Debbie Ricker": "administrator"
+    }
   },
   {
     "source_id": "hood_athletics_mgolf",
@@ -4589,7 +4604,11 @@
     "source_id": "frederick_pulse",
     "title": "True to Lead Division of Aging and Independence \u2013 Frederick Pulse",
     "url": "https://frederickpulse.com/true-to-lead-division-of-aging-and-independence-frederick-pulse/",
-    "published": "2024-12-17"
+    "published": "2024-12-17",
+    "people": {
+      "Carolyn True": "alumni",
+      "Jessica Fitzwater": "alumni"
+    }
   },
   {
     "source_id": "hood_news",
@@ -7896,7 +7915,8 @@
     "url": "https://www.hood.edu/news/hood-college-establishes-accelerated-environment-science-degree-program-local-partner-institutions",
     "published": "2021-11-22",
     "people": {
-      "Chris Zappe": "administrator"
+      "Chris Zappe": "administrator",
+      "Julia Jasken": "administrator"
     }
   },
   {
@@ -11259,7 +11279,10 @@
     "source_id": "frederick_news_post_search",
     "title": "Hood College partners with Georgetown Hill to expand Lab School operations",
     "url": "https://www.fredericknewspost.com/news/community_page_news/hood-college-partners-with-georgetown-hill-to-expand-lab-school-operations/article_af39dd12-e8cf-5195-b028-2bda6351465f.html",
-    "published": "2019-05-16"
+    "published": "2019-05-16",
+    "people": {
+      "Andrea Chapdelaine": "administrator"
+    }
   },
   {
     "source_id": "hood_stories",
@@ -11414,6 +11437,7 @@
     "url": "https://www.hood.edu/news/lab-school-partners-georgetown-hill-expand-operations",
     "published": "2019-04-25",
     "people": {
+      "Andrea Chapdelaine": "administrator",
       "Peter Cromwell": "guest"
     }
   },
@@ -14037,11 +14061,12 @@
   },
   {
     "source_id": "frederick_news_post_search",
-    "title": "+3",
+    "title": "Hood president received nearly $1M in 2011",
     "url": "https://www.fredericknewspost.com/news/education/hood-president-received-nearly-1m-in-2011/article_402e6424-a19e-5246-942a-1eeebed69d53.html",
     "published": "2013-12-21",
     "people": {
-      "Ron Volpe": "administrator"
+      "Ron Volpe": "administrator",
+      "Thomas Powell": "administrator"
     }
   },
   {

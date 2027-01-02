@@ -21,11 +21,18 @@ function svg(parent, tag, attributes) {
   parent.append(el);
   return el;
 }
+let noNames = false;
 const activeRoles = new Set();
 const sourceInputs = [];
+const external = id => !id.startsWith('hood_') && !id.startsWith('reddit_') && id !== 'blue_grey';
 const minimum = $('#degree'), limit = $('#limit');
 if (archive) {
   $('.choices').hidden = false;
+  const requested = new URLSearchParams(location.search).get('source');
+
+  const single = Object.hasOwn(archive.sources, requested);
+  const outside = requested === 'external';
+  if (single || outside) minimum.value = 0;
   const total = Object.keys(archive.people).length;
   minimum.max = total;
   limit.max = Math.max(total, 25);
@@ -35,9 +42,19 @@ if (archive) {
     const box = element(row, 'input', '');
     box.type = 'checkbox';
     box.value = id;
-    box.checked = true;
+    box.checked = outside ? external(id) : !single || id === requested;
     box.onchange = refresh;
-    row.append(label);
+    const title = element(row, 'span', label);
+    const stories = archive.articles.filter(([src]) => src === id);
+    const names = new Set(stories.flatMap(([, ids]) => ids));
+    const pairs = new Set();
+    for (const [, ids] of stories) {
+      for (const a of ids) for (const b of ids) if (a < b) pairs.add(JSON.stringify([a,b]));
+    }
+    const count = archive.counts[id];
+    element(title, 'small', count + (count === 1 ? ' article' : ' articles') + ' · ' +
+      names.size + (names.size === 1 ? ' person' : ' people') + ' · ' +
+      pairs.size + (pairs.size === 1 ? ' link' : ' links'), 'sourceStats');
     sourceInputs.push(box);
     const only = element(item, 'button', 'Only');
     only.setAttribute('aria-label', 'Use only ' + label);
@@ -59,6 +76,12 @@ if (archive) {
     refresh();
   }
   $('#allSources').onclick = () => checkAll(true);
+  $('#externalSources').onclick = () => {
+    for (const box of sourceInputs) box.checked = external(box.value);
+    minimum.value = 0;
+    $('#sources').open = false;
+    refresh();
+  };
   $('#noSources').onclick = () => checkAll(false);
   $('#clearFilters').onclick = () => {
     activeRoles.clear();
@@ -72,8 +95,10 @@ if (archive) {
 function refresh() {
   const sources = new Set(sourceInputs.filter(b => b.checked).map(b => b.value));
   $('#sources summary').textContent = sources.size === sourceInputs.length ? 'All sources' :
+    sourceInputs.every(b => b.checked === external(b.value)) ? 'External sources' :
     sources.size === 1 ? archive.sources[[...sources][0]] : sources.size + ' sources';
   const links = new Map();
+  const singleSource = sources.size === 1 ? [...sources][0] : null;
   for (const [source, names] of archive.articles) {
     if (!sources.has(source)) continue;
     const ids = names.filter(id => !activeRoles.size || activeRoles.has(archive.people[id][0]));
@@ -102,7 +127,11 @@ function refresh() {
   people = new Map(nodes.map(n => [n.id,n]));
   selected = drag = null;
   $('#scope').textContent = nodes.length + ' of ' + matches.length + ' matching people · ' +
-    edges.length + ' visible links';
+    edges.length + (edges.length === 1 ? ' visible link' : ' visible links') +
+    (links.size > matches.length ? ' · ' + (links.size - matches.length) + ' below minimum degree' : '');
+  noNames = singleSource && !links.size && !activeRoles.size;
+  if (noNames)
+    $('#scope').textContent = archive.counts[singleSource] + ' archived · No names identified';
   map.replaceChildren();
   ranking.replaceChildren();
   plot.scrollTo(0,0);
@@ -247,7 +276,8 @@ function highlight() {
     if (graph.getBoundingClientRect().top < -100) graph.scrollIntoView({block:'start'});
     caption.textContent = 'Connections include people below the minimum degree or outside the display limit.';
   } else {
-    caption.textContent = !nodes.length ? 'No matches. Select a source or reset filters. Set minimum degree to 0 to include people without connections.' : role ? role + ' · ' + nodes.filter(n => n.role === role).length +
+    caption.textContent = noNames ?
+      'This source has coverage but no identified people to plot. Try another source.' : !nodes.length ? 'No matches. Select a source or reset filters. Set minimum degree to 0 to include people without connections.' : role ? role + ' · ' + nodes.filter(n => n.role === role).length +
       ' shown. Select the role again to clear.' : hint;
     if (plot.clientWidth) scale(1);
   }

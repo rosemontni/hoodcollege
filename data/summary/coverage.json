@@ -86,7 +86,7 @@
       "collected": 10,
       "relevant": 5,
       "source_id": "frederick_news_post_search",
-      "with_people": 1
+      "with_people": 2
     },
     {
       "collected": 10,
@@ -140,7 +140,7 @@
       "collected": 8,
       "relevant": 8,
       "source_id": "frederick_pulse",
-      "with_people": 0
+      "with_people": 4
     },
     {
       "collected": 8,
@@ -194,7 +194,7 @@
       "collected": 6,
       "relevant": 6,
       "source_id": "frederick_chamber",
-      "with_people": 0
+      "with_people": 1
     },
     {
       "collected": 6,
@@ -230,7 +230,7 @@
       "collected": 1,
       "relevant": 1,
       "source_id": "frederick_county",
-      "with_people": 0
+      "with_people": 1
     }
   ]
 }

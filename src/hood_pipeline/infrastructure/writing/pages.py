@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -122,7 +123,8 @@ class GitHubPagesSiteWriter:
                     roles.update({r["name"]: r["role"] for r in records})
                 labels = coverage.get("labels", {})
                 model["archive"] = {
-                    "sources": {s: labels.get(s, s) for s in sorted({a["source_id"] for a in evidence})},
+                    "sources": {s: labels.get(s, s) for s in sorted({a["source_id"] for a in safe})},
+                    "counts": dict(Counter(a["source_id"] for a in safe)),
                     "articles": [[a["source_id"], list(a["people"])] for a in evidence],
                     "people": {n: [PERSON_ROLES.get(r, "Unclassified"), ROLE_COLORS.get(r, ROLE_COLORS["person"])]
                                for n, r in roles.items()},

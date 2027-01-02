@@ -9,6 +9,22 @@ class HeuristicPeopleExtractorTest(unittest.TestCase):
     def setUp(self) -> None:
         self.extractor = HeuristicPeopleExtractor()
 
+    def test_institutional_titles_do_not_swallow_names(self):
+        text = ("Hood College President Robin Lane spoke to Valley University President Taylor Reed. "
+                "College President Alex Hill agreed. The University President spoke again.")
+        article = FetchedArticle("local", "https://example.org/news", "News", None, "unknown",
+                                 datetime.now(), text, "hash", True, "accepted")
+        self.assertEqual({m.name for m in self.extractor.extract(article)},
+                         {"Robin Lane", "Taylor Reed", "Alex Hill"})
+
+    def test_local_appointments_require_explicit_names(self):
+        text = ("County Executive Robin Lane has appointed Taylor Reed as Director of Education. "
+                "Ms. Reed earned a degree from Hood College. County Executive Forum Recap")
+        article = FetchedArticle("local", "https://example.org/news", "News", None, "unknown",
+                                 datetime.now(), text, "hash", True, "accepted")
+        roles = {m.name: m.role_category for m in self.extractor.extract(article)}
+        self.assertEqual(roles, {"Robin Lane": "guest", "Taylor Reed": "alumni"})
+
     def test_historical_class_years_keep_full_names(self):
         from hood_pipeline.infrastructure.extraction.role_evidence import reviewed
 
