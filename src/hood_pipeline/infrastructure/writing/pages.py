@@ -49,6 +49,7 @@ class GitHubPagesSiteWriter:
             "identity-review.json",
             "coverage.json",
             "articles.json",
+            "news-search.json",
             "social-network-analysis.md",
             "social-network-analysis.json",
         ]
@@ -109,10 +110,17 @@ class GitHubPagesSiteWriter:
             records = json.loads(review.read_text(encoding="utf-8"))
             (output_dir / "roles.html").write_text(self._render_roles(records), encoding="utf-8")
             coverage["unresolved"] = sum(r["role"] == "person" for r in records)
+        news = optional_source_paths.get("news-search.json")
+        if news:
+            results = json.loads(news.read_text(encoding="utf8"))
+            publishers = {r["source_id"]: r["publisher"] for r in results}
+            coverage["news_count"] = len(results)
+            page = self._render_articles(results, publishers, search=True)
+            (output_dir / "news.html").write_text(page, encoding="utf8")
         articles = optional_source_paths.get("articles.json")
         if articles:
             rows = json.loads(articles.read_text(encoding="utf-8"))
-            archive = self._render_articles(rows, coverage.get("labels", {}))
+            archive = self._render_articles(rows, coverage.get("labels", {}), news_link=bool(news))
             safe = [a for a in rows if a["url"].startswith(("https://", "http://"))]
             coverage["events_html"] = self._events(safe, coverage.get("labels", {}), model["run_date"])
             if any(a.get("people") for a in safe):
@@ -191,6 +199,8 @@ class GitHubPagesSiteWriter:
             coverage=self._render_coverage(coverage),
             articles_link='<a href="articles.html">Articles</a>' if coverage.get("has_archive") else "",
             lab='<a href="lab.html">Network Lab <span>↗</span></a>' if coverage.get("lab") else "",
+            news_link=('<p><a href="news.html">Explore Google News coverage →</a></p>'
+                       if coverage.get("news_count") else ""),
             events=coverage.get("events_html", ""),
             identity_link=(f'<p><a href="identities.html">Review {coverage["identity_count"]} name cases →</a></p>'
                            if coverage.get("identity_count") else ""),
@@ -247,7 +257,17 @@ class GitHubPagesSiteWriter:
         return Template(asset("roles.html")).substitute(styles=asset("atlas.css"),
                                                        rows="".join(body), options=options)
 
-    def _render_articles(self, articles, labels):
+    def _render_articles(self, articles, labels, search=False, news_link=False):
+        heading = "Google News search" if search else "Article archive"
+        intro = "Search headlines or filter by publication year and source."
+        if search:
+            intro = (f'{len(articles)} results from {len(labels)} publisher domains for “Hood College”. '
+                     'Google News may match text outside the headline. These links are leads and do not '
+                     'add people or connections to the graph. '
+                     '<a href="https://www.google.com/search?q=%22Hood%20College%22">Search the web on Google ↗</a>'
+                     ' · <a href="articles.html">Article archive</a>')
+        elif news_link:
+            intro += ' <a href="news.html">Explore Google News results →</a>'
         sources = set()
         years = set()
         items = []
@@ -266,6 +286,9 @@ class GitHubPagesSiteWriter:
                 f'<a href="{escape(url)}">{escape(item["title"])}</a></li>'
             )
         return Template(asset("articles.html")).substitute(
+            heading=heading, intro=intro,
+            explicit=('<label><input type="checkbox" id="explicit"> Hood College or Hood Blazers in headline</label>'
+                      if search else ""),
             styles=asset("atlas.css"), items="\n".join(items),
             sources="".join(
                 f'<option value="{escape(key)}">{escape(labels.get(key, key))}</option>'
@@ -295,6 +318,8 @@ class GitHubPagesSiteWriter:
             source, separator, detail = key.partition(" ")
             failures.append(labels.get(source, source) + separator + detail)
         browse = '<a href="articles.html">Browse all relevant articles &rarr;</a>' if coverage.get("has_archive") else ""
+        if coverage.get("news_count"):
+            browse += f'<a href="news.html">Google News · {coverage["news_count"]} results →</a>'
         notice = f'<p>Incomplete sources: {escape(", ".join(failures))}</p>' if failures else ""
         return (
             '<section id="coverage" class="panel" style="margin-top:24px"><div class="heading"><div>'

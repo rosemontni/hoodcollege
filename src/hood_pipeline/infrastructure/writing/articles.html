@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Article archive · Hood College Signal Atlas</title>
+<title>$heading · Hood College Signal Atlas</title>
 <style>$styles</style>
 </head>
 <body>
 <article>
 <a href="index.html#discoveries">← Signal Atlas discoveries</a>
-<h1>Article archive</h1>
-<p>Search headlines or filter by publication year and source. Each headline links to the original publisher.</p>
+<h1>$heading</h1>
+<p>$intro</p>
 <div class="filters">
 <label>Headline<input type="search" id="query" placeholder="Search headlines"></label>
 <label>Source<select id="source"><option value="">All sources</option>$sources</select></label>
 <label>Year<select id="year"><option value="">All years</option>$years</select></label>
 </div>
+$explicit
 <div class="paging">
 <output id="matches" aria-live="polite"></output>
 <button id="prev">Previous</button>
@@ -32,6 +33,8 @@ const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
 const matches = document.querySelector('#matches');
 const size = 25;
+const explicit = document.querySelector('#explicit');
+if (explicit) explicit.onchange = filter;
 let start = 0;
 let filtered = all;
 function render() {
@@ -46,6 +49,7 @@ function filter() {
   const words = query.value.trim().toLowerCase().split(/\s+/);
   filtered = all.filter(row => (!source.value || row.dataset.source === source.value)
     && (!year.value || row.dataset.year === year.value)
+    && (!explicit?.checked || /\bHood (College|Blazers)\b/i.test(row.querySelector('a').textContent))
     && words.every(word => row.querySelector('a').textContent.toLowerCase().includes(word)));
   render();
 }
